@@ -7,6 +7,9 @@ export const areaDe = (cat) => (/bebida|soda|cerveza|c[oó]ctel|licor|trago|jugo
 // groups = resultado de groupExtras. Áreas que tienen algo que preparar en el pedido.
 export const areasDe = (groups) => Object.keys(AREAS).filter((a) => groups.some((g) => areaDe(g.cat) === a));
 
+// Un desechable por cada producto de los grupos dados
+export const contarDe = (groups) => groups.reduce((s, g) => s + g.items.reduce((n, [, q]) => n + q, 0), 0);
+
 // Solo se exige el "listo" cuando el pedido junta las dos áreas
 export const faltanAreas = (groups, listas = []) => {
   const areas = areasDe(groups);

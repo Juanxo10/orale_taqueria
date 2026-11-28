@@ -2,7 +2,7 @@ import { Fragment, useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../config";
 import { useMenu, cargarMenu, groupExtras } from "../data/menuData";
-import { AREAS, areaDe, areasDe, faltanAreas, completosDe } from "../data/areas";
+import { AREAS, areaDe, areasDe, faltanAreas, completosDe, contarDe } from "../data/areas";
 import Estacion from "../components/Estacion";
 import Facturacion from "../components/Facturacion";
 import Productos from "../components/Productos";
@@ -1051,10 +1051,10 @@ export default function Admin() {
         ${estacion ? "" : `<div class="client-tel">${esc(o.tel)}</div>`}
       </div>
       ${extras}
+      <div class="divider"></div><div class="extra-list"><div class="extra-row"><span>Desechables</span><span>+${contarDe(itemsVisibles(o))}</span></div></div>
       ${estacion
         ? `<div class="entrega-block"><div class="addr-type">${o.tipo_entrega === "recogida" ? "RECOGE EN TIENDA" : "DOMICILIO"}</div>${otraArea ? `<div class="addr-text">Este pedido también lleva productos de ${AREAS[otraArea]}</div>` : ""}${o.notas ? `<div class="addr-text">Notas: ${esc(o.notas)}</div>` : ""}</div>`
-        : `<div class="divider"></div><div class="extra-list"><div class="extra-row"><span>Desechables</span><span>+${desechables(o)}</span></div></div>
-      <div class="entrega-block">${entrega}</div>
+        : `<div class="entrega-block">${entrega}</div>
       <div class="total-block"><span class="total-lbl">Total</span><span class="total-val">${fmt(o.total)}</span></div>`}
     </body></html>`;
     // iframe oculto: no lo bloquea el navegador, así sirve también para imprimir sin clic (impresión automática)
@@ -1119,7 +1119,7 @@ export default function Admin() {
   if (area) {
     return (
       <Estacion
-        area={area} orders={todayOrders} cargando={ordersLoading}
+        area={area} orders={todayOrders} cargando={ordersLoading} estiloPanel={CSS}
         onCambiarArea={cambiarVistaArea} onMarcar={marcarArea} onImprimir={printOrder}
         autoPrint={autoPrint} onAutoPrint={toggleAutoPrint}
         sonidoActivo={soundReady} onActivarSonido={activarSonido} onSalir={handleLogout}
