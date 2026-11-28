@@ -1,43 +1,33 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import logo from "../assets/Logo_tacos.jpg";
-import heroImg from "../assets/taco4.jpg";
-import img5 from "../assets/taco5.jpg";
-import img1 from "../assets/taco1.jpg";
-import img3 from "../assets/taco3.jpg";
-import img6 from "../assets/taco6.jpg";
-import img7 from "../assets/taco7.jpg";
-import img8 from "../assets/taco8.jpg";
-import experienceImg from "../assets/taco2.jpg";
-import tacoSide from "../assets/tacoinicio.png";
-import video2 from "../assets/videotaco2.mp4";
-import video3 from "../assets/videotaco3.mp4";
-import video4 from "../assets/videotaco4.mp4";
-import video5 from "../assets/videotaco5.mp4";
+import { useMedios, PORTADAS } from "../data/medios";
+import { BotonMedio, BarraEdicion } from "../components/EditorPagina";
+import { almacenLocal } from "../data/almacen";
 
 const TICKER = ["Tacos al momento", "Salsas de la casa", "Limón y cilantro", "Tortilla recién hecha", "Nachos con queso", "Órale, pide ya"];
 
 const ANTOJOS = [
-  { title: "Tacos Cochinita Pibil", tag: "Tacos", text: "Cochinita al pibil con cebolla morada, salsas de la casa y limón.", img: img6, alt: "Tacos de cochinita pibil sobre tabla de madera" },
-  { title: "Nachos Órale", tag: "Para picar", text: "Totopos crujientes con queso, pico de gallo y guacamole.", img: img5, alt: "Nachos con queso derretido y pico de gallo" },
-  { title: "Charola de Tacos", tag: "Para compartir", text: "Varios tacos en una charola, con salsas y limón al lado.", img: heroImg, alt: "Charola de tacos con salsas" },
-  { title: "Directo del comal", tag: "Del comal", text: "Mira cómo los armamos: todo se hace al momento.", img: img7, video: video2, alt: "Preparación de tacos" },
+  { title: "Tacos Cochinita Pibil", tag: "Tacos", text: "Cochinita al pibil con cebolla morada, salsas de la casa y limón.", img: "foto-cochinita", alt: "Tacos de cochinita pibil sobre tabla de madera" },
+  { title: "Nachos Órale", tag: "Para picar", text: "Totopos crujientes con queso, pico de gallo y guacamole.", img: "foto-nachos", alt: "Nachos con queso derretido y pico de gallo" },
+  { title: "Charola de Tacos", tag: "Para compartir", text: "Varios tacos en una charola, con salsas y limón al lado.", img: "foto-charola", alt: "Charola de tacos con salsas" },
+  { title: "Directo del comal", tag: "Del comal", text: "Mira cómo los armamos: todo se hace al momento.", img: "foto-comal", video: "video-comal", alt: "Preparación de tacos" },
 ];
 
 
 const PASOS = [
-  { title: "Eliges tus tacos", text: "Escoge tus tacos, tus salsas y los extras que quieras desde el menú.", chips: ["Tacos", "Salsas", "Extras"], img: img3, alt: "Tacos con salsa goteando", bg: "#fe2b24", fg: "#ffffff", accent: "#fbba24" },
-  { title: "Al comal, al momento", text: "Tortilla recién calentada, carne jugosa y todo armado cuando lo pides.", chips: ["Sin congelados", "Bien calientitos"], img: img1, video: video3, alt: "Taco con limón", bg: "#1d1210", fg: "#fbf1e3", accent: "#fe2b24" },
-  { title: "A tu puerta", text: "Lo llevamos en 30–45 minutos. Pagas en línea, sin complicaciones.", chips: ["30–45 min", "Domicilio $7.000", "Pago en línea"], img: img8, alt: "Plato de tacos servido", bg: "#fbba24", fg: "#2a1204", accent: "#fe2b24" },
+  { title: "Eliges tus tacos", text: "Escoge tus tacos, tus salsas y los extras que quieras desde el menú.", chips: ["Tacos", "Salsas", "Extras"], img: "foto-salsa", alt: "Tacos con salsa goteando", bg: "#fe2b24", fg: "#ffffff", accent: "#fbba24" },
+  { title: "Al comal, al momento", text: "Tortilla recién calentada, carne jugosa y todo armado cuando lo pides.", chips: ["Sin congelados", "Bien calientitos"], video: "video-proceso", alt: "Taco con limón", bg: "#1d1210", fg: "#fbf1e3", accent: "#fe2b24" },
+  { title: "A tu puerta", text: "Lo llevamos en 30–45 minutos. Pagas en línea, sin complicaciones.", chips: ["30–45 min", "Domicilio $7.000", "Pago en línea"], img: "foto-plato", alt: "Plato de tacos servido", bg: "#fbba24", fg: "#2a1204", accent: "#fe2b24" },
 ];
 
 // Taco decorativo que asoma en diagonal desde un costado (PNG 360x360: no ampliar de ~260px).
 function SideTaco({ className = "", rot = 0, flip = false, delay = 0 }) {
+  const medio = useMedios();
   return (
     <img
-      src={tacoSide}
+      src={medio("taco-lateral")}
       alt=""
       aria-hidden="true"
       className={`float-diag hidden md:block absolute z-0 pointer-events-none select-none w-44 lg:w-60 drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)] ${className}`}
@@ -70,26 +60,47 @@ function LazyVideo({ src, poster, className }) {
 function VerticalVideo({ src, poster }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">
-      <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60" />
-      <LazyVideo src={src} poster={poster} className="relative z-10 h-full w-auto max-w-full mx-auto object-contain" />
+      {poster && <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-60" />}
+      <LazyVideo key={src} src={src} poster={poster} className="relative z-10 h-full w-auto max-w-full mx-auto object-contain" />
     </div>
   );
 }
 
+// Un espacio de la portada: pinta foto o video según lo que tenga puesto. vertical = video completo con fondo difuminado
+function Media({ clave, portada, vertical = false, className, alt, lazy = true }) {
+  const medio = useMedios();
+  if (!medio.esVideo(clave)) return <img className={className} src={medio(clave)} alt={alt} loading={lazy ? "lazy" : undefined} />;
+  // La portada solo acompaña al video original: con un video nuevo mostraría una foto que no es
+  const poster = medio.cambiado(clave) ? undefined : portada && !medio.esVideo(portada) ? medio(portada) : PORTADAS[clave];
+  const src = medio(clave);
+  return vertical
+    ? <VerticalVideo key={src} src={src} poster={poster} />
+    : <LazyVideo key={src} src={src} poster={poster} className={className} />;
+}
+
+// El panel abre la portada con ?editar=1. Los botones solo salen para el administrador (el servidor lo exige de todos modos)
+const esAdmin = () => {
+  try { return Boolean(almacenLocal.get("token")) && JSON.parse(almacenLocal.get("adminUser"))?.rol === "admin"; }
+  catch { return false; }
+};
+
 export default function Index() {
   const navigate = useNavigate();
+  const medio = useMedios();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [tick, setTick] = useState(0);
+  const [params] = useSearchParams();
+  const editando = params.has("editar") && esAdmin();
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || editando) return; // editando no se mueve solo: el botón debe quedarse quieto
     const id = setTimeout(() => {
       setActive((i) => (i + 1) % ANTOJOS.length);
       setTick((t) => t + 1);
     }, 5000);
     return () => clearTimeout(id);
-  }, [active, paused]);
+  }, [active, paused, editando]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -158,14 +169,15 @@ export default function Index() {
 
           <div className="rise relative mx-auto w-full max-w-sm md:max-w-md" style={{ animationDelay: "0.4s" }}>
             <div className="float-soft relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] rotate-2">
-              <img className="w-full h-full object-cover" alt="Charola de tacos con salsas y limón" src={heroImg} />
+              <Media clave="foto-charola" className="w-full h-full object-cover" alt="Charola de tacos con salsas y limón" lazy={false} />
+              {editando && <BotonMedio clave="foto-charola" nota="También es el antojo 3" />}
             </div>
             <div className="float-tilt absolute -left-3 sm:-left-8 bottom-16 bg-white text-on-primary rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2 font-label-md text-sm">
               <span className="w-3 h-3 rounded-full bg-primary-container pulse-live" />
               Recién hecho · en comal
             </div>
             <img
-              src={logo}
+              src={medio("logo")}
               alt="Órale Tacos"
               className="spin-slow absolute -top-6 -right-3 sm:-right-8 w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-background shadow-xl"
             />
@@ -239,14 +251,11 @@ export default function Index() {
             <div className="order-1 md:order-2 relative aspect-[4/5] max-h-[620px] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(254,43,36,0.55)]">
               {ANTOJOS.map((a, i) => (
                 <div key={a.title} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-                  {a.video ? (
-                    <VerticalVideo src={a.video} poster={a.img} />
-                  ) : (
-                    <img className="w-full h-full object-cover" src={a.img} alt={a.alt} loading="lazy" />
-                  )}
+                  <Media clave={a.video || a.img} portada={a.video && a.img} vertical className="w-full h-full object-cover" alt={a.alt} />
                 </div>
               ))}
               <span className="absolute top-4 left-4 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md">{ANTOJOS[active].tag}</span>
+              {editando && <BotonMedio key={active} clave={ANTOJOS[active].video || ANTOJOS[active].img} nota={`Antojo ${active + 1}. Toca la lista para cambiar otro`} />}
             </div>
           </div>
         </div>
@@ -276,11 +285,8 @@ export default function Index() {
                   </div>
                 </div>
                 <div className={`relative min-h-[320px] md:min-h-0 ${p.video ? "min-h-[460px]" : ""}`}>
-                  {p.video ? (
-                    <VerticalVideo src={p.video} poster={p.img} />
-                  ) : (
-                    <img className="absolute inset-0 w-full h-full object-cover" src={p.img} alt={p.alt} loading="lazy" />
-                  )}
+                  <Media clave={p.video || p.img} portada={p.video && p.img} vertical className="absolute inset-0 w-full h-full object-cover" alt={p.alt} />
+                  {editando && <BotonMedio clave={p.video || p.img} />}
                 </div>
               </article>
             ))}
@@ -299,16 +305,19 @@ export default function Index() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[200px] gap-3 md:gap-5">
             <figure className="group relative col-span-2 row-span-2 rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
-              <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src={img6} alt="Tacos cochinita pibil con cebolla morada y salsas" loading="lazy" />
+              <Media clave="foto-cochinita" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Tacos cochinita pibil con cebolla morada y salsas" />
+              {editando && <BotonMedio clave="foto-cochinita" nota="También es el antojo 1" />}
               <figcaption className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
                 <span className="font-display-lg text-2xl md:text-3xl text-primary">Cochinita Pibil</span>
               </figcaption>
             </figure>
             <figure className="group relative row-span-2 rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
-              <LazyVideo src={video4} poster={img7} className="w-full h-full object-cover" />
+              <Media clave="video-mosaico" portada="foto-comal" className="w-full h-full object-cover" alt="Preparación en el comal" />
+              {editando && <BotonMedio clave="video-mosaico" />}
             </figure>
             <figure className="group relative rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
-              <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src={img7} alt="Limón exprimido sobre tacos" loading="lazy" />
+              <Media clave="foto-comal" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Limón exprimido sobre tacos" />
+              {editando && <BotonMedio clave="foto-comal" />}
             </figure>
             <div className="rounded-[2rem] bg-primary text-on-primary p-5 flex flex-col justify-between card-hot border-2 border-transparent">
               <span className="material-symbols-outlined text-4xl flame" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
@@ -318,7 +327,8 @@ export default function Index() {
               </div>
             </div>
             <figure className="group relative col-span-2 rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
-              <img className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700" src={img8} alt="Tacos dorados servidos en plato azul con limón" loading="lazy" />
+              <Media clave="foto-plato" className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700" alt="Tacos dorados servidos en plato azul con limón" />
+              {editando && <BotonMedio clave="foto-plato" nota="También es el paso 3" />}
             </figure>
             <button
               onClick={() => navigate("/menu")}
@@ -360,13 +370,15 @@ export default function Index() {
               </div>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[300px] md:max-w-[340px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] float-soft">
-            <LazyVideo src={video5} poster={experienceImg} className="w-full h-full object-cover" />
+          <div className="relative mx-auto w-full max-w-[300px] md:max-w-[340px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] float-soft">
+            <Media clave="video-cierre" className="w-full h-full object-cover" alt="Tacos listos para llevar" />
+            {editando && <BotonMedio clave="video-cierre" />}
           </div>
         </div>
       </section>
 
       <Footer />
+      {editando && <BarraEdicion onSalir={() => navigate("/admin")} />}
     </div>
   );
 }

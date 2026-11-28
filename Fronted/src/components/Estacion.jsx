@@ -2,7 +2,7 @@
 import { Fragment, useState } from "react";
 import { groupExtras } from "../data/menuData";
 import { AREAS, areaDe, areasDe, contarDe, pendientesDe, minutosDesde } from "../data/areas";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 
 // Lo único propio de esta pantalla; todo lo demás viene del CSS del panel
 const CSS = `
@@ -15,6 +15,7 @@ const CSS = `
 `;
 
 export default function Estacion({ area, orders, cargando, estiloPanel, onCambiarArea, onMarcar, onImprimir, autoPrint, onAutoPrint, sonidoActivo, onActivarSonido, onSalir }) {
+  const medio = useMedios();
   const [ultimo, setUltimo] = useState(null); // último pedido marcado, para poder deshacer
   const [enviando, setEnviando] = useState(null);
   const pendientes = pendientesDe(orders, area, (o) => groupExtras(o.extraItems));
@@ -34,7 +35,7 @@ export default function Estacion({ area, orders, cargando, estiloPanel, onCambia
 
       <div className="topnav">
         <div className="brand-wrap">
-          <img src={logo} alt="" className="brand-logo" />
+          <img src={medio("logo")} alt="" className="brand-logo" />
           <div>
             <div className="brand-name">Órale Tacos</div>
             <div className="brand-sub">Pedidos de {AREAS[area]}</div>

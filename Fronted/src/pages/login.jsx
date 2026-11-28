@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { API_URL } from "../config";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 import { SideTaco } from "../components/PageHeader";
 
 import { almacenLocal } from "../data/almacen";
@@ -10,6 +10,7 @@ const input =
   "w-full bg-white border-2 border-[#e6d3b8] rounded-2xl px-4 py-3 font-body-md text-base text-on-primary placeholder:text-[#8c6f64] outline-none transition-all focus:border-primary-container focus:ring-4 focus:ring-primary-container/20";
 
 export default function Login() {
+  const medio = useMedios();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -60,7 +61,7 @@ export default function Login() {
           className="relative z-10 w-full max-w-md"
         >
           <img
-            src={logo}
+            src={medio("logo")}
             alt="Órale Tacos"
             className="spin-slow absolute -top-10 left-1/2 -translate-x-1/2 z-10 w-20 h-20 rounded-full object-cover border-4 border-background shadow-xl"
           />

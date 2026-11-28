@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 import { API_URL } from "../config";
 import { apiFetch } from "../data/api";
 import { useMenu, DOM } from "../data/menuData";
@@ -89,6 +89,7 @@ textarea.fi{resize:vertical;min-height:70px;}
 `;
 
 export default function Pago() {
+  const medio = useMedios();
   const navigate = useNavigate();
   const [orderData, setOrderData] = useState(null);
   // Precio de cada adicional derivado de la misma fuente que usa menu.jsx (bug: productos nuevos cobrándose $0).
@@ -371,7 +372,7 @@ export default function Pago() {
 
       <div className="topnav">
         <div className="brand-wrap">
-          <img src={logo} alt="Órale Taquería" className="brand-logo" />
+          <img src={medio("logo")} alt="Órale Taquería" className="brand-logo" />
           <div>
             <div className="brand-name">Órale Taquería</div>
             <div className="brand-sub">Tacos · Birria · Tequila</div>

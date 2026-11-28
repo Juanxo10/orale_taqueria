@@ -9,10 +9,12 @@ const TIPOS_ENTREGA_VALIDOS = ["domicilio", "recogida"];
 let _cache = null;
 let _cacheTs = 0;
 const CACHE_TTL = 30_000; // 30 s de TTL máximo
+let _version = 0; // sube con cada cambio
 
 function invalidarCache() {
   _cache = null;
   _cacheTs = 0;
+  _version++;
 }
 
 // ── Crear pedido ─────────────────────────────────────────
@@ -144,6 +146,7 @@ async function crearPedido({ extraItems, cliente, metodo_pago, tipo_entrega = "d
 // ── Listar pedidos ───────────────────────────────────────
 async function listarPedidos() {
   if (_cache && Date.now() - _cacheTs < CACHE_TTL) return _cache;
+  const version = _version;
   // 1 sola query para pedidos
   const pedidosRes = await pool.query(
     "SELECT * FROM pedidos WHERE estado != 'pendiente_pago' ORDER BY creado_en DESC LIMIT 1000" // tope: la lista no crece sin fin con los meses
@@ -190,8 +193,11 @@ async function listarPedidos() {
     };
   });
 
-  _cache = result;
-  _cacheTs = Date.now();
+  // Si algo cambió mientras se consultaba, esta lista ya es vieja: no se guarda en caché
+  if (version === _version) {
+    _cache = result;
+    _cacheTs = Date.now();
+  }
   return result;
 }
 

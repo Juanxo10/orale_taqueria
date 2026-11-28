@@ -1,11 +1,12 @@
 import { motion } from "motion/react";
-import tacoSide from "../assets/tacoinicio.png";
+import { useMedios } from "../data/medios";
 
 // Taco decorativo en diagonal (mismo recurso que el inicio; PNG 360x360, no ampliar de ~260px).
 export function SideTaco({ className = "", rot = 0, flip = false, delay = 0 }) {
+  const medio = useMedios();
   return (
     <img
-      src={tacoSide}
+      src={medio("taco-lateral")}
       alt=""
       aria-hidden="true"
       className={`float-diag hidden md:block absolute z-0 pointer-events-none select-none w-40 lg:w-56 drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)] ${className}`}

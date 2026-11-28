@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 import { abrirPreferencias } from "../data/preferencias";
 
 const LINKS = [
@@ -19,12 +19,13 @@ const SOCIAL =
 
 export default function Footer() {
   const navigate = useNavigate();
+  const medio = useMedios();
 
   return (
     <footer className="tex-warm border-t border-outline-variant">
       <div className="max-w-container-max mx-auto px-gutter py-8 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10 text-center md:text-left">
         <div className="flex flex-col md:flex-row items-center gap-4">
-          <img alt="Órale Tacos" className="h-14 w-auto object-contain rounded-xl" src={logo} />
+          <img alt="Órale Tacos" className="h-14 w-auto object-contain rounded-xl" src={medio("logo")} />
           <p className="flex items-start justify-center md:justify-start gap-2 font-body-md text-sm text-on-surface-variant max-w-xs">
             <span className="material-symbols-outlined text-primary text-lg shrink-0">location_on</span>
             <span>Diagonal 8 # 8-99, Barrio Las Ferias, Acacías, Meta</span>

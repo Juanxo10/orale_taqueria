@@ -23,6 +23,9 @@ const pedidos = [
 assert.deepEqual(pendientesDe(pedidos, "cocina", grupos).map((o) => o.id), [1, 2]);
 assert.deepEqual(pendientesDe(pedidos, "barra", grupos).map((o) => o.id), [1, 5]);
 assert.deepEqual(completosDe(pedidos, grupos).map((o) => o.id), [3]);
+// De una sola área: caja también se entera cuando queda listo
+const solo = { id: 7, status: "preparando", g: [{ cat: "Tacos" }], areas_listas: ["cocina"] };
+assert.deepEqual(completosDe([solo, { ...solo, id: 8, areas_listas: [] }], grupos).map((o) => o.id), [7]);
 assert.equal(minutosDesde("2026-01-01T12:00:00Z", Date.parse("2026-01-01T12:07:59Z")), 7);
 // Solo comida: la barra no recibe nada (y viceversa)
 const soloComida = [{ id: 6, status: "nuevo", g: [{ cat: "Tacos" }] }];

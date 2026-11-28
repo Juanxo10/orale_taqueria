@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 
 const LINKS = [
   { id: "inicio", label: "Inicio", to: "/" },
@@ -16,6 +16,7 @@ const POSITION_CLASS = {
 
 export default function Navbar({ active, position = "sticky", rightSlot, showLinks = true, showPedir = true }) {
   const navigate = useNavigate();
+  const medio = useMedios();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const goTo = (to) => {
@@ -33,7 +34,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
           onClick={() => goTo("/")}
           aria-label="Ir al inicio"
         >
-          <img alt="Órale Tacos" className="h-12 md:h-16 w-auto object-contain rounded-lg transition-transform duration-300 hover:rotate-[-4deg] hover:scale-105" src={logo} />
+          <img alt="Órale Tacos" className="h-12 md:h-16 w-auto object-contain rounded-lg transition-transform duration-300 hover:rotate-[-4deg] hover:scale-105" src={medio("logo")} />
         </button>
 
         {showLinks && (

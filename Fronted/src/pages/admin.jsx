@@ -6,7 +6,7 @@ import { AREAS, areaDe, areasDe, faltanAreas, completosDe, contarDe } from "../d
 import Estacion from "../components/Estacion";
 import Facturacion from "../components/Facturacion";
 import Productos from "../components/Productos";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 
 import { almacenLocal } from "../data/almacen";
 import { apiFetch } from "../data/api";
@@ -559,6 +559,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
 select.btn-historial option,select.mobile-nav-btn option{color:#222;background:#fff;}
 .area-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem;}
 .area-chip{border:1.5px solid #fbba24;background:#fff3d6;color:#7a4d00;border-radius:999px;padding:.25rem .7rem;font-size:.7rem;font-weight:700;cursor:pointer;}
+.btn-editar-pagina{background:var(--gold);color:var(--g900);border:2px solid #fff;border-radius:999px;padding:.4rem 1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25);white-space:nowrap;}
+.mobile-menu .btn-editar-pagina{width:100%;margin-bottom:.8rem;padding:.75rem;}
 .area-chip.lista{border-color:#4A7C59;background:#d4ead4;color:#2D4A2F;}
 .price-total{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;color:var(--brand);font-size:.95rem;}
 .sug-filter-btn.active{background:var(--brand);border-color:var(--brand);}
@@ -600,6 +602,7 @@ const fmtDate = (d) =>
 
 export default function Admin() {
   const menu = useMenu();
+  const medio = useMedios();
   const [orders, setOrders] = useState([]);
   const [filterStatus, setFilterStatus] = useState("todos");
   const [search, setSearch] = useState("");
@@ -841,7 +844,7 @@ export default function Admin() {
           if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
           toastTimerRef.current = setTimeout(() => setNewOrderToast(null), 15000);
           if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-            new Notification(texto, { body: "Cocina y barra terminaron", icon: "/orale-icon.png", tag: "pedido-completo" });
+            new Notification(texto, { body: "Listo para entregar", icon: "/orale-icon.png", tag: "pedido-completo" });
           }
         }
       })
@@ -984,10 +987,10 @@ export default function Admin() {
     return ok;
   };
 
-  // Caja: estado de cada área en los pedidos que las juntan (también puede marcarlas)
+  // Caja: estado de las áreas que lleva cada pedido, una o dos (también puede marcarlas)
   const filaAreas = (o) => {
     const areas = areasDe(groupExtras(o.extraItems));
-    if (areas.length < 2 || !["nuevo", "preparando"].includes(o.status)) return null;
+    if (!areas.length || !["nuevo", "preparando"].includes(o.status)) return null;
     return (
       <div className="area-row">
         {areas.map((a) => {
@@ -1167,12 +1170,13 @@ export default function Admin() {
       <div className={`mobile-menu${mobileMenuOpen ? " open" : ""}`}>
         <div className="mobile-menu-header">
           <div className="brand-wrap">
-            <img src={logo} alt="" className="brand-logo" />
+            <img src={medio("logo")} alt="" className="brand-logo" />
             <div className="brand-name">Órale Tacos</div>
           </div>
           <button className="btn-close-menu" onClick={() => setMobileMenuOpen(false)}>✕</button>
         </div>
         <div className="mobile-live"><span></span> En vivo</div>
+        {isAdmin && <button className="btn-editar-pagina" onClick={() => navigate("/?editar=1")}>✏️ Editar mi página</button>}
         {tiendaAbierta !== null && (
           <button className={`mobile-caja-btn${tiendaAbierta ? " abierta" : " cerrada"}`} onClick={() => { setMobileMenuOpen(false); toggleCaja(); }} disabled={cajaCargando}>
             <span className="caja-dot" style={{width:8,height:8,borderRadius:'50%',background:tiendaAbierta?'#14532d':'#991b1b'}} />
@@ -1194,7 +1198,7 @@ export default function Admin() {
 
       <div className="topnav">
         <div className="brand-wrap">
-          <img src={logo} alt="" className="brand-logo" />
+          <img src={medio("logo")} alt="" className="brand-logo" />
           <div>
             <div className="brand-name">Órale Tacos</div>
             <div className="brand-sub">Panel de administración</div>
@@ -1203,6 +1207,7 @@ export default function Admin() {
         </div>
         {/* Botones desktop */}
         <div className="nav-right">
+          {isAdmin && <button className="btn-editar-pagina" onClick={() => navigate("/?editar=1")} title="Cambiar las fotos y videos de tu página">✏️ Editar mi página</button>}
           {isAdmin && <button className={`btn-historial${view==="sugerencias"?" active":""}`} onClick={() => setView(view==="sugerencias"?"hoy":"sugerencias")}>{view==="sugerencias"?"Volver":"Quejas y sugerencias"}</button>}
           {isAdmin && <button className={`btn-historial${view==="usuarios"?" active":""}`} onClick={() => { setView(view==="usuarios"?"hoy":"usuarios"); setSearch(""); setFilterStatus("todos"); }}>{view==="usuarios"?"Volver":"Usuarios"}</button>}
           {isAdmin && <button className={`btn-historial${view==="facturacion"?" active":""}`} onClick={() => { setView(view==="facturacion"?"hoy":"facturacion"); setSearch(""); setFilterStatus("todos"); }}>{view==="facturacion"?"Volver":"Facturación"}</button>}

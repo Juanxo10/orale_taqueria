@@ -24,8 +24,11 @@ export const pendientesDe = (orders, area, grupos) =>
     .filter((o) => abierto(o) && !o.areas_listas?.includes(area) && areasDe(grupos(o)).includes(area))
     .sort((a, b) => a.id - b.id);
 
-// Pedidos de las dos áreas que ya están completos y esperan a caja
+// Pedidos (de una o dos áreas) con todo listo, que esperan a caja
 export const completosDe = (orders, grupos) =>
-  orders.filter((o) => abierto(o) && areasDe(grupos(o)).length > 1 && !faltanAreas(grupos(o), o.areas_listas));
+  orders.filter((o) => {
+    const areas = areasDe(grupos(o));
+    return abierto(o) && areas.length > 0 && areas.every((a) => o.areas_listas?.includes(a));
+  });
 
 export const minutosDesde = (hora, ahora = Date.now()) => Math.max(0, Math.floor((ahora - new Date(hora).getTime()) / 60_000));

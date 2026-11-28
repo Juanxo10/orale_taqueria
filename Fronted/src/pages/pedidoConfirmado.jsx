@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { API_URL } from "../config";
 import { groupExtras, useMenu } from "../data/menuData";
-import logo from "../assets/Logo_tacos.jpg";
+import { useMedios } from "../data/medios";
 
 import { almacenSesion } from "../data/almacen";
 const CSS = `
@@ -89,6 +89,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(circl
 const formatCurrency = (value) => "$" + Number(value || 0).toLocaleString("es-CO");
 
 export default function PedidoConfirmado() {
+  const medio = useMedios();
   const location = useLocation();
   const navigate = useNavigate();
   const [order, setOrder] = useState(() => location.state?.order ?? null);
@@ -284,7 +285,7 @@ export default function PedidoConfirmado() {
 
       <section className="recibo" aria-hidden="true">
         <div className="banda">
-          <img src={logo} alt="" />
+          <img src={medio("logo")} alt="" />
           <div className="marca">
             <strong>Órale Taquería</strong>
             <span>Tacos y antojitos mexicanos</span>
