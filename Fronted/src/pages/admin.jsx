@@ -1176,7 +1176,7 @@ export default function Admin() {
           <button className="btn-close-menu" onClick={() => setMobileMenuOpen(false)}>✕</button>
         </div>
         <div className="mobile-live"><span></span> En vivo</div>
-        {isAdmin && <button className="btn-editar-pagina" onClick={() => navigate("/?editar=1")}>✏️ Editar mi página</button>}
+        {isAdmin && <button className="btn-editar-pagina" onClick={() => navigate("/?editar=1")}>Editar mi página</button>}
         {tiendaAbierta !== null && (
           <button className={`mobile-caja-btn${tiendaAbierta ? " abierta" : " cerrada"}`} onClick={() => { setMobileMenuOpen(false); toggleCaja(); }} disabled={cajaCargando}>
             <span className="caja-dot" style={{width:8,height:8,borderRadius:'50%',background:tiendaAbierta?'#14532d':'#991b1b'}} />
@@ -1207,7 +1207,7 @@ export default function Admin() {
         </div>
         {/* Botones desktop */}
         <div className="nav-right">
-          {isAdmin && <button className="btn-editar-pagina" onClick={() => navigate("/?editar=1")} title="Cambiar las fotos y videos de tu página">✏️ Editar mi página</button>}
+          {isAdmin && <button className="btn-editar-pagina" onClick={() => navigate("/?editar=1")} title="Cambiar las fotos, videos y textos de tu página">Editar mi página</button>}
           {isAdmin && <button className={`btn-historial${view==="sugerencias"?" active":""}`} onClick={() => setView(view==="sugerencias"?"hoy":"sugerencias")}>{view==="sugerencias"?"Volver":"Quejas y sugerencias"}</button>}
           {isAdmin && <button className={`btn-historial${view==="usuarios"?" active":""}`} onClick={() => { setView(view==="usuarios"?"hoy":"usuarios"); setSearch(""); setFilterStatus("todos"); }}>{view==="usuarios"?"Volver":"Usuarios"}</button>}
           {isAdmin && <button className={`btn-historial${view==="facturacion"?" active":""}`} onClick={() => { setView(view==="facturacion"?"hoy":"facturacion"); setSearch(""); setFilterStatus("todos"); }}>{view==="facturacion"?"Volver":"Facturación"}</button>}

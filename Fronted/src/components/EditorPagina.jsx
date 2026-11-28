@@ -101,7 +101,7 @@ export function BarraEdicion({ onSalir }) {
       <style>{CSS}</style>
       <div className="ed-espacio" />
       <div className="ed-barra">
-        <p><b>Estás editando tu página.</b> Baja y toca el botón que está sobre cada foto o video. Lo que subas <b>se publica de inmediato</b>. Videos: MP4 o WebM de máximo 20 MB.</p>
+        <p><b>Estás editando tu página.</b> Textos: toca los que tienen borde punteado. Fotos y videos: usa el botón que está sobre cada uno; lo que subas <b>se publica de inmediato</b> (videos MP4 o WebM, máximo 20 MB).</p>
         <BotonMedio clave="logo" etiqueta="📷 Cambiar logo" />
         <BotonMedio clave="taco-lateral" etiqueta="📷 Cambiar taco decorativo" />
         <button type="button" className="ed-salir" onClick={onSalir}>✓ Terminar y volver al panel</button>

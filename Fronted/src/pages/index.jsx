@@ -4,22 +4,25 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useMedios, PORTADAS } from "../data/medios";
 import { BotonMedio, BarraEdicion } from "../components/EditorPagina";
+import EditorTextos from "../components/EditorTextos";
+import T from "../components/Texto";
 import { almacenLocal } from "../data/almacen";
 
-const TICKER = ["Tacos al momento", "Salsas de la casa", "Limón y cilantro", "Tortilla recién hecha", "Nachos con queso", "Órale, pide ya"];
+// Las palabras viven en data/textos.js (editables por el dueño); aquí van las claves
+const TICKER = ["cinta-1", "cinta-2", "cinta-3", "cinta-4", "cinta-5", "cinta-6"];
 
 const ANTOJOS = [
-  { title: "Tacos Cochinita Pibil", tag: "Tacos", text: "Cochinita al pibil con cebolla morada, salsas de la casa y limón.", img: "foto-cochinita", alt: "Tacos de cochinita pibil sobre tabla de madera" },
-  { title: "Nachos Órale", tag: "Para picar", text: "Totopos crujientes con queso, pico de gallo y guacamole.", img: "foto-nachos", alt: "Nachos con queso derretido y pico de gallo" },
-  { title: "Charola de Tacos", tag: "Para compartir", text: "Varios tacos en una charola, con salsas y limón al lado.", img: "foto-charola", alt: "Charola de tacos con salsas" },
-  { title: "Directo del comal", tag: "Del comal", text: "Mira cómo los armamos: todo se hace al momento.", img: "foto-comal", video: "video-comal", alt: "Preparación de tacos" },
+  { img: "foto-cochinita", alt: "Tacos de cochinita pibil sobre tabla de madera" },
+  { img: "foto-nachos", alt: "Nachos con queso derretido y pico de gallo" },
+  { img: "foto-charola", alt: "Charola de tacos con salsas" },
+  { img: "foto-comal", video: "video-comal", alt: "Preparación de tacos" },
 ];
 
 
 const PASOS = [
-  { title: "Eliges tus tacos", text: "Escoge tus tacos, tus salsas y los extras que quieras desde el menú.", chips: ["Tacos", "Salsas", "Extras"], img: "foto-salsa", alt: "Tacos con salsa goteando", bg: "#fe2b24", fg: "#ffffff", accent: "#fbba24" },
-  { title: "Al comal, al momento", text: "Tortilla recién calentada, carne jugosa y todo armado cuando lo pides.", chips: ["Sin congelados", "Bien calientitos"], video: "video-proceso", alt: "Taco con limón", bg: "#1d1210", fg: "#fbf1e3", accent: "#fe2b24" },
-  { title: "A tu puerta", text: "Lo llevamos en 30–45 minutos. Pagas en línea, sin complicaciones.", chips: ["30–45 min", "Domicilio $7.000", "Pago en línea"], img: "foto-plato", alt: "Plato de tacos servido", bg: "#fbba24", fg: "#2a1204", accent: "#fe2b24" },
+  { chips: ["paso1-dato1", "paso1-dato2", "paso1-dato3"], img: "foto-salsa", alt: "Tacos con salsa goteando", bg: "#fe2b24", fg: "#ffffff", accent: "#fbba24" },
+  { chips: ["paso2-dato1", "paso2-dato2"], video: "video-proceso", alt: "Taco con limón", bg: "#1d1210", fg: "#fbf1e3", accent: "#fe2b24" },
+  { chips: ["paso3-dato1", { fijo: "Domicilio $7.000" }, "paso3-dato3"], img: "foto-plato", alt: "Plato de tacos servido", bg: "#fbba24", fg: "#2a1204", accent: "#fe2b24" },
 ];
 
 // Taco decorativo que asoma en diagonal desde un costado (PNG 360x360: no ampliar de ~260px).
@@ -85,13 +88,14 @@ const esAdmin = () => {
 };
 
 export default function Index() {
-  const navigate = useNavigate();
+  const irA = useNavigate();
   const medio = useMedios();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [tick, setTick] = useState(0);
   const [params] = useSearchParams();
   const editando = params.has("editar") && esAdmin();
+  const navigate = (ruta) => { if (!editando) irA(ruta); }; // editando, los botones no sacan de la página
 
   useEffect(() => {
     if (paused || editando) return; // editando no se mueve solo: el botón debe quedarse quieto
@@ -125,6 +129,7 @@ export default function Index() {
   }, []);
 
   return (
+    <EditorTextos activo={editando}>
     <div className="bg-background text-on-surface font-body-md overflow-x-hidden">
       <Navbar active="inicio" position="fixed" />
 
@@ -142,27 +147,27 @@ export default function Index() {
               <span className="w-6 h-6 rounded-md bg-primary-container flex items-center justify-center">
                 <span className="material-symbols-outlined text-white text-base flame" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
               </span>
-              <span className="font-label-md text-xs sm:text-sm text-on-surface">Tortilla al comal, salsa picando</span>
+              <span className="font-label-md text-xs sm:text-sm text-on-surface"><T k="hero-etiqueta" /></span>
             </div>
             <h1 className="rise font-display-lg text-[44px] leading-[1.05] sm:text-display-lg-mobile md:text-display-lg text-on-surface mb-5 md:mb-7" style={{ animationDelay: "0.25s" }}>
-              Tacos que te hacen decir{" "}
-              <span className="keyword inline-block -rotate-2 hover:rotate-0 transition-transform">¡Órale!</span>
+              <T k="hero-titulo" />{" "}
+              <span className="keyword inline-block -rotate-2 hover:rotate-0 transition-transform"><T k="hero-destacado" /></span>
             </h1>
             <p className="rise font-body-lg text-base sm:text-xl text-on-surface-variant mb-8 md:mb-10 max-w-xl" style={{ animationDelay: "0.4s" }}>
-              Elige tus tacos, tu salsa y tus extras. Los armamos al momento, bien calientitos, y los llevamos hasta tu puerta.
+              <T k="hero-texto" />
             </p>
             <div className="rise flex flex-col sm:flex-row gap-3 w-full sm:w-auto" style={{ animationDelay: "0.55s" }}>
               <button
                 className="btn-orale btn-orale--rojo btn-orale--grande"
                 onClick={() => navigate("/menu")}
               >
-                <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span>¡Quiero mis tacos!
+                <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span><T k="hero-boton" />
               </button>
               <button
                 className="bg-transparent border-2 border-primary text-primary px-8 py-4 md:px-10 md:py-5 rounded-full font-label-md text-base md:text-lg hover:bg-primary hover:text-on-primary transition-colors duration-300"
                 onClick={() => navigate("/ubicacion")}
               >
-                Dónde estamos
+                <T k="hero-boton2" />
               </button>
             </div>
           </div>
@@ -174,7 +179,7 @@ export default function Index() {
             </div>
             <div className="float-tilt absolute -left-3 sm:-left-8 bottom-16 bg-white text-on-primary rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2 font-label-md text-sm">
               <span className="w-3 h-3 rounded-full bg-primary-container pulse-live" />
-              Recién hecho · en comal
+              <T k="hero-sello" />
             </div>
             <img
               src={medio("logo")}
@@ -189,16 +194,22 @@ export default function Index() {
       </header>
 
       {/* Cinta de tacos */}
+      {editando ? (
+        <div className="bg-primary-container border-y-4 border-primary py-4 px-gutter flex flex-wrap justify-center gap-x-6 gap-y-3 font-display-lg text-xl text-white uppercase">
+          {TICKER.map((k) => <span key={k}><T k={k} /></span>)}
+        </div>
+      ) : (
       <div className="bg-primary-container border-y-4 border-primary overflow-hidden py-3 -rotate-1 scale-[1.02]" aria-hidden="true">
         <div className="marquee">
           {[...TICKER, ...TICKER, ...TICKER, ...TICKER].map((t, i) => (
             <span key={i} className="flex items-center font-display-lg text-xl md:text-2xl text-white uppercase whitespace-nowrap">
-              <span className="px-6">{t}</span>
+              <span className="px-6"><T k={t} /></span>
               <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
             </span>
           ))}
         </div>
       </div>
+      )}
 
       {/* Elige tu antojo: lista interactiva + media que cambia (video incluido) */}
       <section id="antojo" className="tex-grid overflow-hidden py-16 md:py-section-gap px-gutter">
@@ -206,17 +217,17 @@ export default function Index() {
         <div className="relative z-10 max-w-container-max mx-auto">
           <div className="mb-10 md:mb-14 max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary-container/15 text-primary rounded-full font-label-md text-label-md mb-4">
-              <span className="material-symbols-outlined text-sm">restaurant</span> EL MENÚ DE LA CASA
+              <span className="material-symbols-outlined text-sm">restaurant</span> <T k="antojo-etiqueta" />
             </span>
             <h2 className="font-headline-md text-[30px] md:text-headline-md text-on-surface leading-tight">
-              ¿Qué se te <span className="keyword">antoja</span> hoy?
+              <T k="antojo-titulo-1" /> <span className="keyword"><T k="antojo-titulo-2" /></span> <T k="antojo-titulo-3" />
             </h2>
           </div>
 
           <div className="grid md:grid-cols-[1fr_1.05fr] gap-8 md:gap-14 items-center">
             <ul className="order-2 md:order-1 space-y-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
               {ANTOJOS.map((a, i) => (
-                <li key={a.title}>
+                <li key={a.img}>
                   <button
                     onClick={() => setActive(i)}
                     aria-pressed={active === i}
@@ -227,9 +238,9 @@ export default function Index() {
                     <span className="flex items-center gap-4">
                       <span className={`font-display-lg text-2xl md:text-3xl ${active === i ? "text-primary" : "text-outline"}`}>0{i + 1}</span>
                       <span className="flex-1">
-                        <span className={`block font-headline-sm text-lg md:text-xl ${active === i ? "text-on-surface" : "text-on-surface-variant"}`}>{a.title}</span>
+                        <span className={`block font-headline-sm text-lg md:text-xl ${active === i ? "text-on-surface" : "text-on-surface-variant"}`}><T k={`antojo${i + 1}-titulo`} /></span>
                         <span className={`block font-body-md text-sm text-on-surface-variant transition-all duration-500 overflow-hidden ${active === i ? "max-h-24 opacity-100 mt-1" : "max-h-0 opacity-0"}`}>
-                          {a.text}
+                          <T k={`antojo${i + 1}-texto`} />
                         </span>
                       </span>
                       <span className={`material-symbols-outlined transition-transform ${active === i ? "text-primary-container rotate-45" : "text-outline"}`}>add</span>
@@ -243,18 +254,18 @@ export default function Index() {
                   className="bg-primary-container text-white px-8 py-4 rounded-full font-label-md text-label-md shadow-[0_5px_0_#8f0f0b] hover:translate-y-[2px] hover:shadow-[0_3px_0_#8f0f0b] transition-all"
                   onClick={() => navigate("/menu")}
                 >
-                  Ver el menú completo
+                  <T k="antojo-boton" />
                 </button>
               </li>
             </ul>
 
             <div className="order-1 md:order-2 relative aspect-[4/5] max-h-[620px] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(254,43,36,0.55)]">
               {ANTOJOS.map((a, i) => (
-                <div key={a.title} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+                <div key={a.img} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
                   <Media clave={a.video || a.img} portada={a.video && a.img} vertical className="w-full h-full object-cover" alt={a.alt} />
                 </div>
               ))}
-              <span className="absolute top-4 left-4 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md">{ANTOJOS[active].tag}</span>
+              <span className="absolute top-4 left-4 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md"><T k={`antojo${active + 1}-etiqueta`} /></span>
               {editando && <BotonMedio key={active} clave={ANTOJOS[active].video || ANTOJOS[active].img} nota={`Antojo ${active + 1}. Toca la lista para cambiar otro`} />}
             </div>
           </div>
@@ -265,22 +276,22 @@ export default function Index() {
       <section id="proceso" className="tex-warm py-16 md:py-section-gap px-gutter">
         <div className="max-w-container-max mx-auto">
           <h2 className="font-headline-md text-[30px] md:text-headline-md text-on-surface text-center mb-10 md:mb-16">
-            Del comal a <span className="keyword">tu puerta</span>
+            <T k="proceso-titulo" /> <span className="keyword"><T k="proceso-destacado" /></span>
           </h2>
           <div className="space-y-8 md:space-y-14">
             {PASOS.map((p, i) => (
               <article
-                key={p.title}
+                key={p.bg}
                 className="grid md:grid-cols-2 gap-0 rounded-[2rem] overflow-hidden border-2 border-outline-variant shadow-2xl md:h-[460px]"
                 style={{ background: p.bg, color: p.fg }}
               >
                 <div className={`p-8 md:p-12 flex flex-col justify-center gap-4 ${i % 2 ? "md:order-2" : ""}`}>
                   <span className="font-display-lg text-6xl md:text-8xl opacity-90" style={{ color: p.accent }}>0{i + 1}</span>
-                  <h3 className="font-headline-md text-[26px] md:text-3xl leading-tight">{p.title}</h3>
-                  <p className="font-body-md text-body-md opacity-90 max-w-md">{p.text}</p>
+                  <h3 className="font-headline-md text-[26px] md:text-3xl leading-tight"><T k={`paso${i + 1}-titulo`} /></h3>
+                  <p className="font-body-md text-body-md opacity-90 max-w-md"><T k={`paso${i + 1}-texto`} /></p>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {p.chips.map((c) => (
-                      <span key={c} className="px-3 py-1.5 rounded-full text-sm font-label-md" style={{ background: "rgba(0,0,0,0.22)" }}>{c}</span>
+                      <span key={c.fijo || c} className="px-3 py-1.5 rounded-full text-sm font-label-md" style={{ background: "rgba(0,0,0,0.22)" }}>{c.fijo || <T k={c} />}</span>
                     ))}
                   </div>
                 </div>
@@ -300,7 +311,7 @@ export default function Index() {
         <SideTaco className="-right-14 top-10 !w-36 lg:!w-48" rot={16} flip delay={1.8} />
         <div className="relative z-10 max-w-container-max mx-auto">
           <div className="text-center mb-10 md:mb-14">
-            <h2 className="font-headline-md text-[30px] md:text-headline-md text-primary mb-4">Pura casa, pura sazón</h2>
+            <h2 className="font-headline-md text-[30px] md:text-headline-md text-primary mb-4"><T k="mosaico-titulo" /></h2>
             <div className="w-24 h-1.5 bg-primary-container mx-auto rounded-full" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[200px] gap-3 md:gap-5">
@@ -308,7 +319,7 @@ export default function Index() {
               <Media clave="foto-cochinita" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Tacos cochinita pibil con cebolla morada y salsas" />
               {editando && <BotonMedio clave="foto-cochinita" nota="También es el antojo 1" />}
               <figcaption className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
-                <span className="font-display-lg text-2xl md:text-3xl text-primary">Cochinita Pibil</span>
+                <span className="font-display-lg text-2xl md:text-3xl text-primary"><T k="mosaico-foto" /></span>
               </figcaption>
             </figure>
             <figure className="group relative row-span-2 rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
@@ -322,8 +333,8 @@ export default function Index() {
             <div className="rounded-[2rem] bg-primary text-on-primary p-5 flex flex-col justify-between card-hot border-2 border-transparent">
               <span className="material-symbols-outlined text-4xl flame" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
               <div>
-                <p className="font-display-lg text-3xl md:text-4xl leading-none">30–45</p>
-                <p className="font-label-md text-label-md">minutos a tu puerta</p>
+                <p className="font-display-lg text-3xl md:text-4xl leading-none"><T k="mosaico-tiempo" /></p>
+                <p className="font-label-md text-label-md"><T k="mosaico-tiempo-texto" /></p>
               </div>
             </div>
             <figure className="group relative col-span-2 rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
@@ -334,7 +345,7 @@ export default function Index() {
               onClick={() => navigate("/menu")}
               className="group col-span-2 rounded-[2rem] bg-primary-container text-white p-5 md:p-8 flex flex-col justify-between text-left card-hot border-2 border-transparent"
             >
-              <span className="font-display-lg text-2xl md:text-3xl leading-tight">¡Pide ya!</span>
+              <span className="font-display-lg text-2xl md:text-3xl leading-tight"><T k="mosaico-boton" /></span>
               <span className="material-symbols-outlined text-3xl self-end group-hover:translate-x-2 transition-transform">arrow_forward</span>
             </button>
           </div>
@@ -345,20 +356,20 @@ export default function Index() {
       <section id="experience" className="tex-ember py-16 md:py-24 px-gutter overflow-hidden">
         <div className="relative z-10 max-w-container-max mx-auto grid md:grid-cols-[1.1fr_0.9fr] items-center gap-10 md:gap-16">
           <div className="text-center md:text-left">
-            <h2 className="font-headline-md text-[30px] md:text-headline-md mb-4 md:mb-6 text-primary">Calientitos, a tu Puerta</h2>
+            <h2 className="font-headline-md text-[30px] md:text-headline-md mb-4 md:mb-6 text-primary"><T k="cierre-titulo" /></h2>
             <p className="font-body-lg text-base md:text-body-lg mb-8 md:mb-10 text-on-surface-variant max-w-xl mx-auto md:mx-0">
-              Sin filas ni complicaciones: pides, nosotros armamos los tacos al momento y tú esperas en casa con la salsa lista.
+              <T k="cierre-texto" />
             </p>
             <button
               className="btn-orale btn-orale--grande w-full max-w-xs sm:w-auto sm:max-w-none"
               onClick={() => navigate("/menu")}
             >
-              <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span>¡Órale, a pedir!
+              <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span><T k="cierre-boton" />
             </button>
             <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8 border-t border-outline-variant pt-8 md:pt-10 text-on-surface">
               <div className="flex flex-row sm:flex-col items-center md:items-start justify-center gap-3 sm:gap-2">
                 <span className="material-symbols-outlined text-2xl md:text-3xl text-primary">schedule</span>
-                <span className="font-label-md text-label-md">Entrega en 30–45 min</span>
+                <span className="font-label-md text-label-md"><T k="cierre-dato1" /></span>
               </div>
               <div className="flex flex-row sm:flex-col items-center md:items-start justify-center gap-3 sm:gap-2">
                 <span className="material-symbols-outlined text-2xl md:text-3xl text-primary">moped</span>
@@ -366,7 +377,7 @@ export default function Index() {
               </div>
               <div className="flex flex-row sm:flex-col items-center md:items-start justify-center gap-3 sm:gap-2">
                 <span className="material-symbols-outlined text-2xl md:text-3xl text-primary">payments</span>
-                <span className="font-label-md text-label-md">Pago en línea</span>
+                <span className="font-label-md text-label-md"><T k="cierre-dato3" /></span>
               </div>
             </div>
           </div>
@@ -378,7 +389,8 @@ export default function Index() {
       </section>
 
       <Footer />
-      {editando && <BarraEdicion onSalir={() => navigate("/admin")} />}
+      {editando && <BarraEdicion onSalir={() => irA("/admin")} />}
     </div>
+    </EditorTextos>
   );
 }

@@ -13,6 +13,7 @@ const tiendaRoutes = require("./routes/tienda");
 const wompiRoutes = require("./routes/wompi");
 const facturacionRoutes = require("./routes/facturacion");
 const mediosRoutes = require("./routes/medios");
+const textosRoutes = require("./routes/textos");
 const limiters = require("./middlewares/limiters");
 const pool = require("./db");
 const { validarEntorno, revisarClavesPorDefecto } = require("./utils/seguridadInicial");
@@ -67,6 +68,7 @@ app.use("/api/wompi", wompiRoutes);
 app.use("/api/facturacion", facturacionRoutes);
 app.use("/api/productos", productosRoutes);
 app.use("/api/medios", mediosRoutes);
+app.use("/api/textos", textosRoutes);
 
 // ─── Manejo de errores global ────────────────────────────────────────────────
 app.use((err, req, res, _next) => {

@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMedios } from "../data/medios";
+import { Edicion } from "../data/edicion";
+import T from "./Texto";
 
 const LINKS = [
-  { id: "inicio", label: "Inicio", to: "/" },
-  { id: "ubicacion", label: "Ubicación", to: "/ubicacion" },
-  { id: "sugerencias", label: "Sugerencias y reclamos", to: "/sugerencias" },
+  { id: "inicio", to: "/" },
+  { id: "ubicacion", to: "/ubicacion" },
+  { id: "sugerencias", to: "/sugerencias" },
 ];
 
 const POSITION_CLASS = {
@@ -17,9 +19,11 @@ const POSITION_CLASS = {
 export default function Navbar({ active, position = "sticky", rightSlot, showLinks = true, showPedir = true }) {
   const navigate = useNavigate();
   const medio = useMedios();
+  const editando = Boolean(useContext(Edicion));
   const [menuOpen, setMenuOpen] = useState(false);
 
   const goTo = (to) => {
+    if (editando) return; // editando no se sale de la página: se sale con "Terminar"
     setMenuOpen(false);
     navigate(to);
   };
@@ -53,7 +57,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
                   goTo(link.to);
                 }}
               >
-                {link.label}
+                <T k={`nav-${link.id}`} />
               </a>
             ))}
           </div>
@@ -65,7 +69,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
               className="btn-orale flex-shrink-0"
               onClick={() => goTo("/menu")}
             >
-              <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span>¡A comer!
+              <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span><T k="nav-pedir" />
             </button>
           ))}
 
@@ -103,7 +107,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
                   goTo(link.to);
                 }}
               >
-                {link.label}
+                <T k={`nav-${link.id}`} />
               </a>
             ))}
           </div>
