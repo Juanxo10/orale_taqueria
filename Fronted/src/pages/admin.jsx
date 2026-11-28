@@ -2,7 +2,8 @@ import { Fragment, useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../config";
 import { useMenu, cargarMenu, groupExtras } from "../data/menuData";
-import { AREAS, areaDe, areasDe, faltanAreas } from "../data/areas";
+import { AREAS, areaDe, areasDe, faltanAreas, completosDe } from "../data/areas";
+import Estacion from "../components/Estacion";
 import Facturacion from "../components/Facturacion";
 import Productos from "../components/Productos";
 import logo from "../assets/Logo_tacos.jpg";
@@ -559,7 +560,6 @@ select.btn-historial option,select.mobile-nav-btn option{color:#222;background:#
 .area-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem;}
 .area-chip{border:1.5px solid #fbba24;background:#fff3d6;color:#7a4d00;border-radius:999px;padding:.25rem .7rem;font-size:.7rem;font-weight:700;cursor:pointer;}
 .area-chip.lista{border-color:#4A7C59;background:#d4ead4;color:#2D4A2F;}
-.area-chip:disabled{cursor:default;}
 .price-total{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;color:var(--brand);font-size:.95rem;}
 .sug-filter-btn.active{background:var(--brand);border-color:var(--brand);}
 .btn-new-user,.btn-modal-save{background:var(--brand);box-shadow:0 3px 0 var(--brand-deep);}
@@ -635,12 +635,13 @@ export default function Admin() {
 
   // ── Notificaciones de nuevo pedido ────────────────────────
   const knownIdsRef = useRef(null); // null = primera carga (no notificar)
+  const completosRef = useRef(null); // pedidos ya completos, para avisar a caja una sola vez
   const [newOrderToast, setNewOrderToast] = useState(null); // { count, nombre }
   // Solo el computador de cocina debe tenerlo activo (se guarda por navegador)
   const [autoPrint, setAutoPrint] = useState(() => almacenLocal.get("autoPrint") === "1");
   const autoPrintRef = useRef(autoPrint);
-  const toggleAutoPrint = () => {
-    const v = !autoPrint;
+  const toggleAutoPrint = () => guardarAutoPrint(!autoPrint);
+  const guardarAutoPrint = (v) => {
     setAutoPrint(v);
     autoPrintRef.current = v;
     almacenLocal.set("autoPrint", v ? "1" : "0");
@@ -652,6 +653,8 @@ export default function Admin() {
     setArea(v);
     areaRef.current = v;
     almacenLocal.set("area", v);
+    setMobileMenuOpen(false);
+    if (v) { setView("hoy"); guardarAutoPrint(true); }
   };
   const itemsVisibles = (o) => groupExtras(o.extraItems).filter((g) => !areaRef.current || areaDe(g.cat) === areaRef.current);
   const [showNotifBanner, setShowNotifBanner] = useState(
@@ -782,6 +785,10 @@ export default function Admin() {
         const incoming = data.filter((o) => isToday(o.hora));
         const incomingIds = new Set(incoming.map((o) => o.id));
 
+        const completos = completosDe(incoming, (o) => groupExtras(o.extraItems));
+        const recienCompletos = completosRef.current ? completos.filter((o) => !completosRef.current.has(o.id)) : [];
+        completosRef.current = new Set(completos.map((o) => o.id));
+
         if (knownIdsRef.current === null) {
           // Primera carga: registrar IDs sin notificar
           knownIdsRef.current = incomingIds;
@@ -824,6 +831,18 @@ export default function Admin() {
           }
         } else {
           knownIdsRef.current = incomingIds;
+        }
+
+        // Va después del aviso de pedido nuevo: si coinciden, manda el de "completo"
+        if (recienCompletos.length && !areaRef.current) {
+          const texto = `Pedido ${recienCompletos.map((o) => `#${o.id}`).join(", ")} completo`;
+          playAlertSound();
+          setNewOrderToast({ count: 0, nombre: texto });
+          if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+          toastTimerRef.current = setTimeout(() => setNewOrderToast(null), 15000);
+          if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+            new Notification(texto, { body: "Cocina y barra terminaron", icon: "/orale-icon.png", tag: "pedido-completo" });
+          }
         }
       })
       .catch((err) => { console.error("Error al cargar pedidos:", err); setOrdersLoading(false); });
@@ -948,29 +967,30 @@ export default function Admin() {
 
 
   const marcarArea = async (id, a, listo) => {
+    let ok = false;
     try {
       const res = await apiFetch(`${API_URL}/api/pedidos/${id}/area`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ area: a, listo }),
       });
-      if (!res.ok) alert((await res.json().catch(() => ({}))).error || "No se pudo marcar el área");
+      ok = res.ok;
+      if (!ok) alert((await res.json().catch(() => ({}))).error || "No se pudo marcar el área");
     } catch (err) {
       console.error("Error al marcar área:", err);
       alert("Sin conexión: no se guardó");
     }
     fetchOrders(); // muestra lo que quedó guardado, incluida la marca de la otra área
+    return ok;
   };
 
-  // Estado por área: en caja salen las dos (solo si el pedido las junta); en una estación, su botón
+  // Caja: estado de cada área en los pedidos que las juntan (también puede marcarlas)
   const filaAreas = (o) => {
     const areas = areasDe(groupExtras(o.extraItems));
-    const mias = area ? areas.filter((a) => a === area) : areas.length > 1 ? areas : [];
-    if (!mias.length || !["nuevo", "preparando"].includes(o.status)) return null;
-    const otra = area && areas.find((a) => a !== area);
+    if (areas.length < 2 || !["nuevo", "preparando"].includes(o.status)) return null;
     return (
       <div className="area-row">
-        {mias.map((a) => {
+        {areas.map((a) => {
           const lista = o.areas_listas?.includes(a);
           return (
             <button key={a} className={`area-chip${lista ? " lista" : ""}`} onClick={() => marcarArea(o.id, a, !lista)}>
@@ -978,11 +998,6 @@ export default function Admin() {
             </button>
           );
         })}
-        {otra && (
-          <button className={`area-chip${o.areas_listas?.includes(otra) ? " lista" : ""}`} disabled>
-            {AREAS[otra]}: {o.areas_listas?.includes(otra) ? "lista ✓" : "pendiente"}
-          </button>
-        )}
       </div>
     );
   };
@@ -1069,7 +1084,7 @@ export default function Admin() {
     const matchFilter = filterStatus === "todos" || o.status === filterStatus;
     const q = search.toLowerCase();
     const matchSearch = !q || o.nombre.toLowerCase().includes(q) || o.tel.includes(q) || o.addr.toLowerCase().includes(q);
-    return matchFilter && matchSearch && itemsVisibles(o).length > 0;
+    return matchFilter && matchSearch;
   }).sort((a, b) => a.id - b.id);
 
   const histFiltered = pastOrders.filter((o) => {
@@ -1100,6 +1115,17 @@ export default function Admin() {
   const stEntregado = todayOrders.filter((o) => o.status === "entregado").length;
   const ingresos = todayOrders.filter((o) => o.status !== "cancelado").reduce((s, o) => s + o.total, 0);
   const histIngresos = histFiltered.filter((o) => o.status !== "cancelado").reduce((s, o) => s + o.total, 0);
+
+  if (area) {
+    return (
+      <Estacion
+        area={area} orders={todayOrders} cargando={ordersLoading}
+        onCambiarArea={cambiarVistaArea} onMarcar={marcarArea} onImprimir={printOrder}
+        autoPrint={autoPrint} onAutoPrint={toggleAutoPrint}
+        sonidoActivo={soundReady} onActivarSonido={activarSonido} onSalir={handleLogout}
+      />
+    );
+  }
 
   return (
     <>
@@ -1278,7 +1304,7 @@ export default function Admin() {
                     
                     <><div className="bowl-item" style={{ marginBottom: ".85rem" }}><div className="bowl-tags"><span className="btag inc">Desechables +{desechables(o)}</span></div></div></>
                     {filaAreas(o)}
-                    {itemsVisibles(o).map(({ cat, items }) => (
+                    {groupExtras(o.extraItems).map(({ cat, items }) => (
                       <Fragment key={cat}>
                         <span className="oc-section-lbl">{cat}</span>
                         <div className="bowl-item" style={{ marginBottom: ".85rem" }}>
@@ -1309,7 +1335,6 @@ export default function Admin() {
                     </div>
                     <div className="footer-actions">
                       <button className="btn-print" onClick={() => printOrder(o)} title="Imprimir ticket de cocina">🖨️ Imprimir</button>
-                      {!area && (<>
                       {o.status === "nuevo" && (
                         <>
                           <button className="action-btn btn-advance" onClick={() => changeStatus(o.id, "preparando")}>Preparar pedido</button>
@@ -1339,7 +1364,6 @@ export default function Admin() {
                           {o.estado_pago === "rechazado" || o.estado_pago === "error" ? "Pago rechazado" : "Pedido cancelado"}
                         </span>
                       )}
-                      </>)}
                     </div>
                   </div>
                 </div>
