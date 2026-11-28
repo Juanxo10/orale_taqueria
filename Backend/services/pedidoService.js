@@ -180,6 +180,7 @@ async function listarPedidos() {
       pago: p.metodo_pago,
       tipo_entrega: p.tipo_entrega || "domicilio",
       status: p.estado,
+      areas_listas: p.areas_listas || [],
       estado_pago: p.estado_pago,
       subtotal: p.subtotal,
       domicilio: p.domicilio,
@@ -205,6 +206,28 @@ async function cambiarEstado(id, estado) {
   );
   if (!res.rows.length) {
     throw { status: 404, message: "Pedido no encontrado" };
+  }
+  invalidarCache();
+  return res.rows[0];
+}
+
+// ── Marcar la parte de un área (cocina / barra) ──────────
+// Un solo UPDATE: si las dos áreas marcan a la vez, ninguna borra la marca de la otra.
+async function marcarArea(id, area, listo) {
+  if (!["cocina", "barra"].includes(area) || typeof listo !== "boolean") {
+    throw { status: 400, message: "Área inválida" };
+  }
+  const res = await pool.query(
+    `UPDATE pedidos
+     SET areas_listas = CASE WHEN $3::boolean THEN array_append(array_remove(areas_listas, $2::text), $2::text)
+                             ELSE array_remove(areas_listas, $2::text) END,
+         estado = 'preparando'
+     WHERE id = $1 AND estado IN ('nuevo', 'preparando')
+     RETURNING id, estado, areas_listas`,
+    [id, area, listo]
+  );
+  if (!res.rows.length) {
+    throw { status: 409, message: "El pedido ya no está en preparación" };
   }
   invalidarCache();
   return res.rows[0];
@@ -319,4 +342,4 @@ async function revisarPendientesWompi() {
   }
 }
 
-module.exports = { crearPedido, listarPedidos, cambiarEstado, updateWompiPayment, warmup, invalidarCache, revisarPendientesWompi };
+module.exports = { crearPedido, listarPedidos, cambiarEstado, marcarArea, updateWompiPayment, warmup, invalidarCache, revisarPendientesWompi };

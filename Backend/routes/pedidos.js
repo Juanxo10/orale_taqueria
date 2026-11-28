@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { authenticate, requireAdmin, requireStaff } = require("../middlewares/authMiddleware");
 const limiters = require("../middlewares/limiters");
-const { crearPedido, listarPedidos, cambiarEstado } = require("../services/pedidoService");
+const { crearPedido, listarPedidos, cambiarEstado, marcarArea } = require("../services/pedidoService");
 const { obtenerEstadisticas } = require("../services/estadisticaService");
 
 const router = Router();
@@ -59,6 +59,19 @@ router.patch("/:id/estado", authenticate, requireStaff, async (req, res) => {
       return res.status(err.status).json({ error: err.message });
     }
     console.error("Error al cambiar estado:", err);
+    res.status(500).json({ error: "Error interno" });
+  }
+});
+
+// PATCH /api/pedidos/:id/area — cocina o barra marca su parte como lista (personal autenticado)
+router.patch("/:id/area", authenticate, requireStaff, async (req, res) => {
+  try {
+    if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: "Id inválido" });
+    const { area, listo } = req.body || {};
+    res.json(await marcarArea(req.params.id, area, listo));
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error("Error al marcar área:", err);
     res.status(500).json({ error: "Error interno" });
   }
 });
