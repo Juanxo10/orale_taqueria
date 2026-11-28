@@ -236,8 +236,14 @@ async function marcarArea(id, area, listo) {
 // ── Actualizar pago Wompi ─────────────────────────────────
 // Llamado desde el webhook de Wompi para registrar el resultado
 async function updateWompiPayment(numero_pedido, wompiTransactionId, estadoPago) {
+  // Un pago todavía pendiente no cambia nada (antes cancelaba el pedido)
+  if (!["aprobado", "rechazado", "error"].includes(estadoPago)) return null;
+
   // Si el pago fue aprobado → activar el pedido (pasa a 'nuevo' y aparece en admin)
   // Si fue rechazado/error  → cancelar el pedido (no aparece en admin)
+  // Un mismo pedido puede tener varios intentos: el aprobado revive el pedido que canceló un intento fallido,
+  // y un intento fallido no cancela el pedido ya pagado (solo la anulación de esa misma transacción).
+  // Lo ya pagado y cancelado por el personal (estado_pago 'aprobado') no se revive.
   const nuevoEstado = estadoPago === "aprobado" ? "nuevo" : "cancelado";
 
   const res = await pool.query(
@@ -245,9 +251,12 @@ async function updateWompiPayment(numero_pedido, wompiTransactionId, estadoPago)
      SET wompi_transaction_id = $1, estado_pago = $2, estado = $3
      WHERE numero_pedido = $4
        AND metodo_pago = 'Transferencia Wompi'
-       AND estado IN ('pendiente_pago', 'nuevo')
+       AND CASE WHEN $5::boolean
+             THEN estado IN ('pendiente_pago', 'nuevo') OR (estado = 'cancelado' AND estado_pago IS DISTINCT FROM 'aprobado')
+             ELSE estado = 'pendiente_pago' OR (estado = 'nuevo' AND wompi_transaction_id = $1)
+           END
      RETURNING id, numero_pedido, estado_pago, estado`,
-    [wompiTransactionId, estadoPago, nuevoEstado, numero_pedido]
+    [wompiTransactionId, estadoPago, nuevoEstado, numero_pedido, estadoPago === "aprobado"]
   );
   if (!res.rows.length) {
     throw { status: 404, message: "Pedido no encontrado" };
@@ -266,6 +275,10 @@ async function warmup() {
   }
 }
 
+// De varios intentos de un mismo pedido manda el aprobado; si no, uno que siga en curso
+const elegirTransaccion = (lista) =>
+  lista.find((t) => t.status === "APPROVED") || lista.find((t) => t.status === "PENDING") || lista[0];
+
 // ── Job: revisar pedidos Wompi pendientes ──────────────────
 async function revisarPendientesWompi() {
   let pendientes;
@@ -274,9 +287,11 @@ async function revisarPendientesWompi() {
       `SELECT numero_pedido, wompi_transaction_id
        FROM pedidos
        WHERE metodo_pago = 'Transferencia Wompi'
-         AND estado = 'pendiente_pago'
-         AND creado_en < NOW() - INTERVAL '2 minutes'
-         AND creado_en > NOW() - INTERVAL '24 hours'`
+         AND (
+           (estado = 'pendiente_pago' AND creado_en > NOW() - INTERVAL '24 hours')
+           OR (estado = 'cancelado' AND estado_pago IN ('rechazado', 'error') AND creado_en > NOW() - INTERVAL '1 hour')
+         )
+         AND creado_en < NOW() - INTERVAL '2 minutes'`
     );
     pendientes = res.rows;
   } catch (e) {
@@ -325,7 +340,7 @@ async function revisarPendientesWompi() {
       if (!r.ok) continue;
 
       const data = JSON.parse(text);
-      const tx = Array.isArray(data?.data) ? data.data[0] : data?.data;
+      const tx = elegirTransaccion([].concat(data?.data || []));
       if (!tx) { console.log(`Job Wompi: sin transacción para ${pedido.numero_pedido}`); continue; }
 
       console.log(`Job Wompi: ${pedido.numero_pedido} status=${tx.status}`);
