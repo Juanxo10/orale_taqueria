@@ -50,7 +50,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
                 className={
                   active === link.id
                     ? "font-label-md text-label-md text-white border-b-2 border-white pb-1 transition-colors"
-                    : "font-label-md text-label-md text-white/80 hover:text-white transition-colors"
+                    : "font-label-md text-label-md text-white hover:text-white transition-colors"
                 }
                 href={link.to}
                 onClick={(e) => {
@@ -76,7 +76,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
 
           {showLinks && (
             <button
-              className="md:hidden flex-shrink-0 w-11 h-11 flex items-center justify-center text-white/80 hover:text-white transition-colors"
+              className="md:hidden flex-shrink-0 w-11 h-11 flex items-center justify-center text-white hover:text-white transition-colors"
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={menuOpen}
@@ -100,7 +100,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
                 className={
                   active === link.id
                     ? "font-label-md text-label-md text-white py-3 border-b border-white/10 transition-colors"
-                    : "font-label-md text-label-md text-white/80 hover:text-white py-3 border-b border-white/10 transition-colors"
+                    : "font-label-md text-label-md text-white hover:text-white py-3 border-b border-white/10 transition-colors"
                 }
                 href={link.to}
                 onClick={(e) => {

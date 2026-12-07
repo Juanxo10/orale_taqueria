@@ -247,14 +247,14 @@ export default function Index() {
                     }`}
                   >
                     <span className="flex items-center gap-4">
-                      <span className={`font-display-lg text-2xl md:text-3xl ${active === i ? "text-primary" : "text-outline"}`}>0{i + 1}</span>
+                      <span className={`font-display-lg text-2xl md:text-3xl ${active === i ? "text-primary" : "text-white"}`}>0{i + 1}</span>
                       <span className="flex-1">
                         <span className={`block font-headline-sm text-lg md:text-xl ${active === i ? "text-on-surface" : "text-on-surface-variant"}`}>{a.name}</span>
                         <span className={`block font-body-md text-sm text-on-surface-variant transition-all duration-500 overflow-hidden ${active === i ? "max-h-24 opacity-100 mt-1" : "max-h-0 opacity-0"}`}>
                           <span className="line-clamp-3">{a.desc}</span>
                         </span>
                       </span>
-                      <span className={`material-symbols-outlined transition-transform ${active === i ? "text-primary-container rotate-45" : "text-outline"}`}>add</span>
+                      <span className={`material-symbols-outlined transition-transform ${active === i ? "text-primary-container rotate-45" : "text-white"}`}>add</span>
                     </span>
                     {active === i && !paused && <span key={tick} className="absolute left-0 bottom-0 h-1 bg-primary progress-bar" />}
                   </button>

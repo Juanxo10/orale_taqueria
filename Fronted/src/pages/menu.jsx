@@ -15,7 +15,7 @@ const FOTOS = Object.fromEntries(
 const slug = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 const CSS = `
-:root{--red:#f60202;--red-d:#a80000;--yel:#ff3b30;--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2e2e2e;--txt:#f5f5f5;--mut:#bdbdbd;}
+:root{--red:#f60202;--red-d:#a80000;--yel:#ff3b30;--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2e2e2e;--txt:#ffffff;--mut:#ffffff;}
 .mn{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
 .mn *{box-sizing:border-box;}
 .mn-body{position:relative;}

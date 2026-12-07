@@ -31,7 +31,7 @@ const TIPOS = {
 };
 
 const field =
-  "w-full bg-surface-container-lowest border-2 px-4 py-3 rounded-2xl outline-none transition-all font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-4 focus:ring-primary/25";
+  "w-full bg-surface-container-lowest border-2 px-4 py-3 rounded-2xl outline-none transition-all font-body-md text-on-surface placeholder:text-white focus:border-primary focus:ring-4 focus:ring-primary/25";
 
 export default function Sugerencias() {
   const [form, setForm] = useState({ nombre: "", mensaje: "" });
