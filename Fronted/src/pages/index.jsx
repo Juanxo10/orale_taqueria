@@ -102,7 +102,7 @@ export default function Index() {
   const antojos = ANTOJOS.flatMap((nombre) => {
     for (const c of menu) {
       const p = c.items.find((i) => i.name === nombre);
-      if (p) return [{ ...p, cat: c.cat, foto: FOTOS_MENU[p.name] }];
+      if (p) return [{ ...p, cat: c.cat, foto: p.foto || FOTOS_MENU[p.name] }];
     }
     return [];
   });
