@@ -371,7 +371,7 @@ export default function Index() {
               <T k="cierre-texto" />
             </p>
             <button
-              className="btn-orale btn-orale--grande w-full max-w-xs sm:w-auto sm:max-w-none"
+              className="btn-orale btn-orale--rojo btn-orale--grande w-full max-w-xs sm:w-auto sm:max-w-none"
               onClick={() => navigate("/menu")}
             >
               <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span><T k="cierre-boton" />
