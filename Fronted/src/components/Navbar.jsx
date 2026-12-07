@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useMedios } from "../data/medios";
 import { Edicion } from "../data/edicion";
 import T from "./Texto";
+import logoMuneco from "../assets/logo_muñeco.png";
 
 const LINKS = [
   { id: "inicio", to: "/" },
@@ -38,7 +39,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
           onClick={() => goTo("/")}
           aria-label="Ir al inicio"
         >
-          <img alt="Órale Tacos" className="h-12 md:h-16 w-auto object-contain rounded-lg transition-transform duration-300 hover:rotate-[-4deg] hover:scale-105" src={medio("logo")} />
+          <img alt="Órale Tacos" className="h-12 md:h-16 w-auto object-contain rounded-lg transition-transform duration-300 hover:rotate-[-4deg] hover:scale-105" src={logoMuneco} />
         </button>
 
         {showLinks && (
