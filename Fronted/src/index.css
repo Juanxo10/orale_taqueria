@@ -293,6 +293,6 @@ body {
 .btn-orale:active { transform: rotate(0) translateY(5px); box-shadow: 0 0 0 var(--sh); }
 .btn-orale:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .btn-orale--rojo { --bg: #f60202; --fg: #fff; --sh: #000; }
-.btn-orale--blanco { --bg: #fff; --fg: #f60202; --sh: #000; text-shadow: none; }
+.btn-orale--blanco { --bg: #fff; --fg: #0a0a0a; --sh: #a80000; text-shadow: none; }
 .btn-orale--grande { font-size: 1.75rem; padding: .7rem 2rem .6rem; }
 @media (prefers-reduced-motion: reduce) { .btn-orale, .btn-orale:hover, .btn-orale:active { transform: none; transition: none; } }
