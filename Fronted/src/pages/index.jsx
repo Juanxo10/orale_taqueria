@@ -23,9 +23,9 @@ const FOTOS_MENU = Object.fromEntries(
 
 
 const PASOS = [
-  { chips: ["paso1-dato1", "paso1-dato2", "paso1-dato3"], img: "foto-salsa", alt: "Tacos con salsa goteando", bg: "#fe2b24", fg: "#ffffff", accent: "#fbba24" },
-  { chips: ["paso2-dato1", "paso2-dato2"], video: "video-proceso", alt: "Taco con limón", bg: "#1d1210", fg: "#fbf1e3", accent: "#fe2b24" },
-  { chips: ["paso3-dato1", { fijo: "Domicilio $7.000" }, "paso3-dato3"], img: "foto-plato", alt: "Plato de tacos servido", bg: "#fbba24", fg: "#2a1204", accent: "#fe2b24" },
+  { chips: ["paso1-dato1", "paso1-dato2", "paso1-dato3"], img: "foto-salsa", alt: "Tacos con salsa goteando", bg: "#f60202", fg: "#ffffff", accent: "#0a0a0a" },
+  { chips: ["paso2-dato1", "paso2-dato2"], video: "video-proceso", alt: "Taco con limón", bg: "#111111", fg: "#f5f5f5", accent: "#f60202" },
+  { chips: ["paso3-dato1", { fijo: "Domicilio $7.000" }, "paso3-dato3"], img: "foto-plato", alt: "Plato de tacos servido", bg: "#a80000", fg: "#ffffff", accent: "#0a0a0a" },
 ];
 
 // Personaje decorativo que asoma en diagonal desde un costado.
@@ -147,7 +147,7 @@ export default function Index() {
       {/* Hero */}
       <header className="tex-ember min-h-[100svh] w-full flex items-center overflow-hidden pt-32 pb-20 md:pt-28 md:pb-16">
         <svg className="absolute inset-0 w-full h-full z-0 opacity-30 pointer-events-none" aria-hidden="true">
-          <path className="draw-line" d="M0 120 H140 Q170 120 170 150 V260" fill="none" stroke="#fbba24" strokeWidth="2" strokeDasharray="6 10" />
+          <path className="draw-line" d="M0 120 H140 Q170 120 170 150 V260" fill="none" stroke="#ff3b30" strokeWidth="2" strokeDasharray="6 10" />
         </svg>
 
         <SideTaco className="-left-10 lg:-left-12 -bottom-6" rot={-22} />
@@ -184,7 +184,7 @@ export default function Index() {
           </div>
 
           <div className="rise relative mx-auto w-full max-w-sm md:max-w-md" style={{ animationDelay: "0.4s" }}>
-            <div className="float-soft relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] rotate-2">
+            <div className="float-soft relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(246,2,2,0.6)] rotate-2">
               <Media clave="foto-charola" className="w-full h-full object-cover" alt="Charola de tacos con salsas y limón" lazy={false} />
               {editando && <BotonMedio clave="foto-charola" />}
             </div>
@@ -262,7 +262,7 @@ export default function Index() {
               ))}
               <li className="pt-4">
                 <button
-                  className="bg-primary-container text-white px-8 py-4 rounded-full font-label-md text-label-md shadow-[0_5px_0_#8f0f0b] hover:translate-y-[2px] hover:shadow-[0_3px_0_#8f0f0b] transition-all"
+                  className="bg-primary-container text-white px-8 py-4 rounded-full font-label-md text-label-md shadow-[0_5px_0_#7a0000] hover:translate-y-[2px] hover:shadow-[0_3px_0_#7a0000] transition-all"
                   onClick={() => navigate("/menu")}
                 >
                   <T k="antojo-boton" />
@@ -270,7 +270,7 @@ export default function Index() {
               </li>
             </ul>
 
-            <div className="order-1 md:order-2 relative aspect-[4/5] max-h-[620px] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(254,43,36,0.55)]">
+            <div className="order-1 md:order-2 relative aspect-[4/5] max-h-[620px] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(246,2,2,0.55)]">
               {antojos.map((a, i) => (
                 <div key={a.name} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
                   {a.foto && <img src={a.foto} alt={a.name} loading="lazy" className="w-full h-full object-cover" />}
@@ -391,7 +391,7 @@ export default function Index() {
               </div>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[300px] md:max-w-[340px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] float-soft">
+          <div className="relative mx-auto w-full max-w-[300px] md:max-w-[340px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(246,2,2,0.6)] float-soft">
             <Media clave="video-cierre" className="w-full h-full object-cover" alt="Tacos listos para llevar" />
             {editando && <BotonMedio clave="video-cierre" />}
           </div>

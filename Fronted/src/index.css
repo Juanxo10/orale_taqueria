@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  background: #140c0a;
+  background: #0a0a0a;
 }
 
 #root {
@@ -46,8 +46,8 @@ body {
   height: 16px;
   pointer-events: none;
   background:
-    conic-gradient(from 150deg at 14px 0, #fbba24 60deg, transparent 0),
-    conic-gradient(from 150deg at 42px 0, #fff5e6 60deg, transparent 0),
+    conic-gradient(from 150deg at 14px 0, #ffffff 60deg, transparent 0),
+    conic-gradient(from 150deg at 42px 0, #0a0a0a 60deg, transparent 0),
     conic-gradient(from 150deg at 70px 0, #f60202 60deg, transparent 0);
   background-size: 84px 16px;
   background-repeat: repeat-x;
@@ -64,9 +64,9 @@ body {
   height: 22px;
   pointer-events: none;
   background:
-    conic-gradient(from 150deg at 14px 0, #fbba24 60deg, transparent 0),
-    conic-gradient(from 150deg at 42px 0, #fff5e6 60deg, transparent 0),
-    conic-gradient(from 150deg at 70px 0, #fe2b24 60deg, transparent 0);
+    conic-gradient(from 150deg at 14px 0, #ffffff 60deg, transparent 0),
+    conic-gradient(from 150deg at 42px 0, #0a0a0a 60deg, transparent 0),
+    conic-gradient(from 150deg at 70px 0, #f60202 60deg, transparent 0);
   background-size: 84px 22px;
   background-repeat: repeat-x;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
@@ -88,7 +88,7 @@ body {
 .tex-ember, .tex-warm, .tex-grid {
   position: relative;
   isolation: isolate;
-  background-color: #140c0a;
+  background-color: #0a0a0a;
   background-size: 140% 140%;
   animation: mesh-drift 22s ease-in-out infinite alternate;
 }
@@ -99,15 +99,15 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(251, 186, 36, 0.20) 1px, transparent 1.6px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.6px);
   background-size: 24px 24px;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 10%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 10%, transparent 75%);
 }
 .tex-grid::before {
   background-image:
-    linear-gradient(rgba(251, 186, 36, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(251, 186, 36, 0.10) 1px, transparent 1px);
+    linear-gradient(rgba(255, 59, 48, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 59, 48, 0.07) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 /* Grano de película */
@@ -124,23 +124,23 @@ body {
 /* Intenso: hero y cierre */
 .tex-ember {
   background-image:
-    radial-gradient(55% 55% at 88% 12%, rgba(254, 43, 36, 0.55), transparent 62%),
-    radial-gradient(45% 45% at 8% 92%, rgba(251, 186, 36, 0.22), transparent 66%),
-    radial-gradient(40% 40% at 52% 55%, rgba(140, 22, 12, 0.40), transparent 72%);
+    radial-gradient(55% 55% at 88% 12%, rgba(246, 2, 2, 0.55), transparent 62%),
+    radial-gradient(45% 45% at 8% 92%, rgba(120, 0, 0, 0.30), transparent 66%),
+    radial-gradient(40% 40% at 52% 55%, rgba(90, 0, 0, 0.40), transparent 72%);
 }
 /* Suave: secciones de contenido */
 .tex-warm {
-  background-color: #170e0b;
+  background-color: #0d0d0d;
   background-image:
-    radial-gradient(50% 45% at 100% 0%, rgba(254, 43, 36, 0.32), transparent 65%),
-    radial-gradient(42% 42% at 0% 100%, rgba(251, 186, 36, 0.14), transparent 70%),
-    radial-gradient(38% 30% at 50% 55%, rgba(120, 24, 14, 0.30), transparent 75%);
+    radial-gradient(50% 45% at 100% 0%, rgba(246, 2, 2, 0.32), transparent 65%),
+    radial-gradient(42% 42% at 0% 100%, rgba(120, 0, 0, 0.22), transparent 70%),
+    radial-gradient(38% 30% at 50% 55%, rgba(80, 0, 0, 0.30), transparent 75%);
 }
 .tex-grid {
-  background-color: #1a100d;
+  background-color: #101010;
   background-image:
-    radial-gradient(45% 50% at 0% 50%, rgba(254, 43, 36, 0.20), transparent 68%),
-    radial-gradient(40% 40% at 100% 100%, rgba(251, 186, 36, 0.10), transparent 70%);
+    radial-gradient(45% 50% at 0% 50%, rgba(246, 2, 2, 0.20), transparent 68%),
+    radial-gradient(40% 40% at 100% 100%, rgba(120, 0, 0, 0.18), transparent 70%);
 }
 
 @keyframes mesh-drift {
@@ -150,7 +150,7 @@ body {
 
 /* Resalte tipo marcador para palabras clave */
 .keyword {
-  color: #fbba24;
+  color: #ff3b30;
 }
 
 /* Cinta de tacos que corre sin fin */
@@ -211,8 +211,8 @@ body {
 }
 .card-hot:hover {
   transform: translateY(-8px) rotate(-0.6deg);
-  box-shadow: 0 20px 40px -12px rgba(254, 43, 36, 0.45);
-  border-color: #fe2b24;
+  box-shadow: 0 20px 40px -12px rgba(246, 2, 2, 0.45);
+  border-color: #f60202;
 }
 
 /* Barra de progreso del selector de antojos (dura lo mismo que el autoavance) */
@@ -255,8 +255,8 @@ body {
   60% { transform: scale(0.95, 1.08) rotate(3deg); opacity: 1; }
 }
 @keyframes pulse-live {
-  0% { box-shadow: 0 0 0 0 rgba(251, 186, 36, 0.7); }
-  100% { box-shadow: 0 0 0 12px rgba(251, 186, 36, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 59, 48, 0); }
 }
 @keyframes draw-line {
   to { stroke-dashoffset: 0; }
@@ -276,13 +276,13 @@ body {
 
 /* Botón de pedir: lettering grueso como el logo, borde y sombra dura, un poco torcido */
 .btn-orale {
-  --bg: #fbba24; --fg: #fff; --sh: #2a1204;
+  --bg: #0a0a0a; --fg: #fff; --sh: #f60202;
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   background: var(--bg); color: var(--fg);
   border: 3px solid #fff; border-radius: 14px;
   padding: .55rem 1.5rem .5rem;
   font-family: 'Londrina Solid', Impact, sans-serif; font-size: 1.45rem; line-height: 1;
-  text-shadow: 0 2px 0 #2a1204;
+  text-shadow: 0 2px 0 #000;
   letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
   box-shadow: 0 5px 0 var(--sh);
   transform: rotate(-2deg);
@@ -292,6 +292,6 @@ body {
 .btn-orale:hover { transform: rotate(0) translateY(3px); box-shadow: 0 2px 0 var(--sh); }
 .btn-orale:active { transform: rotate(0) translateY(5px); box-shadow: 0 0 0 var(--sh); }
 .btn-orale:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.btn-orale--rojo { --bg: #fe2b24; --fg: #fff; --sh: #fbba24; }
+.btn-orale--rojo { --bg: #f60202; --fg: #fff; --sh: #000; }
 .btn-orale--grande { font-size: 1.75rem; padding: .7rem 2rem .6rem; }
 @media (prefers-reduced-motion: reduce) { .btn-orale, .btn-orale:hover, .btn-orale:active { transform: none; transition: none; } }
