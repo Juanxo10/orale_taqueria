@@ -45,5 +45,4 @@ INSERT INTO productos (nombre, tipo, precio) VALUES
   ('Plátano Chingón', 'extra', 25000),
   ('La Mestiza', 'extra', 33000),
   ('La Mera Burger', 'extra', 33000),
-  ('Burrito El Patrón', 'extra', 30000),
-  ('Burrito Ranchero', 'extra', 26000);
+  ('Burrito El Patrón', 'extra', 30000);
