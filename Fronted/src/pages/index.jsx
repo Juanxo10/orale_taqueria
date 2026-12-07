@@ -139,8 +139,8 @@ export default function Index() {
           <path className="draw-line" d="M0 120 H140 Q170 120 170 150 V260" fill="none" stroke="#fbba24" strokeWidth="2" strokeDasharray="6 10" />
         </svg>
 
-        <SideTaco className="-left-24 lg:-left-28 -bottom-6" rot={-22} />
-        <SideTaco className="-right-16 top-28 !w-36 lg:!w-44" rot={24} flip delay={1.2} />
+        <SideTaco className="-left-10 lg:-left-12 -bottom-6" rot={-22} />
+        <SideTaco className="-right-6 top-28 !w-36 lg:!w-44" rot={24} flip delay={1.2} />
         <div className="relative z-10 max-w-container-max mx-auto w-full px-gutter grid md:grid-cols-2 items-center gap-10 md:gap-6">
           <div className="text-center md:text-left flex flex-col items-center md:items-start">
             <div className="rise inline-flex items-center gap-3 mb-6 px-3 py-2 rounded-full bg-white/5 border border-outline-variant" style={{ animationDelay: "0.1s" }}>
@@ -213,7 +213,7 @@ export default function Index() {
 
       {/* Elige tu antojo: lista interactiva + media que cambia (video incluido) */}
       <section id="antojo" className="tex-grid overflow-hidden py-16 md:py-section-gap px-gutter">
-        <SideTaco className="-right-16 lg:-right-20 top-8" rot={20} flip />
+        <SideTaco className="-right-6 lg:-right-8 top-8" rot={20} flip />
         <div className="relative z-10 max-w-container-max mx-auto">
           <div className="mb-10 md:mb-14 max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary-container/15 text-primary rounded-full font-label-md text-label-md mb-4">
@@ -307,8 +307,8 @@ export default function Index() {
 
       {/* Mosaico tipo bento con fotos y video */}
       <section id="mosaico" className="tex-grid overflow-hidden py-16 md:py-section-gap px-gutter">
-        <SideTaco className="-left-14 top-10 !w-36 lg:!w-48" rot={-16} delay={0.6} />
-        <SideTaco className="-right-14 top-10 !w-36 lg:!w-48" rot={16} flip delay={1.8} />
+        <SideTaco className="-left-4 top-10 !w-36 lg:!w-48" rot={-16} delay={0.6} />
+        <SideTaco className="-right-4 top-10 !w-36 lg:!w-48" rot={16} flip delay={1.8} />
         <div className="relative z-10 max-w-container-max mx-auto">
           <div className="text-center mb-10 md:mb-14">
             <h2 className="font-headline-md text-[30px] md:text-headline-md text-primary mb-4"><T k="mosaico-titulo" /></h2>
