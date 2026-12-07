@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  background: #0a0a0a;
+  background: #000000;
 }
 
 #root {
@@ -88,7 +88,7 @@ body {
 .tex-ember, .tex-warm, .tex-grid {
   position: relative;
   isolation: isolate;
-  background-color: #0a0a0a;
+  background-color: #000000;
   background-size: 140% 140%;
   animation: mesh-drift 22s ease-in-out infinite alternate;
 }
@@ -130,14 +130,14 @@ body {
 }
 /* Suave: secciones de contenido */
 .tex-warm {
-  background-color: #0d0d0d;
+  background-color: #030303;
   background-image:
     radial-gradient(50% 45% at 100% 0%, rgba(246, 2, 2, 0.32), transparent 65%),
     radial-gradient(42% 42% at 0% 100%, rgba(120, 0, 0, 0.22), transparent 70%),
     radial-gradient(38% 30% at 50% 55%, rgba(80, 0, 0, 0.30), transparent 75%);
 }
 .tex-grid {
-  background-color: #101010;
+  background-color: #060606;
   background-image:
     radial-gradient(45% 50% at 0% 50%, rgba(246, 2, 2, 0.20), transparent 68%),
     radial-gradient(40% 40% at 100% 100%, rgba(120, 0, 0, 0.18), transparent 70%);
