@@ -19,6 +19,7 @@ const sql = (f) => fs.readFileSync(path.join(__dirname, "..", "db", f), "utf8");
   // Después de los seeds: clasifica los insumos sembrados en crudo/preparado y rellena el menú
   await pool.query(sql("migration_materia_prima.sql"));
   await pool.query(sql("seed_menu.sql"));
+  await pool.query(sql("migration_quitar_burrito_ranchero.sql")); // necesita la columna archivado (materia_prima)
 
   const produccion = process.env.NODE_ENV === "production";
   if (produccion && (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 10 || process.env.ADMIN_PASSWORD === "admin123")) {
