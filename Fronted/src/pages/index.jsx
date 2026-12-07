@@ -7,6 +7,7 @@ import { BotonMedio, BarraEdicion } from "../components/EditorPagina";
 import EditorTextos from "../components/EditorTextos";
 import T from "../components/Texto";
 import { almacenLocal } from "../data/almacen";
+import logoPersona from "../assets/menu/logo_muñeco.png";
 
 // Las palabras viven en data/textos.js (editables por el dueño); aquí van las claves
 const TICKER = ["cinta-1", "cinta-2", "cinta-3", "cinta-4", "cinta-5", "cinta-6"];
@@ -25,16 +26,15 @@ const PASOS = [
   { chips: ["paso3-dato1", { fijo: "Domicilio $7.000" }, "paso3-dato3"], img: "foto-plato", alt: "Plato de tacos servido", bg: "#fbba24", fg: "#2a1204", accent: "#fe2b24" },
 ];
 
-// Taco decorativo que asoma en diagonal desde un costado (PNG 360x360: no ampliar de ~260px).
-function SideTaco({ className = "", rot = 0, flip = false, delay = 0 }) {
-  const medio = useMedios();
+// Logo decorativo que asoma en diagonal desde un costado (sin espejo: lleva texto).
+function SideTaco({ className = "", rot = 0, delay = 0 }) {
   return (
     <img
-      src={medio("taco-lateral")}
+      src={logoPersona}
       alt=""
       aria-hidden="true"
       className={`float-diag hidden md:block absolute z-0 pointer-events-none select-none w-44 lg:w-60 drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)] ${className}`}
-      style={{ "--r": `${rot}deg`, "--sx": flip ? -1 : 1, animationDelay: `${delay}s` }}
+      style={{ "--r": `${rot}deg`, animationDelay: `${delay}s` }}
     />
   );
 }
