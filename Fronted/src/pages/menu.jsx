@@ -15,11 +15,11 @@ const FOTOS = Object.fromEntries(
 const slug = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 const CSS = `
-:root{--red:#fe2b24;--red-d:#c81812;--yel:#fbba24;--bg:#140c0a;--card:#261715;--card2:#301c19;--line:#4a302b;--txt:#fbf1e3;--mut:#d9c3b0;}
+:root{--red:#f60202;--red-d:#a80000;--yel:#ff3b30;--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2e2e2e;--txt:#f5f5f5;--mut:#bdbdbd;}
 .mn{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
 .mn *{box-sizing:border-box;}
 .mn-body{position:relative;}
-.mn-glow{position:sticky;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(254,43,36,.18),transparent 65%);}
+.mn-glow{position:sticky;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(246,2,2,.18),transparent 65%);}
 .mn-bw{position:absolute;transform:translate3d(calc(var(--px,0) * var(--k) * 1px),calc(var(--py,0) * var(--k) * 1px),0);transition:transform .6s ease-out;}
 .mn-blob{width:100%;height:100%;border-radius:50%;filter:blur(90px);animation:mn-drift ease-in-out infinite alternate;}
 @keyframes mn-drift{0%{transform:translate(0,0) scale(1);}50%{transform:translate(8vw,6vh) scale(1.2);}100%{transform:translate(-6vw,12vh) scale(.9);}}
@@ -32,13 +32,13 @@ const CSS = `
 .mn-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
 .mn-chips span{border:1.5px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.8rem;font-weight:600;color:var(--mut);}
 .mn-tabs{position:sticky;top:calc(var(--nav-h,72px) + 14px);z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s;}
-.mn-tabs.stuck{background:rgba(20,12,10,.55);backdrop-filter:blur(12px);border-bottom-color:var(--line);}
+.mn-tabs.stuck{background:rgba(10,10,10,.55);backdrop-filter:blur(12px);border-bottom-color:var(--line);}
 .mn-tabs-in{max-width:1200px;margin:0 auto;padding:.7rem 1.25rem;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;}
 .mn-tabs-in::-webkit-scrollbar{display:none;}
 @media(min-width:960px){.mn-tabs-in{flex-wrap:wrap;overflow:visible;}}
-.mn-tab{display:flex;align-items:center;gap:.45rem;flex-shrink:0;border:1.5px solid rgba(251,241,227,.22);background:rgba(20,12,10,.38);color:var(--txt);border-radius:999px;padding:.45rem .95rem;font:600 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.mn-tab{display:flex;align-items:center;gap:.45rem;flex-shrink:0;border:1.5px solid rgba(245,245,245,.22);background:rgba(10,10,10,.38);color:var(--txt);border-radius:999px;padding:.45rem .95rem;font:600 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:all .15s;}
 .mn-tab:hover{border-color:var(--yel);}
-.mn-tab.on{background:var(--yel);border-color:var(--yel);color:#2a1204;}
+.mn-tab.on{background:var(--yel);border-color:var(--yel);color:#fff;}
 .mn-wrap{max-width:1200px;margin:0 auto;padding:1rem 1.25rem 7rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;}
 @media(min-width:960px){.mn-wrap{grid-template-columns:minmax(0,1fr) 340px;padding-bottom:3rem;}}
 .mn-sec{scroll-margin-top:calc(var(--nav-h,72px) + 90px);margin-bottom:2.2rem;}
@@ -48,7 +48,7 @@ const CSS = `
 .mn-note{color:var(--yel);font-size:.82rem;font-weight:600;margin-bottom:.8rem;}
 .mn-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.8rem;}
 @media(min-width:620px){.mn-grid{grid-template-columns:1fr 1fr;}}
-.mn-item{background:rgba(38,23,21,.88);backdrop-filter:blur(6px);border:1.5px solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .15s;}
+.mn-item{background:rgba(23,23,23,.88);backdrop-filter:blur(6px);border:1.5px solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .15s;}
 .mn-item.sel{border-color:var(--yel);}
 .mn-item.off{opacity:.5;}
 .mn-img{aspect-ratio:4/3;margin:-1rem -1rem .1rem;border-radius:12px 12px 0 0;overflow:hidden;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.75rem;}
@@ -83,7 +83,7 @@ const CSS = `
 .mn-go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed;}
 .mn-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);}
 @media(min-width:960px){.mn-bar{display:none;}}
-.mn-bar button{width:100%;background:var(--red);color:#fff;border:none;border-radius:14px;padding:.95rem 1.1rem;font:800 .95rem 'Plus Jakarta Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(254,43,36,.28);}
+.mn-bar button{width:100%;background:var(--red);color:#fff;border:none;border-radius:14px;padding:.95rem 1.1rem;font:800 .95rem 'Plus Jakarta Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(246,2,2,.28);}
 .mn-sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;}
 .mn-sheet{width:100%;max-height:85vh;overflow-y:auto;border-radius:20px 20px 0 0;}
 .mn-sheet .mn-cart{border-radius:20px 20px 0 0;border-bottom:none;}
@@ -171,12 +171,12 @@ export default function Menu() {
           if (rr <= 0) continue;
           ctx.beginPath();
           ctx.arc(w.x, w.y, rr, 0, 6.2832);
-          ctx.strokeStyle = `rgba(255,${110 + k * 40},${90 + k * 30},${life * 0.2})`;
+          ctx.strokeStyle = `rgba(255,${40 + k * 30},${30 + k * 20},${life * 0.2})`;
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
         const g = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r);
-        g.addColorStop(0, "rgba(254,43,36,0)"); g.addColorStop(0.85, `rgba(254,43,36,${life * 0.05})`); g.addColorStop(1, "rgba(254,43,36,0)");
+        g.addColorStop(0, "rgba(246,2,2,0)"); g.addColorStop(0.85, `rgba(246,2,2,${life * 0.05})`); g.addColorStop(1, "rgba(246,2,2,0)");
         ctx.fillStyle = g;
         ctx.fillRect(w.x - w.r, w.y - w.r, w.r * 2, w.r * 2);
       }
@@ -288,9 +288,9 @@ export default function Menu() {
           <div className="mn-body">
             <div className="mn-glow" ref={glowRef} aria-hidden="true">
               <canvas ref={waveRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-              <div className="mn-bw" style={{ "--k": 120, left: "-10%", top: "-5%", width: 560, height: 560 }}><div className="mn-blob" style={{ background: "rgba(254,43,36,.45)", animationDuration: "14s" }} /></div>
-              <div className="mn-bw" style={{ "--k": -90, right: "-12%", top: "25%", width: 640, height: 640 }}><div className="mn-blob" style={{ background: "rgba(200,24,18,.3)", animationDuration: "19s" }} /></div>
-              <div className="mn-bw" style={{ "--k": 70, left: "25%", bottom: "-18%", width: 520, height: 520 }}><div className="mn-blob" style={{ background: "rgba(251,186,36,.09)", animationDuration: "23s" }} /></div>
+              <div className="mn-bw" style={{ "--k": 120, left: "-10%", top: "-5%", width: 560, height: 560 }}><div className="mn-blob" style={{ background: "rgba(246,2,2,.45)", animationDuration: "14s" }} /></div>
+              <div className="mn-bw" style={{ "--k": -90, right: "-12%", top: "25%", width: 640, height: 640 }}><div className="mn-blob" style={{ background: "rgba(168,0,0,.3)", animationDuration: "19s" }} /></div>
+              <div className="mn-bw" style={{ "--k": 70, left: "25%", bottom: "-18%", width: 520, height: 520 }}><div className="mn-blob" style={{ background: "rgba(120,0,0,.25)", animationDuration: "23s" }} /></div>
             </div>
                       <header className="mn-hero">
             <span className="mn-eyebrow">Elige lo que se te antoje, compa</span>
