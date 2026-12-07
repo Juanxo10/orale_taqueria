@@ -263,7 +263,7 @@ export default function Menu() {
         position="sticky"
         showLinks={false}
         rightSlot={<button
-            className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-label-md text-label-md text-on-primary hover:bg-white transition-colors"
+            className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-label-md text-label-md text-on-primary hover:bg-white hover:text-surface transition-colors"
             onClick={() => navigate("/")}
           >
             <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>Inicio

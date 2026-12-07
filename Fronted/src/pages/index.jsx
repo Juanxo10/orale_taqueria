@@ -188,7 +188,7 @@ export default function Index() {
               <Media clave="foto-charola" className="w-full h-full object-cover" alt="Charola de tacos con salsas y limón" lazy={false} />
               {editando && <BotonMedio clave="foto-charola" />}
             </div>
-            <div className="float-tilt absolute -left-3 sm:-left-8 bottom-16 bg-white text-on-primary rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2 font-label-md text-sm">
+            <div className="float-tilt absolute -left-3 sm:-left-8 bottom-16 bg-white text-surface rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2 font-label-md text-sm">
               <span className="w-3 h-3 rounded-full bg-primary-container pulse-live" />
               <T k="hero-sello" />
             </div>

@@ -7,7 +7,7 @@ import { SideTaco } from "../components/PageHeader";
 
 import { almacenLocal } from "../data/almacen";
 const input =
-  "w-full bg-white border-2 border-[#e6d3b8] rounded-2xl px-4 py-3 font-body-md text-base text-on-primary placeholder:text-[#8c6f64] outline-none transition-all focus:border-primary-container focus:ring-4 focus:ring-primary-container/20";
+  "w-full bg-white border-2 border-[#e6d3b8] rounded-2xl px-4 py-3 font-body-md text-base text-surface placeholder:text-[#8c6f64] outline-none transition-all focus:border-primary-container focus:ring-4 focus:ring-primary-container/20";
 
 export default function Login() {
   const medio = useMedios();
@@ -69,7 +69,7 @@ export default function Login() {
           <div className="bg-primary-fixed rounded-[2rem] p-3 shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] border-4 border-primary">
             <div className="rounded-[1.4rem] border-2 border-dashed border-[#c9a77d] px-6 pt-14 pb-8 sm:px-8 bg-[#fff5e6]">
               <div className="text-center mb-7">
-                <h1 className="font-display-lg text-[28px] sm:text-3xl leading-tight text-on-primary">
+                <h1 className="font-display-lg text-[28px] sm:text-3xl leading-tight text-surface">
                   Panel <span className="text-primary-container inline-block -rotate-2">Órale</span>
                 </h1>
                 <span className="inline-flex items-center gap-1.5 mt-3 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-xs">
