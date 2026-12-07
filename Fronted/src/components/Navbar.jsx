@@ -67,7 +67,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
         <div className="flex items-center gap-2 md:gap-0">
           {rightSlot ?? (showPedir && (
             <button
-              className="btn-orale flex-shrink-0"
+              className="btn-orale btn-orale--blanco flex-shrink-0"
               onClick={() => goTo("/menu")}
             >
               <span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span><T k="nav-pedir" />
