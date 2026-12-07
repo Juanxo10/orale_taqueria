@@ -30,7 +30,7 @@ body {
 
 /* Navbar roja con guirnalda de papel picado colgando debajo */
 .glass-nav {
-  background: #fe2b24;
+  background: #f60202; /* mismo rojo del fondo de logo_muñeco */
   backdrop-filter: blur(10px);
 }
 /* Solo si el navbar es estático: el resto (fixed/sticky) ya es posicionado y no se debe pisar */
@@ -48,7 +48,7 @@ body {
   background:
     conic-gradient(from 150deg at 14px 0, #fbba24 60deg, transparent 0),
     conic-gradient(from 150deg at 42px 0, #fff5e6 60deg, transparent 0),
-    conic-gradient(from 150deg at 70px 0, #fe2b24 60deg, transparent 0);
+    conic-gradient(from 150deg at 70px 0, #f60202 60deg, transparent 0);
   background-size: 84px 16px;
   background-repeat: repeat-x;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
