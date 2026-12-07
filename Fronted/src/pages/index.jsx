@@ -7,7 +7,7 @@ import { BotonMedio, BarraEdicion } from "../components/EditorPagina";
 import EditorTextos from "../components/EditorTextos";
 import T from "../components/Texto";
 import { almacenLocal } from "../data/almacen";
-import logoPersona from "../assets/logo_persona.png";
+import logoPersona from "../assets/persona-Photoroom.png";
 
 // Las palabras viven en data/textos.js (editables por el dueño); aquí van las claves
 const TICKER = ["cinta-1", "cinta-2", "cinta-3", "cinta-4", "cinta-5", "cinta-6"];
