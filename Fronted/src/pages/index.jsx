@@ -8,16 +8,18 @@ import EditorTextos from "../components/EditorTextos";
 import T from "../components/Texto";
 import { almacenLocal } from "../data/almacen";
 import logoPersona from "../assets/persona-Photoroom.png";
+import { useMenu } from "../data/menuData";
 
 // Las palabras viven en data/textos.js (editables por el dueño); aquí van las claves
 const TICKER = ["cinta-1", "cinta-2", "cinta-3", "cinta-4", "cinta-5", "cinta-6"];
 
-const ANTOJOS = [
-  { img: "foto-cochinita", alt: "Tacos de cochinita pibil sobre tabla de madera" },
-  { img: "foto-nachos", alt: "Nachos con queso derretido y pico de gallo" },
-  { img: "foto-charola", alt: "Charola de tacos con salsas" },
-  { img: "foto-comal", video: "video-comal", alt: "Preparación de tacos" },
-];
+// "¿Qué se te antoja hoy?": platos del menú por nombre exacto; nombre, descripción y categoría salen del menú
+const ANTOJOS = ["Taquiza Órale", "Quesabirria Órale", "Nachada", "Pizzeta al Pastor"];
+// Misma regla que la página del menú: foto en src/assets/menu/ con el nombre exacto del producto
+const FOTOS_MENU = Object.fromEntries(
+  Object.entries(import.meta.glob("../assets/menu/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }))
+    .map(([path, url]) => [path.split("/").pop().replace(/\.\w+$/, ""), url])
+);
 
 
 const PASOS = [
@@ -95,16 +97,25 @@ export default function Index() {
   const [tick, setTick] = useState(0);
   const [params] = useSearchParams();
   const editando = params.has("editar") && esAdmin();
+  const menu = useMenu();
+  // Si el dueño quita o renombra un plato en el admin, simplemente deja de salir aquí
+  const antojos = ANTOJOS.flatMap((nombre) => {
+    for (const c of menu) {
+      const p = c.items.find((i) => i.name === nombre);
+      if (p) return [{ ...p, cat: c.cat, foto: FOTOS_MENU[p.name] }];
+    }
+    return [];
+  });
   const navigate = (ruta) => { if (!editando) irA(ruta); }; // editando, los botones no sacan de la página
 
   useEffect(() => {
     if (paused || editando) return; // editando no se mueve solo: el botón debe quedarse quieto
     const id = setTimeout(() => {
-      setActive((i) => (i + 1) % ANTOJOS.length);
+      setActive((i) => (i + 1) % (antojos.length || 1));
       setTick((t) => t + 1);
     }, 5000);
     return () => clearTimeout(id);
-  }, [active, paused, editando]);
+  }, [active, paused, editando, antojos.length]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -175,7 +186,7 @@ export default function Index() {
           <div className="rise relative mx-auto w-full max-w-sm md:max-w-md" style={{ animationDelay: "0.4s" }}>
             <div className="float-soft relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] rotate-2">
               <Media clave="foto-charola" className="w-full h-full object-cover" alt="Charola de tacos con salsas y limón" lazy={false} />
-              {editando && <BotonMedio clave="foto-charola" nota="También es el antojo 3" />}
+              {editando && <BotonMedio clave="foto-charola" />}
             </div>
             <div className="float-tilt absolute -left-3 sm:-left-8 bottom-16 bg-white text-on-primary rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2 font-label-md text-sm">
               <span className="w-3 h-3 rounded-full bg-primary-container pulse-live" />
@@ -226,8 +237,8 @@ export default function Index() {
 
           <div className="grid md:grid-cols-[1fr_1.05fr] gap-8 md:gap-14 items-center">
             <ul className="order-2 md:order-1 space-y-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-              {ANTOJOS.map((a, i) => (
-                <li key={a.img}>
+              {antojos.map((a, i) => (
+                <li key={a.name}>
                   <button
                     onClick={() => setActive(i)}
                     aria-pressed={active === i}
@@ -238,9 +249,9 @@ export default function Index() {
                     <span className="flex items-center gap-4">
                       <span className={`font-display-lg text-2xl md:text-3xl ${active === i ? "text-primary" : "text-outline"}`}>0{i + 1}</span>
                       <span className="flex-1">
-                        <span className={`block font-headline-sm text-lg md:text-xl ${active === i ? "text-on-surface" : "text-on-surface-variant"}`}><T k={`antojo${i + 1}-titulo`} /></span>
+                        <span className={`block font-headline-sm text-lg md:text-xl ${active === i ? "text-on-surface" : "text-on-surface-variant"}`}>{a.name}</span>
                         <span className={`block font-body-md text-sm text-on-surface-variant transition-all duration-500 overflow-hidden ${active === i ? "max-h-24 opacity-100 mt-1" : "max-h-0 opacity-0"}`}>
-                          <T k={`antojo${i + 1}-texto`} />
+                          <span className="line-clamp-3">{a.desc}</span>
                         </span>
                       </span>
                       <span className={`material-symbols-outlined transition-transform ${active === i ? "text-primary-container rotate-45" : "text-outline"}`}>add</span>
@@ -260,13 +271,12 @@ export default function Index() {
             </ul>
 
             <div className="order-1 md:order-2 relative aspect-[4/5] max-h-[620px] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(254,43,36,0.55)]">
-              {ANTOJOS.map((a, i) => (
-                <div key={a.img} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-                  <Media clave={a.video || a.img} portada={a.video && a.img} vertical className="w-full h-full object-cover" alt={a.alt} />
+              {antojos.map((a, i) => (
+                <div key={a.name} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+                  {a.foto && <img src={a.foto} alt={a.name} loading="lazy" className="w-full h-full object-cover" />}
                 </div>
               ))}
-              <span className="absolute top-4 left-4 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md"><T k={`antojo${active + 1}-etiqueta`} /></span>
-              {editando && <BotonMedio key={active} clave={ANTOJOS[active].video || ANTOJOS[active].img} nota={`Antojo ${active + 1}. Toca la lista para cambiar otro`} />}
+              {antojos[active] && <span className="absolute top-4 left-4 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md">{antojos[active].cat}</span>}
             </div>
           </div>
         </div>
@@ -317,7 +327,7 @@ export default function Index() {
           <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[200px] gap-3 md:gap-5">
             <figure className="group relative col-span-2 row-span-2 rounded-[2rem] overflow-hidden card-hot border-2 border-transparent">
               <Media clave="foto-cochinita" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Tacos cochinita pibil con cebolla morada y salsas" />
-              {editando && <BotonMedio clave="foto-cochinita" nota="También es el antojo 1" />}
+              {editando && <BotonMedio clave="foto-cochinita" />}
               <figcaption className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
                 <span className="font-display-lg text-2xl md:text-3xl text-primary"><T k="mosaico-foto" /></span>
               </figcaption>
