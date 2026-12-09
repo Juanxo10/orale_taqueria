@@ -120,53 +120,37 @@ button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
 .mn-wrap{scroll-margin-top:calc(var(--nav-h,72px) + 76px);}
 .mn-nada{text-align:center;padding:3rem 1rem;}
 .mn-nada p{margin-bottom:1rem;}
-/* Celular: tarjetas con la foto completa. De a dos por fila; si son impares, la primera va grande. Las fotos verticales, de a tres. */
+/* Celular: lista compacta (texto a la izquierda, foto y botón a la derecha); la foto completa se ve al tocar el plato */
 @media(max-width:619px){
-  .mn{background:radial-gradient(130% 460px at 50% 0,#4a0000,var(--bg)) no-repeat var(--bg);}
   .mn-glow{display:none;}
-  .mn-hero{padding:1.7rem .75rem .2rem;}
+  .mn-hero{padding:1.7rem 1rem .1rem;}
   .mn-eyebrow{display:none;}
-  .mn-hero h1{font-size:1.7rem;}
+  .mn-hero h1{font-size:1.6rem;}
   .mn-chips{margin-top:.3rem;gap:.3rem;}
-  .mn-chips span{border:none;padding:0;font-size:.88rem;font-weight:500;}
+  .mn-chips span{border:none;padding:0;font-size:.85rem;font-weight:500;}
   .mn-tabs{top:var(--nav-h,72px);}
   .mn-tabs.stuck{background:var(--bg);backdrop-filter:none;}
-  .mn-tabs-in{padding:1.4rem .75rem .7rem;}
+  .mn-tabs-in{padding:1.4rem 1rem .7rem;}
   .mn-tab{min-height:44px;background:var(--card2);border-color:var(--line);}
-  .mn-wrap{padding:.4rem .75rem 7rem;}
-  .mn-sec{margin-bottom:1.8rem;}
-  .mn-sec h2{font-size:1.3rem;}
+  .mn-wrap{padding:.6rem 1rem 7rem;}
+  .mn-sec{margin-bottom:1.6rem;}
+  .mn-sec h2{font-size:1.2rem;}
   .mn-note{font-weight:500;line-height:1.45;margin-bottom:0;}
-  .mn-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem;margin-top:.6rem;}
-  .mn-grid .mn-item{grid-column:span 3;padding:0;gap:0;overflow:hidden;border-radius:16px;background:var(--card);backdrop-filter:none;}
-  .mn-grid .mn-item:first-child:nth-last-child(odd){grid-column:span 6;}
-  .mn-grid .mn-img,.mn-grid .mn-img.ancha{aspect-ratio:3/2;width:100%;margin:0;border-radius:0;background:#000;}
-  .mn-grid .mn-img.tall{aspect-ratio:2/3;}
-  .mn-grid .mn-item:has(.mn-img.tall){grid-column:span 2;}
+  .mn-grid{gap:0;margin-top:.2rem;}
+  .mn-grid .mn-item{display:grid;grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:auto 1fr auto;column-gap:.9rem;row-gap:.3rem;padding:1rem 0;background:none;backdrop-filter:none;border:none;border-bottom:1px solid var(--line);border-radius:0;}
+  .mn-grid .mn-item:last-child{border-bottom:none;}
+  .mn-grid .mn-img.mn-img{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:3/2;align-self:start;margin:0;border-radius:12px;}
   .mn-grid .mn-img.sin{display:none;}
-  .mn-grid .mn-name{padding:.7rem .7rem 0;font-size:.95rem;}
-  .mn-grid .mn-desc{display:none;}
-  .mn-grid .mn-foot{flex-direction:column;align-items:stretch;padding:.2rem .7rem .7rem;}
-  .mn-grid .mn-foot>:last-child{min-height:44px;width:100%;}
+  .mn-grid .mn-name{grid-column:1;grid-row:1;}
+  .mn-grid .mn-desc{grid-column:1;grid-row:2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;align-self:start;line-height:1.4;}
+  .mn-grid .mn-foot{display:contents;}
+  .mn-grid .mn-price{grid-column:1;grid-row:3;align-self:center;}
+  .mn-grid .mn-foot>:last-child{grid-column:2;grid-row:3;min-height:44px;}
+  .mn-grid .mn-img.sin~.mn-foot>:last-child{grid-row:1/4;align-self:center;}
+  .mn-grid .mn-add{background:rgba(246,2,2,.16);border:1.5px solid var(--red);}
   .mn-grid .mn-step{justify-content:space-between;}
   .mn-grid .mn-step button,.mn-line .mn-step button{width:42px;height:42px;font-size:1.2rem;}
   .mn-out{display:flex;align-items:center;justify-content:center;font-size:.8rem;}
-  /* La grande: con descripción, y precio y botón en la misma fila */
-  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-name{font-size:1.15rem;padding-top:.85rem;}
-  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none;margin:.3rem .7rem 0;font-size:.85rem;}
-  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-foot{flex-direction:row;align-items:center;}
-  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-foot>:last-child{width:140px;}
-  .mn-grid .mn-item:has(.tall) .mn-name{font-size:.85rem;padding:.6rem .5rem 0;}
-  .mn-grid .mn-item:has(.tall) .mn-foot{padding:.2rem .5rem .5rem;}
-  .mn-grid .mn-item:has(.tall) .mn-add{padding:0;}
-  .mn-grid .mn-item:has(.tall) .mn-step button{width:36px;}
-  /* Sin foto: fila completa, nombre y precio a la izquierda */
-  .mn-grid .mn-item.mn-item:has(.sin){grid-column:span 6;display:grid;grid-template-columns:1fr 140px;align-items:center;padding:.7rem;}
-  .mn-grid .mn-item.mn-item.mn-item:has(.sin) .mn-name{grid-column:1;grid-row:1;padding:0;font-size:1rem;}
-  .mn-grid .mn-item.mn-item.mn-item:has(.sin) .mn-desc{grid-column:1/3;grid-row:3;margin:.3rem 0 0;}
-  .mn-grid .mn-item.mn-item:has(.sin) .mn-foot{display:contents;}
-  .mn-grid .mn-item:has(.sin) .mn-price{grid-column:1;grid-row:2;}
-  .mn-grid .mn-item.mn-item:has(.sin) .mn-foot>:last-child{grid-column:2;grid-row:1/3;}
 }
 `;
 
@@ -410,7 +394,7 @@ export default function Menu() {
             <div className="mn-filtros" role="search">
               <input type="search" value={buscar} onChange={(e) => { setBuscar(e.target.value); setActiveCat(null); }} placeholder="Buscar plato" aria-label="Buscar un plato" />
               <select value={tope} onChange={(e) => setTope(Number(e.target.value))} aria-label="Filtrar por precio">
-                <option value={0}>Todo precio</option>
+                <option value={0}>Precio</option>
                 {[10000, 20000, 30000].map((n) => <option key={n} value={n}>Hasta {fmt(n)}</option>)}
               </select>
             </div>
@@ -447,7 +431,7 @@ export default function Menu() {
                       return (
                         <article key={name} className={`mn-item${extraItems[name] ? " sel" : ""}${off ? " off" : ""}${ver ? " ver" : ""}`} onClick={ver}>
                           {img ? (
-                            <button className={`mn-img${/soda/i.test(cat) ? " ancha" : /bebidas de la casa/i.test(cat) ? " tall" : ""}`} aria-label={`Ver ${name}`}>
+                            <button className={`mn-img${/soda/i.test(cat) ? " ancha" : ""}`} aria-label={`Ver ${name}`}>
                               <img src={img} alt="" loading="lazy"
                                 onLoad={(e) => e.currentTarget.parentElement.classList.toggle("tall", e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)} />
                             </button>
