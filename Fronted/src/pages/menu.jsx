@@ -85,24 +85,101 @@ const CSS = `
 .mn-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);}
 @media(min-width:960px){.mn-bar{display:none;}}
 .mn-bar button{width:100%;background:var(--red);color:#fff;border:none;border-radius:14px;padding:.95rem 1.1rem;font:800 .95rem 'Plus Jakarta Sans',sans-serif;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(246,2,2,.28);}
-.mn-sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;}
-.mn-sheet{width:100%;max-height:85vh;overflow-y:auto;border-radius:20px 20px 0 0;}
-.mn-sheet .mn-cart{border-radius:20px 20px 0 0;border-bottom:none;}
-.mn-sheet .mn-lines{max-height:40vh;}
-.mn-close{float:right;background:none;border:none;color:var(--mut);font-size:1.2rem;cursor:pointer;}
+.mn-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88dvh;padding:0;border:none;background:var(--card);color:var(--txt);border-radius:20px 20px 0 0;overflow:hidden;animation:mn-up .22s ease-out;}
+.mn-sheet[open]{display:flex;flex-direction:column;}
+.mn-sheet::backdrop{background:rgba(0,0,0,.7);}
+@keyframes mn-up{from{transform:translateY(40px);opacity:0;}}
+@media(prefers-reduced-motion:reduce){.mn-sheet{animation:none;}}
+html:has(.mn-sheet[open]){overflow:hidden;}
+@media(min-width:620px){.mn-sheet{inset:0;margin:auto;height:fit-content;border-radius:20px;}}
+.mn-sheet .mn-cart{border:none;border-radius:0;min-height:0;}
+.mn-sheet .mn-lines{max-height:none;flex:1;min-height:0;overscroll-behavior:contain;}
+.mn-sheet .mn-tot{padding-bottom:calc(1rem + env(safe-area-inset-bottom));}
+.mn-cart h3{display:flex;align-items:center;justify-content:space-between;}
+.mn-close{width:44px;height:44px;margin:-.6rem -.8rem -.6rem 0;background:none;border:none;color:var(--txt);font-size:1.2rem;cursor:pointer;}
+.mn-det{overflow-y:auto;overscroll-behavior:contain;}
+.mn-det img{display:block;width:100%;max-height:52dvh;object-fit:contain;background:#000;}
+.mn-det .mn-close{position:absolute;top:.6rem;right:.6rem;margin:0;border-radius:50%;background:rgba(0,0,0,.75);z-index:1;}
+.mn-det-txt{padding:1.1rem 1.2rem .4rem;}
+.mn-det-txt h3{font-size:1.25rem;font-weight:800;padding-right:2.5rem;}
+.mn-det-txt p{margin-top:.5rem;font-size:.95rem;line-height:1.55;}
+.mn-det .mn-foot{position:sticky;bottom:0;background:var(--card);padding:.9rem 1.2rem calc(.9rem + env(safe-area-inset-bottom));}
+.mn-det .mn-price{font-size:1.25rem;}
+.mn-det .mn-add{padding:.8rem 1.8rem;font-size:.95rem;}
+.mn-det .mn-step button{width:44px;height:44px;}
 .mn-closed{max-width:480px;margin:0 auto;text-align:center;padding:5rem 1.5rem;}
 .mn-closed h2{font-size:1.5rem;font-weight:800;margin:.6rem 0;}
 .mn-closed p{color:var(--mut);margin-bottom:1.4rem;}
+.mn-item.ver{cursor:pointer;}
+button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
+/* Celular: lista compacta (texto a la izquierda, foto y botón a la derecha); la foto completa se ve al tocar el plato */
+@media(max-width:619px){
+  .mn-glow{display:none;}
+  .mn-hero{padding:1.7rem 1rem .1rem;}
+  .mn-eyebrow{display:none;}
+  .mn-hero h1{font-size:1.6rem;}
+  .mn-chips{margin-top:.3rem;gap:.3rem;}
+  .mn-chips span{border:none;padding:0;font-size:.85rem;font-weight:500;}
+  .mn-tabs{top:var(--nav-h,72px);}
+  .mn-tabs.stuck{background:var(--bg);backdrop-filter:none;}
+  .mn-tabs-in{padding:.9rem 1rem .6rem;}
+  .mn-tabs.stuck .mn-tabs-in{padding-top:1.4rem;}
+  .mn-tab{min-height:44px;background:var(--card2);border-color:var(--line);}
+  .mn-wrap{padding:.6rem 1rem 7rem;}
+  .mn-sec{margin-bottom:1.6rem;scroll-margin-top:calc(var(--nav-h,72px) + 88px);}
+  .mn-sec h2{font-size:1.2rem;}
+  .mn-note{font-weight:500;line-height:1.45;margin-bottom:0;}
+  .mn-grid{gap:0;margin-top:.2rem;}
+  .mn-grid .mn-item{display:grid;grid-template-columns:minmax(0,1fr) 138px;grid-template-rows:auto 1fr auto;column-gap:.9rem;row-gap:.3rem;padding:1rem 0;background:none;backdrop-filter:none;border:none;border-bottom:1px solid var(--line);border-radius:0;}
+  .mn-grid .mn-item:last-child{border-bottom:none;}
+  .mn-grid .mn-img,.mn-grid .mn-img.tall{grid-column:2;grid-row:1/3;width:138px;height:92px;aspect-ratio:auto;margin:0;border-radius:12px;}
+  .mn-grid .mn-img.sin{display:none;}
+  .mn-grid .mn-name{grid-column:1;grid-row:1;}
+  .mn-grid .mn-desc{grid-column:1;grid-row:2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;align-self:start;line-height:1.4;}
+  .mn-grid .mn-foot{display:contents;}
+  .mn-grid .mn-price{grid-column:1;grid-row:3;align-self:center;}
+  .mn-grid .mn-foot>:last-child{grid-column:2;grid-row:3;min-height:44px;}
+  .mn-grid .mn-img.sin~.mn-foot>:last-child{grid-row:1/4;align-self:center;}
+  .mn-grid .mn-add{background:rgba(246,2,2,.16);border:1.5px solid var(--red);}
+  .mn-grid .mn-step{justify-content:space-between;}
+  .mn-grid .mn-step button,.mn-line .mn-step button{width:42px;height:42px;font-size:1.2rem;}
+  .mn-out{display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+}
 `;
+
+// Hoja que sube desde abajo. <dialog> nativo: cierra con Escape o con "atrás" en Android, y no deja tocar el fondo.
+function Hoja({ titulo, onCerrar, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const d = ref.current;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref} className="mn-sheet" aria-label={titulo}
+      onClick={(e) => { if (e.target === ref.current) onCerrar(); }}
+      onClose={() => { if (ref.current && !ref.current.open) onCerrar(); }}
+    >
+      {children}
+    </dialog>
+  );
+}
+
+// El pedido a medio armar, para no perderlo al volver del pago o recargar
+const pedidoGuardado = () => {
+  try { return JSON.parse(almacenLocal.get("orale_pedido"))?.extraItems || {}; } catch { return {}; }
+};
 
 export default function Menu() {
   const navigate = useNavigate();
   const [tiendaAbierta, setTiendaAbierta] = useState(null);
   const [desactivados, setDesactivados] = useState(new Set());
-  const [extraItems, setExtraItems] = useState({});
+  const [extraItems, setExtraItems] = useState(pedidoGuardado);
   const MENU = useMenu();
   const [activeCat, setActiveCat] = useState(null);
   const [sheet, setSheet] = useState(false);
+  const [detalle, setDetalle] = useState(null); // producto abierto en grande
   const clickLock = useRef(false);
   const glowRef = useRef(null);
   const waveRef = useRef(null);
@@ -120,29 +197,20 @@ export default function Menu() {
       .catch(() => {});
   }, []);
 
-  // Resalta la categoría visible al hacer scroll; sin selección al inicio.
-  // La barra de categorías se pega arriba del todo (el navbar rojo no es sticky: .glass-nav fuerza position:relative).
+  // El navbar es sticky y su alto cambia por breakpoint: se mide y se expone como --nav-h
   useEffect(() => {
     if (tiendaAbierta !== true) return;
-    // El navbar es sticky y su alto cambia por breakpoint: se mide y se expone como --nav-h
     const nav = document.querySelector(".glass-nav");
     const setH = () => rootRef.current?.style.setProperty("--nav-h", (nav?.offsetHeight ?? 72) + "px");
     setH();
     addEventListener("resize", setH);
-    const io = new IntersectionObserver((entries) => {
-      if (clickLock.current) return;
-      if (window.scrollY < 120) { setActiveCat(null); return; }
-      const vis = entries.filter((e) => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top)[0];
-      if (vis) setActiveCat(vis.target.dataset.cat);
-    }, { rootMargin: `-${(nav?.offsetHeight ?? 72) + 90}px 0px -60% 0px` });
-    document.querySelectorAll(".mn-sec").forEach((el) => io.observe(el));
-    return () => { io.disconnect(); removeEventListener("resize", setH); };
-  }, [tiendaAbierta, MENU]);
+    return () => removeEventListener("resize", setH);
+  }, [tiendaAbierta]);
 
   // Resplandor que sigue al puntero + ondas de agua (canvas) que nacen al moverlo. Sin re-render.
   useEffect(() => {
     const el = glowRef.current, cv = waveRef.current;
-    if (tiendaAbierta !== true || !el || !cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (tiendaAbierta !== true || !el || !cv || matchMedia("(prefers-reduced-motion: reduce), (max-width: 619px)").matches) return;
     const ctx = cv.getContext("2d");
     const fit = () => { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
     fit();
@@ -190,22 +258,38 @@ export default function Menu() {
     return () => { removeEventListener("pointermove", move); removeEventListener("pointerdown", down); removeEventListener("resize", fit); cancelAnimationFrame(raf); };
   }, [tiendaAbierta]);
 
-  // Marca la barra de categorías cuando queda pegada arriba (fondo translúcido solo entonces)
+  // Al bajar: marca la barra de categorías cuando queda pegada arriba y resalta la categoría que se está viendo
   useEffect(() => {
     const el = tabsRef.current;
     if (tiendaAbierta !== true || !el) return;
-    const on = () => el.classList.toggle("stuck", el.getBoundingClientRect().top <= (parseFloat(getComputedStyle(el).top) || 0) + 1);
+    const on = () => {
+      const pegada = el.getBoundingClientRect().top <= (parseFloat(getComputedStyle(el).top) || 0) + 1;
+      el.classList.toggle("stuck", pegada);
+      if (clickLock.current) return;
+      const secs = [...document.querySelectorAll(".mn-sec")];
+      const alFinal = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const limite = el.getBoundingClientRect().bottom + 60;
+      const vista = alFinal ? secs.at(-1) : secs.findLast((x) => x.getBoundingClientRect().top <= limite);
+      setActiveCat((pegada && vista?.dataset.cat) || null);
+    };
     on();
     addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
-  }, [tiendaAbierta]);
+  }, [tiendaAbierta, MENU]);
 
+  // Deja a la vista la categoría resaltada
+  useEffect(() => {
+    const fila = tabsRef.current?.firstElementChild, tab = fila?.querySelector(".mn-tab.on");
+    fila?.scrollTo({ left: tab ? tab.offsetLeft - (fila.clientWidth - tab.offsetWidth) / 2 : 0, behavior: "smooth" });
+  }, [activeCat]);
+
+  const lockTimer = useRef(null);
   const goCat = (cat) => {
     setActiveCat(cat);
     clickLock.current = true;
     document.getElementById(slug(cat))?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => { clickLock.current = false; }, 800);
-    document.querySelector(".mn-tab.on")?.scrollIntoView({ inline: "center", block: "nearest" });
+    clearTimeout(lockTimer.current);
+    lockTimer.current = setTimeout(() => { clickLock.current = false; }, 1200);
   };
 
   const setQty = (name, delta) => setExtraItems((prev) => {
@@ -215,15 +299,32 @@ export default function Menu() {
     return { ...prev, [name]: q };
   });
 
-  const lines = MENU.flatMap((c) => c.items).filter(({ name }) => extraItems[name] > 0);
+  const lines = MENU.flatMap((c) => c.items).filter(({ name }) => extraItems[name] > 0 && !desactivados.has(name));
   const totalQty = lines.reduce((s, { name }) => s + extraItems[name], 0);
   const extrasTotal = lines.reduce((s, { name, price }) => s + extraItems[name] * price, 0);
 
+  useEffect(() => {
+    if (Object.keys(extraItems).length) almacenLocal.set("orale_pedido", JSON.stringify({ extraItems }));
+    else almacenLocal.remove("orale_pedido");
+  }, [extraItems]);
+
   const irAPago = () => {
     if (!totalQty) return;
-    try { almacenLocal.set("orale_pedido", JSON.stringify({ extraItems })); } catch { /* sin storage */ }
+    // Solo lo que se ve en "Tu pedido": sin agotados ni productos que ya no están en el menú
+    almacenLocal.set("orale_pedido", JSON.stringify({ extraItems: Object.fromEntries(lines.map(({ name }) => [name, extraItems[name]])) }));
     navigate("/pago");
   };
+
+  const cantidad = (name) => (
+    <div className="mn-step">
+      <button onClick={() => setQty(name, -1)} aria-label={`Quitar ${name}`}>−</button>
+      <span aria-live="polite">{extraItems[name]}</span>
+      <button onClick={() => setQty(name, 1)} aria-label={`Agregar ${name}`}>+</button>
+    </div>
+  );
+  const control = (name) => desactivados.has(name) ? <span className="mn-out">Agotado</span>
+    : extraItems[name] ? cantidad(name)
+    : <button className="mn-add" onClick={() => setQty(name, 1)} aria-label={`Agregar ${name}`}>Agregar</button>;
 
   const cart = (
     <div className="mn-cart">
@@ -239,19 +340,15 @@ export default function Menu() {
               <div className="mn-line-n">{name}</div>
               <div className="mn-line-p">{fmt(price * extraItems[name])}</div>
             </div>
-            <div className="mn-step">
-              <button onClick={() => setQty(name, -1)} aria-label={`Quitar ${name}`}>−</button>
-              <span>{extraItems[name]}</span>
-              <button onClick={() => setQty(name, 1)} aria-label={`Agregar ${name}`}>+</button>
-            </div>
+            {cantidad(name)}
           </div>
         ))}
       </div>
       <div className="mn-tot">
         <div className="mn-row"><span>Productos</span><span>{fmt(extrasTotal)}</span></div>
-        <div className="mn-row"><span>Domicilio (centro)</span><span>{fmt(DOM)}</span></div>
+        <div className="mn-row"><span>Domicilio (gratis si recoges)</span><span>{fmt(DOM)}</span></div>
         <div className="mn-row big"><span>Total estimado</span><span>{totalQty ? fmt(extrasTotal + DOM) : "—"}</span></div>
-        <button className="mn-go" disabled={!totalQty} onClick={irAPago}>Confirmar pedido</button>
+        <button className="mn-go" disabled={!totalQty} onClick={irAPago}>Continuar al pago</button>
       </div>
     </div>
   );
@@ -317,26 +414,22 @@ export default function Menu() {
                   {note && <div className="mn-note">{note}</div>}
                   <div className="mn-grid">
                     {items.map(({ name, price, desc, foto }) => {
-                      const qty = extraItems[name] || 0;
                       const off = desactivados.has(name);
+                      const img = foto || FOTOS[name];
+                      const ver = img || desc ? () => setDetalle({ name, price, desc, img }) : undefined;
                       return (
-                        <article key={name} className={`mn-item${qty ? " sel" : ""}${off ? " off" : ""}`}>
-                          <div className={`mn-img${/soda/i.test(cat) ? " ancha" : ""}`}>
-                            {foto || FOTOS[name] ? <img src={foto || FOTOS[name]} alt={name} loading="lazy"
-                              onLoad={(e) => e.currentTarget.parentElement.classList.toggle("tall", e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)} /> : <span>Foto próximamente</span>}
-                          </div>
+                        <article key={name} className={`mn-item${extraItems[name] ? " sel" : ""}${off ? " off" : ""}${ver ? " ver" : ""}`} onClick={ver}>
+                          {img ? (
+                            <button className={`mn-img${/soda/i.test(cat) ? " ancha" : ""}`} aria-label={`Ver ${name}`}>
+                              <img src={img} alt="" loading="lazy"
+                                onLoad={(e) => e.currentTarget.parentElement.classList.toggle("tall", e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)} />
+                            </button>
+                          ) : <div className="mn-img sin"><span>Foto próximamente</span></div>}
                           <div className="mn-name">{name}</div>
                           {desc && <p className="mn-desc">{desc}</p>}
-                          <div className="mn-foot">
+                          <div className="mn-foot" onClick={(e) => e.stopPropagation()}>
                             <span className="mn-price">{fmt(price)}</span>
-                            {off ? <span className="mn-out">Agotado</span>
-                              : qty ? (
-                                <div className="mn-step">
-                                  <button onClick={() => setQty(name, -1)} aria-label={`Quitar ${name}`}>−</button>
-                                  <span>{qty}</span>
-                                  <button onClick={() => setQty(name, 1)} aria-label={`Agregar ${name}`}>+</button>
-                                </div>
-                              ) : <button className="mn-add" onClick={() => setQty(name, 1)}>Agregar</button>}
+                            {control(name)}
                           </div>
                         </article>
                       );
@@ -359,10 +452,17 @@ export default function Menu() {
             </div>
           )}
 
-          {sheet && (
-            <div className="mn-sheet-bg" onClick={() => setSheet(false)}>
-              <div className="mn-sheet" onClick={(e) => e.stopPropagation()}>{cart}</div>
-            </div>
+          {sheet && <Hoja titulo="Tu pedido" onCerrar={() => setSheet(false)}>{cart}</Hoja>}
+
+          {detalle && (
+            <Hoja titulo={detalle.name} onCerrar={() => setDetalle(null)}>
+              <div className="mn-det">
+                <button className="mn-close" onClick={() => setDetalle(null)} aria-label="Cerrar">✕</button>
+                {detalle.img && <img src={detalle.img} alt={detalle.name} />}
+                <div className="mn-det-txt"><h3>{detalle.name}</h3>{detalle.desc && <p>{detalle.desc}</p>}</div>
+                <div className="mn-foot"><span className="mn-price">{fmt(detalle.price)}</span>{control(detalle.name)}</div>
+              </div>
+            </Hoja>
           )}
         </>
       )}
