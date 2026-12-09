@@ -235,7 +235,7 @@ export default function Index() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-[1fr_1.05fr] gap-8 md:gap-14 items-center">
+          <div className="grid md:grid-cols-[1fr_1.4fr] gap-8 md:gap-10 items-center">
             <ul className="order-2 md:order-1 space-y-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
               {antojos.map((a, i) => (
                 <li key={a.name}>
@@ -270,13 +270,13 @@ export default function Index() {
               </li>
             </ul>
 
-            <div className="order-1 md:order-2 relative aspect-[4/5] max-h-[620px] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(246,2,2,0.55)]">
+            <div className="order-1 md:order-2 relative aspect-[3/2] w-full mx-auto rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-24px_rgba(246,2,2,0.55)]">
               {antojos.map((a, i) => (
                 <div key={a.name} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
                   {a.foto && <img src={a.foto} alt={a.name} loading="lazy" className="w-full h-full object-cover" />}
                 </div>
               ))}
-              {antojos[active] && <span className="absolute top-4 left-4 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md">{antojos[active].cat}</span>}
+              {antojos[active] && <span className="absolute bottom-3 left-3 bg-primary text-on-primary rounded-full px-3 py-1 font-label-md text-label-md">{antojos[active].cat}</span>}
             </div>
           </div>
         </div>

@@ -55,7 +55,7 @@ export default function Estacion({ area, orders, cargando, estiloPanel, onCambia
       </div>
 
       {errorImpresora && (
-        <div role="alert" style={{ background: "#b91c1c", color: "#fff", padding: ".75rem 1rem", fontWeight: 700 }}>
+        <div role="alert" style={{ background: "#b91c1c", color: "#fff", padding: "1.5rem 1rem .75rem", fontWeight: 700 }}>
           No se pudo imprimir. Revisa que la impresora esté prendida, con papel y en la misma red, y que Chrome tenga permiso. ({errorImpresora})
         </div>
       )}

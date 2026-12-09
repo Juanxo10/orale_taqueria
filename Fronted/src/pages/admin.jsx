@@ -45,7 +45,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
 .brand-name{font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.5px;}
 .brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--g400);margin-top:.1rem;}
 .admin-badge{background:var(--gold);color:var(--g900);border-radius:999px;font-size:.72rem;font-weight:700;padding:.25rem .75rem;letter-spacing:.03em;}
-.nav-right{display:flex;align-items:center;gap:.8rem;}
+.nav-right{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:flex-end;}
+@media(min-width:769px){.topnav{gap:1rem;}.brand-wrap{flex-shrink:0;}}
+@media(min-width:769px) and (max-width:1024px){.topnav{flex-wrap:wrap;}}
 .live-dot{display:flex;align-items:center;gap:.4rem;color:var(--g400);font-size:.75rem;font-weight:600;}
 .live-dot span{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.5s infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
