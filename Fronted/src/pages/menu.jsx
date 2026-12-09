@@ -78,6 +78,7 @@ const CSS = `
 .mn-row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);}
 .mn-row.big{color:var(--txt);font-size:1.05rem;font-weight:800;margin-top:.2rem;}
 .mn-go{margin-top:.6rem;width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:.85rem;font:800 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s;}
+.mn-mas{min-height:44px;background:none;border:none;color:var(--txt);font:700 .92rem 'Plus Jakarta Sans',sans-serif;text-decoration:underline;cursor:pointer;}
 .mn-go:hover{background:var(--red-d);}
 .mn-go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed;}
 .mn-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);}
@@ -87,7 +88,7 @@ const CSS = `
 .mn-sheet[open]{display:flex;flex-direction:column;}
 .mn-sheet::backdrop{background:rgba(0,0,0,.7);}
 @keyframes mn-up{from{transform:translateY(40px);opacity:0;}}
-@media(prefers-reduced-motion:reduce){.mn-sheet{animation:none;}}
+@media(prefers-reduced-motion:reduce){.mn-sheet,.mn-aviso{animation:none;}}
 html:has(.mn-sheet[open]){overflow:hidden;}
 @media(min-width:620px){.mn-sheet{inset:0;margin:auto;height:fit-content;border-radius:20px;}}
 .mn-sheet .mn-cart{border:none;border-radius:0;min-height:0;}
@@ -102,9 +103,14 @@ html:has(.mn-sheet[open]){overflow:hidden;}
 .mn-det-txt h3{font-size:1.25rem;font-weight:800;padding-right:2.5rem;}
 .mn-det-txt p{margin-top:.5rem;font-size:.95rem;line-height:1.55;}
 .mn-det .mn-foot{position:sticky;bottom:0;background:var(--card);padding:.9rem 1.2rem calc(.9rem + env(safe-area-inset-bottom));}
-.mn-det .mn-price{font-size:1.25rem;}
-.mn-det .mn-add{padding:.8rem 1.8rem;font-size:.95rem;}
-.mn-det .mn-step button{width:44px;height:44px;}
+.mn-det .mn-price{font-size:1.2rem;margin-top:.2rem;}
+.mn-det .mn-add{flex:1;min-height:50px;padding:.6rem 1rem;font-size:1rem;}
+.mn-det .mn-step button{width:46px;height:46px;}
+.mn-step button:disabled{opacity:.35;cursor:not-allowed;}
+.mn-step svg{display:block;margin:auto;}
+.mn-aviso{width:fit-content;max-width:100%;margin:0 auto .5rem;padding:.55rem 1rem;border-radius:999px;background:#fff;color:#000;font-size:.88rem;font-weight:700;animation:mn-up .2s ease-out;}
+.mn-aviso::before{content:"✓ ";color:#12813b;}
+.mn-bar .mn-cuenta{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 .4rem;margin-right:.6rem;border-radius:999px;background:#fff;color:var(--red-d);font-size:.85rem;}
 .mn-closed{max-width:480px;margin:0 auto;text-align:center;padding:5rem 1.5rem;}
 .mn-closed h2{font-size:1.5rem;font-weight:800;margin:.6rem 0;}
 .mn-closed p{color:var(--mut);margin-bottom:1.4rem;}
@@ -148,7 +154,8 @@ button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
   .mn-grid .mn-foot>:last-child{grid-column:2;grid-row:3;min-height:44px;}
   .mn-grid .mn-img.sin~.mn-foot>:last-child{grid-row:1/4;align-self:center;}
   .mn-grid .mn-add{background:rgba(246,2,2,.16);border:1.5px solid var(--red);}
-  .mn-grid .mn-step{justify-content:space-between;}
+  .mn-grid .mn-step{justify-content:space-between;background:var(--red);border-color:var(--red);color:#fff;}
+  .mn-grid .mn-step button{color:#fff;}
   .mn-grid .mn-step button,.mn-line .mn-step button{width:42px;height:42px;font-size:1.2rem;}
   .mn-out{display:flex;align-items:center;justify-content:center;font-size:.8rem;}
 }
@@ -173,6 +180,43 @@ function Hoja({ titulo, onCerrar, children }) {
   );
 }
 
+const Basura = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
+);
+
+// Plato en grande: se elige la cantidad y un solo botón la guarda y cierra. enPedido = cuántos hay ya en el pedido.
+function Detalle({ plato, enPedido, agotado, onGuardar, onCerrar }) {
+  const [n, setN] = useState(enPedido || 1);
+  const { name, price, desc, img } = plato;
+  return (
+    <Hoja titulo={name} onCerrar={onCerrar}>
+      <div className="mn-det">
+        <button className="mn-close" onClick={onCerrar} aria-label="Cerrar">✕</button>
+        {img && <img src={img} alt={name} />}
+        <div className="mn-det-txt">
+          <h3>{name}</h3>
+          <div className="mn-price">{fmt(price)}</div>
+          {desc && <p>{desc}</p>}
+        </div>
+        <div className="mn-foot">
+          {agotado ? <span className="mn-out">Agotado</span> : (
+            <>
+              <div className="mn-step">
+                <button onClick={() => setN(n - 1)} disabled={n <= (enPedido ? 0 : 1)} aria-label="Menos">−</button>
+                <span aria-live="polite">{n}</span>
+                <button onClick={() => setN(n + 1)} disabled={n >= 50} aria-label="Más">+</button>
+              </div>
+              <button className="mn-add" onClick={() => onGuardar(n)}>
+                {n === 0 ? "Quitar del pedido" : `${enPedido ? "Actualizar" : "Agregar"} · ${fmt(price * n)}`}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </Hoja>
+  );
+}
+
 // El pedido a medio armar, para no perderlo al volver del pago o recargar
 const pedidoGuardado = () => {
   try { return JSON.parse(almacenLocal.get("orale_pedido"))?.extraItems || {}; } catch { return {}; }
@@ -188,6 +232,13 @@ export default function Menu() {
   const [buscar, setBuscar] = useState("");
   const [tope, setTope] = useState(0); // precio máximo; 0 = cualquiera
   const [sheet, setSheet] = useState(false);
+  const [aviso, setAviso] = useState(null); // confirmación breve sobre "Ver mi pedido"
+  const avisoTimer = useRef(null);
+  const avisar = (texto) => {
+    setAviso(texto);
+    clearTimeout(avisoTimer.current);
+    avisoTimer.current = setTimeout(() => setAviso(null), 2500);
+  };
   const [detalle, setDetalle] = useState(null); // producto abierto en grande
   const glowRef = useRef(null);
   const waveRef = useRef(null);
@@ -298,6 +349,7 @@ export default function Menu() {
 
   const lines = MENU.flatMap((c) => c.items).filter(({ name }) => extraItems[name] > 0 && !desactivados.has(name));
   const totalQty = lines.reduce((s, { name }) => s + extraItems[name], 0);
+  if (sheet && !totalQty) setSheet(false); // quedó vacío: se cierra, y no se reabre solo al agregar otro
   const extrasTotal = lines.reduce((s, { name, price }) => s + extraItems[name] * price, 0);
 
   useEffect(() => {
@@ -314,14 +366,14 @@ export default function Menu() {
 
   const cantidad = (name) => (
     <div className="mn-step">
-      <button onClick={() => setQty(name, -1)} aria-label={`Quitar ${name}`}>−</button>
+      <button onClick={() => setQty(name, -1)} aria-label={`Quitar ${name}`}>{extraItems[name] === 1 ? <Basura /> : "−"}</button>
       <span aria-live="polite">{extraItems[name]}</span>
       <button onClick={() => setQty(name, 1)} aria-label={`Agregar ${name}`}>+</button>
     </div>
   );
   const control = (name) => desactivados.has(name) ? <span className="mn-out">Agotado</span>
     : extraItems[name] ? cantidad(name)
-    : <button className="mn-add" onClick={() => setQty(name, 1)} aria-label={`Agregar ${name}`}>Agregar</button>;
+    : <button className="mn-add" onClick={() => { setQty(name, 1); avisar(`Agregaste ${name}`); }} aria-label={`Agregar ${name}`}>Agregar</button>;
 
   const cart = (
     <div className="mn-cart">
@@ -346,6 +398,7 @@ export default function Menu() {
         <div className="mn-row"><span>Domicilio (gratis si recoges)</span><span>{fmt(DOM)}</span></div>
         <div className="mn-row big"><span>Total estimado</span><span>{totalQty ? fmt(extrasTotal + DOM) : "—"}</span></div>
         <button className="mn-go" disabled={!totalQty} onClick={irAPago}>Continuar al pago</button>
+        {sheet && <button className="mn-mas" onClick={() => setSheet(false)}>Agregar más platos</button>}
       </div>
     </div>
   );
@@ -456,9 +509,10 @@ export default function Menu() {
 
           {totalQty > 0 && (
             <div className="mn-bar">
-              <button onClick={() => setSheet(true)}>
-                <span>Ver pedido · {totalQty} producto{totalQty !== 1 ? "s" : ""}</span>
-                <span>{fmt(extrasTotal)}</span>
+              <div role="status">{aviso && <div key={aviso} className="mn-aviso">{aviso}</div>}</div>
+              <button onClick={() => setSheet(true)} aria-label={`Ver mi pedido: ${totalQty} producto${totalQty !== 1 ? "s" : ""}, ${fmt(extrasTotal)}`}>
+                <span><span className="mn-cuenta">{totalQty}</span>Ver mi pedido</span>
+                <span>{fmt(extrasTotal)} ›</span>
               </button>
             </div>
           )}
@@ -466,14 +520,16 @@ export default function Menu() {
           {sheet && <Hoja titulo="Tu pedido" onCerrar={() => setSheet(false)}>{cart}</Hoja>}
 
           {detalle && (
-            <Hoja titulo={detalle.name} onCerrar={() => setDetalle(null)}>
-              <div className="mn-det">
-                <button className="mn-close" onClick={() => setDetalle(null)} aria-label="Cerrar">✕</button>
-                {detalle.img && <img src={detalle.img} alt={detalle.name} />}
-                <div className="mn-det-txt"><h3>{detalle.name}</h3>{detalle.desc && <p>{detalle.desc}</p>}</div>
-                <div className="mn-foot"><span className="mn-price">{fmt(detalle.price)}</span>{control(detalle.name)}</div>
-              </div>
-            </Hoja>
+            <Detalle
+              plato={detalle} enPedido={extraItems[detalle.name] || 0} agotado={desactivados.has(detalle.name)}
+              onCerrar={() => setDetalle(null)}
+              onGuardar={(n) => {
+                const antes = extraItems[detalle.name] || 0;
+                setQty(detalle.name, n - antes);
+                avisar(!n ? `Quitaste ${detalle.name}` : antes ? `${detalle.name}: ahora son ${n}` : `Agregaste ${n > 1 ? `${n} × ` : ""}${detalle.name}`);
+                setDetalle(null);
+              }}
+            />
           )}
         </>
       )}
