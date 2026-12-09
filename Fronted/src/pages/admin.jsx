@@ -2,7 +2,7 @@ import { Fragment, useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../config";
 import { useMenu, cargarMenu, groupExtras } from "../data/menuData";
-import { AREAS, areaDe, areasDe, faltanAreas, completosDe, contarDe } from "../data/areas";
+import { AREAS, areaDe, areasDe, faltanAreas, completosDe, pendientesDe, contarDe } from "../data/areas";
 import Estacion from "../components/Estacion";
 import Facturacion from "../components/Facturacion";
 import Productos from "../components/Productos";
@@ -11,6 +11,7 @@ import { useMedios } from "../data/medios";
 import { almacenLocal } from "../data/almacen";
 import { apiFetch } from "../data/api";
 import { esc } from "../data/html";
+import { IMPRESORAS, imprimirDirecto } from "../data/impresora";
 const fmt = (n) => "$" + n.toLocaleString("es-CO");
 
 const fmtHora = (d) =>
@@ -659,6 +660,28 @@ export default function Admin() {
     setMobileMenuOpen(false);
     if (v) { setView("hoy"); guardarAutoPrint(true); }
   };
+  // Pedidos ya impresos en la impresora del área: lo que falte se reintenta en cada consulta
+  const impresosRef = useRef(null);
+  impresosRef.current ??= new Set((almacenLocal.get("impresos") || "").split(","));
+  const imprimiendoRef = useRef(false);
+  const [errorImpresora, setErrorImpresora] = useState(null);
+
+  // Con impresora directa, la pantalla no se apaga: si se apaga, el navegador deja de consultar pedidos
+  useEffect(() => {
+    if (!autoPrint || !IMPRESORAS[area] || !navigator.wakeLock) return;
+    let bloqueo, activo = true;
+    const pedir = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        bloqueo = await navigator.wakeLock.request("screen");
+        if (!activo) bloqueo.release();
+      } catch { /* batería baja: no es crítico */ }
+    };
+    pedir();
+    document.addEventListener("visibilitychange", pedir);
+    return () => { activo = false; document.removeEventListener("visibilitychange", pedir); bloqueo?.release(); };
+  }, [autoPrint, area]);
+
   const itemsVisibles = (o) => groupExtras(o.extraItems).filter((g) => !areaRef.current || areaDe(g.cat) === areaRef.current);
   const [showNotifBanner, setShowNotifBanner] = useState(
     () => typeof Notification !== "undefined" && Notification.permission === "default"
@@ -788,6 +811,8 @@ export default function Admin() {
         const incoming = data.filter((o) => isToday(o.hora));
         const incomingIds = new Set(incoming.map((o) => o.id));
 
+        imprimirPendientes(incoming);
+
         const completos = completosDe(incoming, (o) => groupExtras(o.extraItems));
         const recienCompletos = completosRef.current ? completos.filter((o) => !completosRef.current.has(o.id)) : [];
         completosRef.current = new Set(completos.map((o) => o.id));
@@ -804,7 +829,7 @@ export default function Admin() {
           knownIdsRef.current = incomingIds;
 
           // Ticket automático (escalonado para que la impresora no se pise)
-          if (autoPrintRef.current) nuevos.forEach((o, i) => setTimeout(() => printOrder(o), i * 2000));
+          if (autoPrintRef.current && !IMPRESORAS[areaRef.current]) nuevos.forEach((o, i) => setTimeout(() => printOrder(o), i * 2000));
 
           // Sonido
           playAlertSound();
@@ -1007,8 +1032,54 @@ export default function Admin() {
 
   const desechables = (o) => Object.values(o.extraItems || {}).reduce((s, q) => s + q, 0);
 
+  const imprimirComanda = async (o) => {
+    const estacion = areaRef.current;
+    const visibles = itemsVisibles(o);
+    const otraArea = areasDe(groupExtras(o.extraItems)).find((a) => a !== estacion);
+    const raya = ["-".repeat(48)];
+    await imprimirDirecto(IMPRESORAS[estacion], [
+      ["ORALE TACOS", 2, "center"],
+      [`Comanda ${AREAS[estacion]}`, 1, "center"],
+      [`${new Date(o.hora).toLocaleDateString("es-CO")} ${fmtHora(o.hora)}`, 1, "center"],
+      [`Pedido #${o.id}`, 2, "center"],
+      [o.nombre, 1, "center"],
+      ...visibles.flatMap(({ cat, items }) => [raya, [cat.toUpperCase()], ...items.map(([n, q]) => [`${q} x ${n}`, 2])]),
+      raya,
+      [`Desechables: +${contarDe(visibles)}`],
+      [o.tipo_entrega === "recogida" ? "RECOGE EN TIENDA" : "DOMICILIO"],
+      ...(otraArea ? [[`Este pedido tambien lleva productos de ${AREAS[otraArea]}`]] : []),
+      ...(o.notas ? [[`Notas: ${o.notas}`, 2]] : []),
+    ]);
+    impresosRef.current.add(`${estacion}:${o.id}`);
+    almacenLocal.set("impresos", [...impresosRef.current].slice(-300).join(","));
+    setErrorImpresora(null);
+  };
+
+  const imprimirPendientes = async (pedidos) => {
+    const estacion = areaRef.current;
+    if (!IMPRESORAS[estacion] || !autoPrintRef.current || imprimiendoRef.current) return;
+    imprimiendoRef.current = true;
+    try {
+      await cargarMenu(); // sin el menú no se sabe qué es de cocina y qué de barra
+      const faltan = pendientesDe(pedidos, estacion, (o) => groupExtras(o.extraItems));
+      for (const o of faltan) {
+        if (areaRef.current !== estacion || !autoPrintRef.current) break;
+        if (!impresosRef.current.has(`${estacion}:${o.id}`)) await imprimirComanda(o);
+      }
+    } catch (err) {
+      console.error("Error de impresora:", err);
+      setErrorImpresora(err.message);
+    } finally {
+      imprimiendoRef.current = false;
+    }
+  };
+
   const printOrder = (o) => {
     const estacion = areaRef.current; // con área elegida sale la comanda de esa área, sin precios
+    if (IMPRESORAS[estacion]) {
+      imprimirComanda(o).catch((err) => { console.error("Error de impresora:", err); setErrorImpresora(err.message); });
+      return;
+    }
     const otraArea = estacion && areasDe(groupExtras(o.extraItems)).find((a) => a !== estacion);
     const extras = itemsVisibles(o).map(({ cat, items }) =>
       `<div class="divider"></div><div class="section-lbl">${esc(cat.toUpperCase())}</div><div class="extra-list">${items.map(([n,q]) => `<div class="extra-row"><span>${esc(n)}</span><span>x${esc(q)}</span></div>`).join("")}</div>`
@@ -1124,7 +1195,7 @@ export default function Admin() {
       <Estacion
         area={area} orders={todayOrders} cargando={ordersLoading} estiloPanel={CSS}
         onCambiarArea={cambiarVistaArea} onMarcar={marcarArea} onImprimir={printOrder}
-        autoPrint={autoPrint} onAutoPrint={toggleAutoPrint}
+        autoPrint={autoPrint} onAutoPrint={toggleAutoPrint} errorImpresora={errorImpresora}
         sonidoActivo={soundReady} onActivarSonido={activarSonido} onSalir={handleLogout}
       />
     );

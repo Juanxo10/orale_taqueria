@@ -14,7 +14,7 @@ const CSS = `
 .estacion-undo{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:.75rem;white-space:nowrap;background:#fff;border:3px solid var(--gold);border-radius:999px;padding:.45rem .5rem .45rem 1.1rem;font-size:.82rem;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);}
 `;
 
-export default function Estacion({ area, orders, cargando, estiloPanel, onCambiarArea, onMarcar, onImprimir, autoPrint, onAutoPrint, sonidoActivo, onActivarSonido, onSalir }) {
+export default function Estacion({ area, orders, cargando, estiloPanel, onCambiarArea, onMarcar, onImprimir, autoPrint, onAutoPrint, errorImpresora, sonidoActivo, onActivarSonido, onSalir }) {
   const medio = useMedios();
   const [ultimo, setUltimo] = useState(null); // último pedido marcado, para poder deshacer
   const [enviando, setEnviando] = useState(null);
@@ -53,6 +53,12 @@ export default function Estacion({ area, orders, cargando, estiloPanel, onCambia
           <button className="btn-logout" onClick={onSalir}>Salir</button>
         </div>
       </div>
+
+      {errorImpresora && (
+        <div role="alert" style={{ background: "#b91c1c", color: "#fff", padding: ".75rem 1rem", fontWeight: 700 }}>
+          No se pudo imprimir. Revisa que la impresora esté prendida, con papel y en la misma red, y que Chrome tenga permiso. ({errorImpresora})
+        </div>
+      )}
 
       <div className="stats-bar">
         <div className="stat"><div className="stat-num">{pendientes.length}</div><div className="stat-lbl">Por preparar</div></div>
