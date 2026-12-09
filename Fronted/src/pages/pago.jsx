@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { useMedios } from "../data/medios";
+import Navbar from "../components/Navbar";
 import { API_URL } from "../config";
 import { apiFetch } from "../data/api";
 import { useMenu, DOM } from "../data/menuData";
@@ -9,87 +9,66 @@ import { almacenLocal, almacenSesion } from "../data/almacen";
 const PRUEBA = "Pedido de prueba";
 const fmt = (n) => "$" + Number(n).toLocaleString("es-CO");
 
+// Mismos colores de la página del menú: negro, rojo y textos en blanco
 const CSS = `
-:root{--g900:#1c1210;--g800:#fe2b24;--g700:#c81812;--g600:#e0241d;--g400:#fbba24;--g200:#f6d9b5;--g100:#fff1de;--gold:#fbba24;--cream:#f8f0e4;--border:#ecdcc6;--text:#1c1210;--muted:#7a6a60;--red:#dc2626;--red-bg:#fef2f2;}
+:root{--red:#f60202;--red-d:#a80000;--yel:#ff3b30;--bg:#000;--card:#121212;--card2:#1a1a1a;--line:#2e2e2e;--txt:#fff;--err:#ff7a70;}
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;}
-.topnav{background:var(--g800);display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem;position:sticky;top:0;z-index:50;}
-.brand-wrap{display:flex;align-items:center;gap:.65rem;}
-.brand-logo{width:68px;height:68px;object-fit:contain;border-radius:8px;flex-shrink:0;}
-.brand-name{font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.5px;}
-.brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--g400);margin-top:.1rem;}
-.back-link{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:8px;padding:.4rem .9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s;}
-.back-link:hover{background:rgba(255,255,255,.18);}
-.wrap{max-width:680px;margin:0 auto;padding:1.8rem 1.2rem 5rem;}
-.page-title{font-size:1.5rem;font-weight:800;margin-bottom:.25rem;}
-.page-sub{font-size:.82rem;color:var(--muted);}
-.slabel{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.65rem;display:block;}
-.summary-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1.5rem;}
-.summary-head{background:var(--g800);padding:.85rem 1.2rem;display:flex;justify-content:space-between;align-items:center;}
-.summary-head span{color:var(--g400);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;}
-.summary-head strong{color:var(--gold);font-size:1.2rem;font-weight:800;}
-.summary-rows{padding:.6rem 1.2rem;}
-.srow{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid #f8f0e4;font-size:.83rem;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+.wrap{max-width:680px;margin:0 auto;padding:2.2rem 1.2rem 5rem;color-scheme:dark;}
+.page-title{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;margin-bottom:.25rem;}
+.page-title span{color:var(--yel);}
+.page-sub{font-size:.88rem;}
+.slabel{font-size:1.05rem;font-weight:800;margin-bottom:.65rem;display:block;}
+.summary-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:1.6rem;}
+.summary-head{padding:.95rem 1.2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-weight:800;}
+.summary-head strong{background:var(--red);border-radius:999px;padding:.15rem .75rem;font-size:.82rem;white-space:nowrap;}
+.summary-rows{padding:.5rem 1.2rem .8rem;}
+.srow{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9rem;}
 .srow:last-child{border-bottom:none;}
-.srow .sl{color:var(--muted);font-size:.75rem;}
-.srow .sv{font-weight:500;}
-.srow.stot .sl{font-weight:700;color:var(--text);font-size:.85rem;}
-.srow.stot .sv{font-size:1.05rem;font-weight:800;color:var(--g800);}
-.timebadge{display:flex;align-items:center;gap:.75rem;background:#fff;border-radius:14px;padding:1rem 1.3rem;margin-bottom:1.5rem;border:1px solid var(--border);}
-.timebadge .ticon{font-size:1.7rem;flex-shrink:0;}
-.timebadge strong{display:block;font-size:.92rem;color:var(--g800);}
-.timebadge small{font-size:.73rem;color:var(--muted);}
-.form-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.4rem;margin-bottom:1.2rem;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
-.form-group{display:flex;flex-direction:column;gap:.35rem;}
+.srow .sv{font-weight:600;flex-shrink:0;}
+.srow.stot{align-items:baseline;padding-top:.8rem;}
+.srow.stot .sl{font-weight:800;font-size:1.05rem;}
+.srow.stot .sv{font-size:1.25rem;font-weight:800;color:var(--yel);}
+.form-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1.3rem 1.2rem;margin-bottom:1.4rem;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
 .form-group.full{grid-column:1/-1;}
-label.fl{font-size:.75rem;font-weight:700;color:var(--g800);}
-label.fl .req{color:var(--red);margin-left:.15rem;}
-input.fi,textarea.fi,select.fi{border:1.5px solid var(--border);border-radius:10px;padding:.6rem .85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.87rem;color:var(--text);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;width:100%;}
-input.fi:focus,textarea.fi:focus,select.fi:focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(74,124,89,.12);}
-input.fi.err,textarea.fi.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.1);}
-textarea.fi{resize:vertical;min-height:70px;}
-.err-msg{font-size:.7rem;color:var(--red);display:none;}
-.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.78rem;line-height:1.5;color:var(--text);cursor:pointer;}
-.consent input{margin-top:.2rem;width:1.05rem;height:1.05rem;accent-color:var(--g800);flex-shrink:0;}
-.consent a{color:var(--g800);font-weight:700;text-decoration:underline;}
-.err-msg.show{display:block;}
-.pm-grid{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.2rem;}
-.pm{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:1rem 1.2rem;cursor:pointer;display:flex;align-items:center;gap:.9rem;transition:all .15s;}
-.pm:hover{border-color:var(--g400);}
-.pm.sel{border-color:var(--g600);background:var(--g100);}
-.pm-icon{font-size:1.6rem;flex-shrink:0;width:42px;text-align:center;}
-.pm-info strong{display:block;font-size:.9rem;font-weight:700;}
-.pm-info span{font-size:.73rem;color:var(--muted);line-height:1.4;}
-.pm-radio{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:transparent;transition:all .15s;flex-shrink:0;}
-.pm.sel .pm-radio{background:var(--g600);border-color:var(--g600);color:#fff;}
-.pm-badge{background:var(--g200);color:var(--g800);font-size:.6rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;margin-left:.5rem;text-transform:uppercase;letter-spacing:.05em;}
-.extra-panel{display:none;background:var(--g100);border:1px solid var(--g200);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;font-size:.82rem;color:var(--g800);line-height:1.65;}
-.extra-panel.show{display:block;}
-.extra-panel strong{display:block;margin-bottom:.4rem;font-size:.87rem;}
-.extra-panel ul{padding-left:1.1rem;}
-.extra-panel li{margin-bottom:.25rem;}
-.nequi-num{display:inline-flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--g200);border-radius:8px;padding:.45rem .85rem;font-size:.92rem;font-weight:700;color:var(--g800);margin-top:.5rem;}
-.nequi-num .nicon{font-size:1rem;}
-.copy-btn{background:var(--g800);color:#fff;border:none;border-radius:6px;padding:.25rem .65rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.7rem;font-weight:700;cursor:pointer;transition:background .15s;}
-.copy-btn:hover{background:var(--g700);}
-.copy-btn.copied{background:var(--g600);}
-.btn-wa{width:100%;padding:1rem;background:#25D366;color:#fff;border:none;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;transition:all .15s;box-shadow:0 4px 18px rgba(37,211,102,.3);}
-.btn-wa:hover{background:#1fb356;}
-.btn-card{width:100%;padding:1rem;background:var(--g800);color:#fff;border:none;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;transition:all .15s;}
-.btn-card:hover{background:var(--g700);}
-.btn-card:disabled{opacity:.7;cursor:not-allowed;}
-.btn-wompi{width:100%;padding:1rem;background:var(--g800);color:#fff;border:none;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;transition:all .15s;}
-.btn-wompi:hover{background:var(--g700);}
-.btn-wompi:disabled{opacity:.7;cursor:not-allowed;}
-.fine{text-align:center;font-size:.7rem;color:#aaa;margin-top:.85rem;line-height:1.6;}
-.success-card{background:#fff1de;border:1px solid var(--g200);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1.2rem;color:var(--g800);}
-.success-card strong{display:block;font-size:.95rem;margin-bottom:.25rem;}
-@media(max-width:560px){.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:1;}.wrap{padding:1.2rem .9rem 5rem;}}
+label.fl{font-size:.85rem;font-weight:700;}
+label.fl .req{color:var(--yel);margin-left:.2rem;}
+input.fi,textarea.fi{border:1.5px solid #444;border-radius:12px;padding:.7rem .9rem;font:500 16px 'Plus Jakarta Sans',sans-serif;color:var(--txt);background:var(--card2);outline:none;transition:border-color .15s,box-shadow .15s;width:100%;}
+.fi::placeholder{color:#a3a3a3;opacity:1;}
+input.fi:focus,textarea.fi:focus{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,59,48,.25);}
+input.fi:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 99px var(--card2) inset;caret-color:#fff;}
+input.fi.err,textarea.fi.err{border-color:var(--err);}
+textarea.fi{resize:vertical;min-height:84px;}
+.err-msg{font-size:.8rem;font-weight:600;color:var(--err);}
+.consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.85rem;line-height:1.5;cursor:pointer;}
+.consent input{margin-top:.1rem;width:1.3rem;height:1.3rem;border:1.5px solid #8a8a8a;border-radius:6px;color:var(--red);flex-shrink:0;}
+.consent input:not(:checked){background-color:var(--card2);}
+.consent input:focus{--tw-ring-color:var(--yel);--tw-ring-offset-color:#000;}
+.consent a{color:var(--yel);font-weight:700;text-decoration:underline;}
+.pm-grid{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.6rem;}
+.pm{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1rem 1.1rem;cursor:pointer;display:flex;align-items:center;gap:.9rem;transition:border-color .15s,background .15s;}
+.pm:hover{border-color:#666;}
+.pm.sel{border-color:var(--red);background:rgba(246,2,2,.14);}
+.pm-icon{flex-shrink:0;width:34px;display:flex;justify-content:center;}
+.pm-info strong{display:block;font-size:.98rem;font-weight:700;}
+.pm-info span{font-size:.82rem;line-height:1.45;}
+.pm-radio{margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid #8a8a8a;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff;flex-shrink:0;}
+.pm.sel .pm-radio{background:var(--red);border-color:var(--red);}
+.pm-info .pm-badge{display:table;background:#fff;color:var(--red-d);font-size:.66rem;font-weight:800;padding:.05rem .55rem;border-radius:999px;margin-top:.35rem;text-transform:uppercase;letter-spacing:.05em;}
+.extra-panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.4rem;font-size:.87rem;line-height:1.6;}
+.extra-panel strong{display:block;margin-bottom:.4rem;font-size:.95rem;}
+.extra-panel ul{padding-left:1.1rem;list-style:disc;}
+.extra-panel li{margin-bottom:.2rem;}
+.extra-panel li::marker{color:var(--yel);}
+.btn-card,.btn-wompi{width:100%;min-height:54px;padding:.9rem;background:var(--red);color:#fff;border:none;border-radius:14px;font:800 1rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s;box-shadow:0 6px 24px rgba(246,2,2,.28);}
+.btn-card:hover,.btn-wompi:hover{background:var(--red-d);}
+.btn-card:disabled,.btn-wompi:disabled{opacity:.6;cursor:not-allowed;}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:1;}.wrap{padding:1.9rem 1rem 4rem;}}
 `;
 
 export default function Pago() {
-  const medio = useMedios();
   const navigate = useNavigate();
   const [orderData, setOrderData] = useState(null);
   // Precio de cada adicional derivado de la misma fuente que usa menu.jsx (bug: productos nuevos cobrándose $0).
@@ -370,29 +349,29 @@ export default function Pago() {
     <>
       <style>{CSS}</style>
 
-      <div className="topnav">
-        <div className="brand-wrap">
-          <img src={medio("logo")} alt="Órale Taquería" className="brand-logo" />
-          <div>
-            <div className="brand-name">Órale Taquería</div>
-            <div className="brand-sub">Tacos · Birria · Tequila</div>
-          </div>
-        </div>
-        <button className="back-link" onClick={() => navigate("/menu")}>← Volver al pedido</button>
-      </div>
+      <Navbar
+        active="menu"
+        position="sticky"
+        showLinks={false}
+        rightSlot={<button
+            className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-label-md text-label-md text-on-primary hover:bg-white hover:text-surface transition-colors"
+            onClick={() => navigate("/menu")}
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>Menú
+          </button>}
+      />
 
       <div className="wrap">
         <div style={{ marginBottom: "1.4rem" }}>
-          <div className="page-title">Confirmar pedido</div>
+          <h1 className="page-title">Confirmar <span>pedido</span></h1>
           <div className="page-sub">Revisa tu pedido, elige cómo recibirlo y confirma.</div>
         </div>
 
         {/* Resumen del pedido */}
-        <span className="slabel">Resumen del pedido</span>
         <div className="summary-card">
           <div className="summary-head">
-            <span>Resumen</span>
-            <strong>{Object.values(extraItems).reduce((s, q) => s + q, 0)} productos</strong>
+            <span>Resumen del pedido</span>
+            <strong>{Object.values(extraItems).reduce((s, q) => s + q, 0)} producto{Object.values(extraItems).reduce((s, q) => s + q, 0) !== 1 ? "s" : ""}</strong>
           </div>
           <div className="summary-rows">
             {Object.keys(extraItems).filter((nombre) => (extraItems[nombre] || 0) > 0).map((nombre) => {
@@ -406,7 +385,7 @@ export default function Pago() {
             })}
             <div className="srow">
               <span className="sl">Domicilio</span>
-              <span className="sv">{tipoEntrega === "recogida" ? <span style={{color:"var(--g600)",fontWeight:700}}>Gratis (recogida)</span> : fmt(DOM)}</span>
+              <span className="sv">{tipoEntrega === "recogida" ? <span style={{color:"var(--yel)",fontWeight:700}}>Gratis (recogida)</span> : fmt(DOM)}</span>
             </div>
             <div className="srow stot">
               <span className="sl">Total estimado</span>
@@ -419,7 +398,7 @@ export default function Pago() {
         <span className="slabel">Cómo quieres recibir tu pedido</span>
         <div className="pm-grid" style={{marginBottom:"1.2rem"}}>
           <div className={`pm${tipoEntrega === "domicilio" ? " sel" : ""}`} onClick={() => { setTipoEntrega("domicilio"); setPayMethod("wompi"); }}>
-            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--g700)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--yel)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
             <div className="pm-info">
               <strong>Domicilio a tu dirección</strong>
               <span>Te lo llevamos donde estés. Costo adicional de {fmt(DOM)}.</span>
@@ -427,7 +406,7 @@ export default function Pago() {
             <div className="pm-radio">{tipoEntrega === "domicilio" ? "✓" : ""}</div>
           </div>
           <div className={`pm${tipoEntrega === "recogida" ? " sel" : ""}`} onClick={() => setTipoEntrega("recogida")}>
-            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--g700)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--yel)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <div className="pm-info">
               <strong>Recoger en tienda / Comer aquí</strong>
               <span>Ven a Órale Taquería y recoge tu pedido. Sin costo de domicilio.</span>
@@ -501,7 +480,7 @@ export default function Pago() {
         <div className="pm-grid">
           {tipoEntrega === "recogida" && (
           <div className={`pm${payMethod === "efectivo" ? " sel" : ""}`} onClick={() => setPayMethod("efectivo")}>
-            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--g700)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 9v6M10 10h3a1 1 0 0 1 0 2h-2a1 1 0 0 0 0 2h3"/></svg></div>
+            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--yel)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 9v6M10 10h3a1 1 0 0 1 0 2h-2a1 1 0 0 0 0 2h3"/></svg></div>
             <div className="pm-info">
               <strong>Pagar en caja</strong>
               <span>Pagas directamente en la tienda al recoger tu pedido.</span>
@@ -510,7 +489,7 @@ export default function Pago() {
           </div>
           )}
           <div className={`pm${payMethod === "wompi" ? " sel" : ""}`} onClick={() => setPayMethod("wompi")}>
-            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--g700)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div>
+            <div className="pm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--yel)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div>
             <div className="pm-info">
               <strong>Pago en transferencia</strong>
               <span>Paga en línea con tarjeta, PSE o Nequi mediante Wompi.</span>
