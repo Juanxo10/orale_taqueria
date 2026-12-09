@@ -12,7 +12,6 @@ const FOTOS = Object.fromEntries(
   Object.entries(import.meta.glob("../assets/menu/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }))
     .map(([path, url]) => [path.split("/").pop().replace(/\.\w+$/, ""), url])
 );
-const slug = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 const CSS = `
 :root{--red:#f60202;--red-d:#a80000;--yel:#ff3b30;--bg:#000000;--card:#121212;--card2:#1a1a1a;--line:#2e2e2e;--txt:#ffffff;--mut:#ffffff;}
@@ -41,8 +40,7 @@ const CSS = `
 .mn-tab.on{background:var(--yel);border-color:var(--yel);color:#fff;}
 .mn-wrap{max-width:1200px;margin:0 auto;padding:1rem 1.25rem 7rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;}
 @media(min-width:960px){.mn-wrap{grid-template-columns:minmax(0,1fr) 340px;padding-bottom:3rem;}}
-.mn-sec{scroll-margin-top:calc(var(--nav-h,72px) + 90px);margin-bottom:2.2rem;}
-@media(min-width:960px){.mn-sec{scroll-margin-top:calc(var(--nav-h,72px) + 140px);}}
+.mn-sec{margin-bottom:2.2rem;}
 .mn-sec h2{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;color:var(--txt);}
 .mn-sec h2 svg{color:var(--yel);}
 .mn-note{color:var(--yel);font-size:.82rem;font-weight:600;margin-bottom:.8rem;}
@@ -112,38 +110,63 @@ html:has(.mn-sheet[open]){overflow:hidden;}
 .mn-closed p{color:var(--mut);margin-bottom:1.4rem;}
 .mn-item.ver{cursor:pointer;}
 button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
-/* Celular: lista compacta (texto a la izquierda, foto y botón a la derecha); la foto completa se ve al tocar el plato */
+/* Buscador y filtro de precio */
+.mn-filtros{display:flex;gap:.6rem;margin-top:1rem;max-width:560px;}
+.mn-filtros input,.mn-filtros select{height:46px;border:1.5px solid var(--line);border-radius:14px;background-color:var(--card2);color-scheme:dark;color:var(--txt);font:500 16px 'Plus Jakarta Sans',sans-serif;padding:0 .9rem;}
+.mn-filtros input{flex:1;min-width:0;}
+.mn-filtros input::placeholder{color:#bdbdbd;}
+.mn-filtros select{flex:0 1 auto;min-width:0;max-width:48%;padding-right:2.3rem;cursor:pointer;}
+.mn-filtros :focus-visible{outline:2px solid var(--yel);outline-offset:1px;}
+.mn-wrap{scroll-margin-top:calc(var(--nav-h,72px) + 76px);}
+.mn-nada{text-align:center;padding:3rem 1rem;}
+.mn-nada p{margin-bottom:1rem;}
+/* Celular: tarjetas con la foto completa. De a dos por fila; si son impares, la primera va grande. Las fotos verticales, de a tres. */
 @media(max-width:619px){
+  .mn{background:radial-gradient(130% 460px at 50% 0,#4a0000,var(--bg)) no-repeat var(--bg);}
   .mn-glow{display:none;}
-  .mn-hero{padding:1.7rem 1rem .1rem;}
+  .mn-hero{padding:1.7rem .75rem .2rem;}
   .mn-eyebrow{display:none;}
-  .mn-hero h1{font-size:1.6rem;}
+  .mn-hero h1{font-size:1.7rem;}
   .mn-chips{margin-top:.3rem;gap:.3rem;}
-  .mn-chips span{border:none;padding:0;font-size:.85rem;font-weight:500;}
+  .mn-chips span{border:none;padding:0;font-size:.88rem;font-weight:500;}
   .mn-tabs{top:var(--nav-h,72px);}
   .mn-tabs.stuck{background:var(--bg);backdrop-filter:none;}
-  .mn-tabs-in{padding:.9rem 1rem .6rem;}
-  .mn-tabs.stuck .mn-tabs-in{padding-top:1.4rem;}
+  .mn-tabs-in{padding:1.4rem .75rem .7rem;}
   .mn-tab{min-height:44px;background:var(--card2);border-color:var(--line);}
-  .mn-wrap{padding:.6rem 1rem 7rem;}
-  .mn-sec{margin-bottom:1.6rem;scroll-margin-top:calc(var(--nav-h,72px) + 88px);}
-  .mn-sec h2{font-size:1.2rem;}
+  .mn-wrap{padding:.4rem .75rem 7rem;}
+  .mn-sec{margin-bottom:1.8rem;}
+  .mn-sec h2{font-size:1.3rem;}
   .mn-note{font-weight:500;line-height:1.45;margin-bottom:0;}
-  .mn-grid{gap:0;margin-top:.2rem;}
-  .mn-grid .mn-item{display:grid;grid-template-columns:minmax(0,1fr) 138px;grid-template-rows:auto 1fr auto;column-gap:.9rem;row-gap:.3rem;padding:1rem 0;background:none;backdrop-filter:none;border:none;border-bottom:1px solid var(--line);border-radius:0;}
-  .mn-grid .mn-item:last-child{border-bottom:none;}
-  .mn-grid .mn-img,.mn-grid .mn-img.tall{grid-column:2;grid-row:1/3;width:138px;height:92px;aspect-ratio:auto;margin:0;border-radius:12px;}
+  .mn-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem;margin-top:.6rem;}
+  .mn-grid .mn-item{grid-column:span 3;padding:0;gap:0;overflow:hidden;border-radius:16px;background:var(--card);backdrop-filter:none;}
+  .mn-grid .mn-item:first-child:nth-last-child(odd){grid-column:span 6;}
+  .mn-grid .mn-img,.mn-grid .mn-img.ancha{aspect-ratio:3/2;width:100%;margin:0;border-radius:0;background:#000;}
+  .mn-grid .mn-img.tall{aspect-ratio:2/3;}
+  .mn-grid .mn-item:has(.mn-img.tall){grid-column:span 2;}
   .mn-grid .mn-img.sin{display:none;}
-  .mn-grid .mn-name{grid-column:1;grid-row:1;}
-  .mn-grid .mn-desc{grid-column:1;grid-row:2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;align-self:start;line-height:1.4;}
-  .mn-grid .mn-foot{display:contents;}
-  .mn-grid .mn-price{grid-column:1;grid-row:3;align-self:center;}
-  .mn-grid .mn-foot>:last-child{grid-column:2;grid-row:3;min-height:44px;}
-  .mn-grid .mn-img.sin~.mn-foot>:last-child{grid-row:1/4;align-self:center;}
-  .mn-grid .mn-add{background:rgba(246,2,2,.16);border:1.5px solid var(--red);}
+  .mn-grid .mn-name{padding:.7rem .7rem 0;font-size:.95rem;}
+  .mn-grid .mn-desc{display:none;}
+  .mn-grid .mn-foot{flex-direction:column;align-items:stretch;padding:.2rem .7rem .7rem;}
+  .mn-grid .mn-foot>:last-child{min-height:44px;width:100%;}
   .mn-grid .mn-step{justify-content:space-between;}
   .mn-grid .mn-step button,.mn-line .mn-step button{width:42px;height:42px;font-size:1.2rem;}
   .mn-out{display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+  /* La grande: con descripción, y precio y botón en la misma fila */
+  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-name{font-size:1.15rem;padding-top:.85rem;}
+  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none;margin:.3rem .7rem 0;font-size:.85rem;}
+  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-foot{flex-direction:row;align-items:center;}
+  .mn-grid .mn-item:first-child:nth-last-child(odd):not(:has(.tall)) .mn-foot>:last-child{width:140px;}
+  .mn-grid .mn-item:has(.tall) .mn-name{font-size:.85rem;padding:.6rem .5rem 0;}
+  .mn-grid .mn-item:has(.tall) .mn-foot{padding:.2rem .5rem .5rem;}
+  .mn-grid .mn-item:has(.tall) .mn-add{padding:0;}
+  .mn-grid .mn-item:has(.tall) .mn-step button{width:36px;}
+  /* Sin foto: fila completa, nombre y precio a la izquierda */
+  .mn-grid .mn-item.mn-item:has(.sin){grid-column:span 6;display:grid;grid-template-columns:1fr 140px;align-items:center;padding:.7rem;}
+  .mn-grid .mn-item.mn-item.mn-item:has(.sin) .mn-name{grid-column:1;grid-row:1;padding:0;font-size:1rem;}
+  .mn-grid .mn-item.mn-item.mn-item:has(.sin) .mn-desc{grid-column:1/3;grid-row:3;margin:.3rem 0 0;}
+  .mn-grid .mn-item.mn-item:has(.sin) .mn-foot{display:contents;}
+  .mn-grid .mn-item:has(.sin) .mn-price{grid-column:1;grid-row:2;}
+  .mn-grid .mn-item.mn-item:has(.sin) .mn-foot>:last-child{grid-column:2;grid-row:1/3;}
 }
 `;
 
@@ -177,10 +200,11 @@ export default function Menu() {
   const [desactivados, setDesactivados] = useState(new Set());
   const [extraItems, setExtraItems] = useState(pedidoGuardado);
   const MENU = useMenu();
-  const [activeCat, setActiveCat] = useState(null);
+  const [activeCat, setActiveCat] = useState(null); // categoría elegida; null = todo el menú
+  const [buscar, setBuscar] = useState("");
+  const [tope, setTope] = useState(0); // precio máximo; 0 = cualquiera
   const [sheet, setSheet] = useState(false);
   const [detalle, setDetalle] = useState(null); // producto abierto en grande
-  const clickLock = useRef(false);
   const glowRef = useRef(null);
   const waveRef = useRef(null);
   const rootRef = useRef(null);
@@ -258,39 +282,28 @@ export default function Menu() {
     return () => { removeEventListener("pointermove", move); removeEventListener("pointerdown", down); removeEventListener("resize", fit); cancelAnimationFrame(raf); };
   }, [tiendaAbierta]);
 
-  // Al bajar: marca la barra de categorías cuando queda pegada arriba y resalta la categoría que se está viendo
+  // Al bajar: marca la barra de categorías cuando queda pegada arriba
   useEffect(() => {
     const el = tabsRef.current;
     if (tiendaAbierta !== true || !el) return;
-    const on = () => {
-      const pegada = el.getBoundingClientRect().top <= (parseFloat(getComputedStyle(el).top) || 0) + 1;
-      el.classList.toggle("stuck", pegada);
-      if (clickLock.current) return;
-      const secs = [...document.querySelectorAll(".mn-sec")];
-      const alFinal = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const limite = el.getBoundingClientRect().bottom + 60;
-      const vista = alFinal ? secs.at(-1) : secs.findLast((x) => x.getBoundingClientRect().top <= limite);
-      setActiveCat((pegada && vista?.dataset.cat) || null);
-    };
+    const on = () => el.classList.toggle("stuck", el.getBoundingClientRect().top <= (parseFloat(getComputedStyle(el).top) || 0) + 1);
     on();
     addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
-  }, [tiendaAbierta, MENU]);
+  }, [tiendaAbierta]);
 
-  // Deja a la vista la categoría resaltada
+  // Al elegir categoría: la deja a la vista en la barra y vuelve al comienzo de la lista
   useEffect(() => {
     const fila = tabsRef.current?.firstElementChild, tab = fila?.querySelector(".mn-tab.on");
     fila?.scrollTo({ left: tab ? tab.offsetLeft - (fila.clientWidth - tab.offsetWidth) / 2 : 0, behavior: "smooth" });
+    if (tabsRef.current?.classList.contains("stuck")) document.querySelector(".mn-wrap")?.scrollIntoView();
   }, [activeCat]);
 
-  const lockTimer = useRef(null);
-  const goCat = (cat) => {
-    setActiveCat(cat);
-    clickLock.current = true;
-    document.getElementById(slug(cat))?.scrollIntoView({ behavior: "smooth", block: "start" });
-    clearTimeout(lockTimer.current);
-    lockTimer.current = setTimeout(() => { clickLock.current = false; }, 1200);
-  };
+  const plano = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const visibles = MENU.filter(({ cat }) => !activeCat || cat === activeCat)
+    .map((c) => ({ ...c, items: c.items.filter((i) => (!tope || i.price <= tope) && plano(`${i.name} ${i.desc || ""} ${c.cat}`).includes(plano(buscar.trim()))) }))
+    .filter((c) => c.items.length);
+  const quitarFiltros = () => { setActiveCat(null); setBuscar(""); setTope(0); };
 
   const setQty = (name, delta) => setExtraItems((prev) => {
     const q = (prev[name] || 0) + delta;
@@ -394,12 +407,20 @@ export default function Menu() {
             <span className="mn-eyebrow">Elige lo que se te antoje, compa</span>
             <h1>Nuestro <span>menú</span></h1>
             <div className="mn-chips"><span>Te lo llevamos</span><span>o lo recoges en tienda</span></div>
+            <div className="mn-filtros" role="search">
+              <input type="search" value={buscar} onChange={(e) => { setBuscar(e.target.value); setActiveCat(null); }} placeholder="Buscar plato" aria-label="Buscar un plato" />
+              <select value={tope} onChange={(e) => setTope(Number(e.target.value))} aria-label="Filtrar por precio">
+                <option value={0}>Todo precio</option>
+                {[10000, 20000, 30000].map((n) => <option key={n} value={n}>Hasta {fmt(n)}</option>)}
+              </select>
+            </div>
           </header>
 
-            <nav className="mn-tabs" ref={tabsRef} aria-label="Categorías">
+            <nav className="mn-tabs" ref={tabsRef} aria-label="Filtrar por categoría">
             <div className="mn-tabs-in">
+              <button className={`mn-tab${activeCat ? "" : " on"}`} aria-pressed={!activeCat} onClick={() => setActiveCat(null)}>Todo</button>
               {MENU.map(({ cat }) => (
-                <button key={cat} className={`mn-tab${activeCat === cat ? " on" : ""}`} onClick={() => goCat(cat)}>
+                <button key={cat} className={`mn-tab${activeCat === cat ? " on" : ""}`} aria-pressed={activeCat === cat} onClick={() => setActiveCat(cat)}>
                   <MenuIcon cat={cat} size={18} /> {cat}
                 </button>
               ))}
@@ -408,8 +429,14 @@ export default function Menu() {
 
           <div className="mn-wrap">
             <main>
-              {MENU.map(({ cat, note, items }) => (
-                <section key={cat} id={slug(cat)} data-cat={cat} className="mn-sec">
+              {!visibles.length && (
+                <div className="mn-nada" role="status">
+                  <p>No encontramos platos con esos filtros.</p>
+                  <button className="mn-add" onClick={quitarFiltros}>Ver todo el menú</button>
+                </div>
+              )}
+              {visibles.map(({ cat, note, items }) => (
+                <section key={cat} className="mn-sec">
                   <h2><MenuIcon cat={cat} size={26} />{cat}</h2>
                   {note && <div className="mn-note">{note}</div>}
                   <div className="mn-grid">
@@ -420,7 +447,7 @@ export default function Menu() {
                       return (
                         <article key={name} className={`mn-item${extraItems[name] ? " sel" : ""}${off ? " off" : ""}${ver ? " ver" : ""}`} onClick={ver}>
                           {img ? (
-                            <button className={`mn-img${/soda/i.test(cat) ? " ancha" : ""}`} aria-label={`Ver ${name}`}>
+                            <button className={`mn-img${/soda/i.test(cat) ? " ancha" : /bebidas de la casa/i.test(cat) ? " tall" : ""}`} aria-label={`Ver ${name}`}>
                               <img src={img} alt="" loading="lazy"
                                 onLoad={(e) => e.currentTarget.parentElement.classList.toggle("tall", e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)} />
                             </button>
