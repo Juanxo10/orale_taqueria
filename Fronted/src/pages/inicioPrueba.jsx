@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { motion, MotionConfig } from "motion/react";
 import "@fontsource/anton/latin-400.css";
+import LazyVideo from "../components/LazyVideo";
 import { DOM, useMenu } from "../data/menuData";
 import { abrirPreferencias } from "../data/preferencias";
 import logo from "../assets/prueba-inicio/logo.webp";
@@ -175,7 +176,7 @@ export default function InicioPrueba() {
             </div>
           </section>
 
-          {/* Videos: no descargan nada hasta que alguien los reproduce */}
+          {/* Videos: se reproducen solos, sin sonido, al quedar a la vista */}
           <section className="bg-white text-black">
             <div className={`${ANCHO} py-20 md:py-32`}>
               <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
@@ -184,7 +185,7 @@ export default function InicioPrueba() {
               </div>
               <div className="mt-10 md:mt-14 grid sm:grid-cols-3 gap-4 md:gap-6">
                 {VIDEOS.map((v) => (
-                  <video key={v.src} src={v.src} poster={v.poster} aria-label={v.nombre} controls playsInline preload="none" className="w-full aspect-[9/16] object-cover bg-black" />
+                  <LazyVideo key={v.src} src={v.src} poster={v.poster} label={v.nombre} className="w-full aspect-[9/16] object-cover bg-black" />
                 ))}
               </div>
             </div>
@@ -211,7 +212,7 @@ export default function InicioPrueba() {
                 <p>Diagonal 8 # 8-99, Barrio Las Ferias<br />Acacías, Meta</p>
                 <div className="mt-4 flex flex-wrap gap-x-8 font-semibold">
                   <Link className={ENLACE} to="/ubicacion">Cómo llegar</Link>
-                  <a className={ENLACE} href="tel:+573132664332">313 266 4332</a>
+                  <a className={ENLACE} href="tel:+573132664332">3123856942</a>
                 </div>
               </div>
             </div>

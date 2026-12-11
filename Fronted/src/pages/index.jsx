@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import LazyVideo from "../components/LazyVideo";
 import { useMedios, PORTADAS } from "../data/medios";
 import { BotonMedio, BarraEdicion } from "../components/EditorPagina";
 import EditorTextos from "../components/EditorTextos";
@@ -39,25 +40,6 @@ function SideTaco({ className = "", rot = 0, flip = false, delay = 0 }) {
       style={{ "--r": `${rot}deg`, "--sx": flip ? -1 : 1, animationDelay: `${delay}s` }}
     />
   );
-}
-
-// Video que solo carga y reproduce cuando está visible (videotaco1 pesa ~32 MB).
-function LazyVideo({ src, poster, className }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" />;
 }
 
 // Los videos son verticales (720x1280): se muestran completos, sin recorte ni zoom,
