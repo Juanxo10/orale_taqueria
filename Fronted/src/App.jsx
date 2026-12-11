@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { API_URL } from './config'
 import Index from './pages/index'
+import InicioPrueba from './pages/inicioPrueba'
 import Menu from './pages/menu'
 import Ubicacion from './pages/ubicacion'
 import Sugerencias from './pages/sugerencias'
@@ -51,6 +52,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Index />} />
+        <Route path="/inicio-prueba" element={<InicioPrueba />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/ubicacion" element={<Ubicacion />} />
         <Route path="/sugerencias" element={<Sugerencias />} />
