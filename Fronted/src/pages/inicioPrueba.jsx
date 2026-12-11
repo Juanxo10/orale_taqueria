@@ -9,6 +9,12 @@ import portada from "../assets/prueba-inicio/portada.webp";
 import cochinita from "../assets/prueba-inicio/cochinita.webp";
 import birria from "../assets/prueba-inicio/birria.webp";
 import nachada from "../assets/prueba-inicio/nachada.webp";
+import posterRamen from "../assets/prueba-inicio/video-ramen.webp";
+import posterTaco from "../assets/prueba-inicio/video-taco.webp";
+import posterLocal from "../assets/prueba-inicio/video-local.webp";
+import videoRamen from "../assets/videotaco2.mp4";
+import videoTaco from "../assets/videotaco3.mp4";
+import videoLocal from "../assets/videotaco4.mp4";
 import manos from "../assets/prueba-inicio/manos.webp";
 
 const pesos = (n) => `$${Number(n).toLocaleString("es-CO")}`;
@@ -20,10 +26,32 @@ const DESTACADOS = [
   { nombre: "Nachada", foto: nachada, detalle: "Nachos con puerco, frijol, guacamole y queso" },
 ];
 
+// Los datos salen de las páginas de pago y términos: si allá cambian, cambiar aquí
+const FORMAS = [
+  { titulo: "A domicilio", texto: `Llega en 30 a 45 minutos. El envío cuesta ${pesos(DOM)} y pagas en línea.` },
+  { titulo: "Para recoger", texto: "Pides desde el celular y pasas por tu pedido. Sin costo de envío; pagas en línea o en caja." },
+  { titulo: "En la mesa", texto: "Ven a comer con nosotros en Las Ferias, frente al coliseo." },
+];
+
+const VIDEOS = [
+  { src: videoTaco, poster: posterTaco, nombre: "Video de una mesa con tacos en Órale" },
+  { src: videoRamen, poster: posterRamen, nombre: "Video del ramen de birria" },
+  { src: videoLocal, poster: posterLocal, nombre: "Video del local de Órale" },
+];
+
+const PREGUNTAS = [
+  { p: "¿Cómo pago?", r: "En línea con tarjeta, PSE o Nequi, a través de Wompi. Si recoges tu pedido, también puedes pagar en caja." },
+  { p: "¿Puedo pedirlo sin picante?", r: "Sí. Escríbelo en las notas antes de pagar y la cocina lo verá en tu pedido." },
+  { p: "¿Y si tengo una alergia?", r: "Dilo en las notas del pedido. Cocinamos todo en la misma cocina y no podemos garantizar que no haya trazas, así que si tu alergia es grave, llámanos antes de pedir." },
+];
+
 const ANCHO = "max-w-container-max mx-auto px-5 md:px-10";
 const TITULO = "font-['Anton'] font-normal uppercase leading-[1.08]";
 const FOCO = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 const ENLACE = `inline-flex items-center min-h-[44px] underline decoration-1 underline-offset-[6px] hover:decoration-2 ${FOCO}`;
+
+// Desplegable nativo, con un "+" que se vuelve "–" al abrir
+const DESPLEGABLE = `flex items-center justify-between gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden after:content-['+'] group-open:after:content-['–'] after:text-3xl after:font-light ${FOCO}`;
 
 const aparecer = {
   initial: { opacity: 0, y: 16 },
@@ -102,7 +130,78 @@ export default function InicioPrueba() {
             </div>
           </section>
 
+          {/* Menú completo por categoría */}
+          <section className="border-t border-neutral-800">
+            <div className={`${ANCHO} py-20 md:py-32 grid md:grid-cols-[1fr_1.6fr] gap-10 md:gap-16`}>
+              <div>
+                <h2 className={`${TITULO} text-5xl md:text-7xl`}>El menú</h2>
+                <p className="mt-5 text-lg leading-relaxed text-neutral-300 max-w-xs">Toca una categoría para ver los platos y los precios.</p>
+                <Link to="/menu" className={`mt-7 inline-flex items-center justify-center w-full sm:w-auto min-h-[56px] px-10 bg-[#d90404] hover:bg-[#b00303] text-lg font-semibold transition-colors ${FOCO}`}>
+                  Hacer un pedido
+                </Link>
+              </div>
+              <div className="border-t border-neutral-800">
+                {menu.map((c, i) => (
+                  <details key={c.cat} open={i === 0} className="group border-b border-neutral-800">
+                    <summary className={`${DESPLEGABLE} py-5`}>
+                      <h3 className={`${TITULO} text-2xl md:text-3xl`}>{c.cat}</h3>
+                    </summary>
+                    <ul className="pb-6">
+                      {c.items.map((p) => (
+                        <li key={p.name} className="flex justify-between gap-6 py-2 text-lg">
+                          <span>{p.name}</span>
+                          <span className="tabular-nums text-neutral-300">{pesos(p.price)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <img src={manos} alt="Manos sosteniendo dos tacos sobre un mantel de cuadros rojos" loading="lazy" width="1424" height="630" className="w-full aspect-[4/3] md:aspect-[9/4] object-cover" />
+
+          {/* Cómo pedir */}
+          <section className={`${ANCHO} py-20 md:py-32`}>
+            <h2 className={`${TITULO} text-5xl md:text-7xl`}>Como prefieras</h2>
+            <div className="mt-10 md:mt-14 grid md:grid-cols-3 gap-8 md:gap-12">
+              {FORMAS.map((f) => (
+                <div key={f.titulo} className="border-t-4 border-[#d90404] pt-5">
+                  <h3 className="text-2xl font-bold">{f.titulo}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-neutral-300">{f.texto}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Videos: no descargan nada hasta que alguien los reproduce */}
+          <section className="bg-white text-black">
+            <div className={`${ANCHO} py-20 md:py-32`}>
+              <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+                <h2 className={`${TITULO} text-6xl md:text-[7rem]`}>México<br />en el Llano</h2>
+                <p className="text-lg leading-relaxed max-w-sm">Así se vive Órale en Acacías: tacos, birria y buena mesa.</p>
+              </div>
+              <div className="mt-10 md:mt-14 grid sm:grid-cols-3 gap-4 md:gap-6">
+                {VIDEOS.map((v) => (
+                  <video key={v.src} src={v.src} poster={v.poster} aria-label={v.nombre} controls playsInline preload="none" className="w-full aspect-[9/16] object-cover bg-black" />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Preguntas */}
+          <section className={`${ANCHO} py-20 md:py-32 grid md:grid-cols-[1fr_1.6fr] gap-10 md:gap-16`}>
+            <h2 className={`${TITULO} text-5xl md:text-7xl`}>Antes de pedir</h2>
+            <div className="border-t border-neutral-800">
+              {PREGUNTAS.map(({ p, r }) => (
+                <details key={p} className="group border-b border-neutral-800">
+                  <summary className={`${DESPLEGABLE} py-5 text-xl font-semibold`}>{p}</summary>
+                  <p className="pb-6 text-lg leading-relaxed text-neutral-300 max-w-prose">{r}</p>
+                </details>
+              ))}
+            </div>
+          </section>
 
           {/* Ubicación */}
           <section className="bg-[#c80303]">
