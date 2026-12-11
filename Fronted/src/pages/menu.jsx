@@ -39,13 +39,12 @@ const CSS = `
 .mn-tab:hover{border-color:var(--yel);}
 .mn-tab.on{background:var(--yel);border-color:var(--yel);color:#fff;}
 .mn-wrap{max-width:1200px;margin:0 auto;padding:1rem 1.25rem 7rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;}
-@media(min-width:960px){.mn-wrap{grid-template-columns:minmax(0,1fr) 340px;padding-bottom:3rem;}}
+@media(min-width:960px){.mn-wrap{grid-template-columns:minmax(0,1fr) 300px;padding-bottom:3rem;}}
 .mn-sec{margin-bottom:2.2rem;}
 .mn-sec h2{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;color:var(--txt);}
 .mn-sec h2 svg{color:var(--yel);}
 .mn-note{color:var(--yel);font-size:.82rem;font-weight:600;margin-bottom:.8rem;}
 .mn-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.8rem;}
-@media(min-width:620px){.mn-grid{grid-template-columns:1fr 1fr;}}
 .mn-item{background:rgba(18,18,18,.88);backdrop-filter:blur(6px);border:1.5px solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .15s;}
 .mn-item.sel{border-color:var(--yel);}
 .mn-item.off{opacity:.5;}
@@ -126,6 +125,21 @@ button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
 .mn-wrap{scroll-margin-top:calc(var(--nav-h,72px) + 76px);}
 .mn-nada{text-align:center;padding:3rem 1rem;}
 .mn-nada p{margin-bottom:1rem;}
+/* Tableta y computador: tarjetas compactas, 3 por fila */
+@media(min-width:620px){
+  .mn-tab{font-size:.78rem;padding:.35rem .8rem;}
+  .mn-sec h2{font-size:1.15rem;}
+  .mn-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .mn-grid .mn-item{padding:.75rem;gap:.35rem;}
+  .mn-grid .mn-img.mn-img{aspect-ratio:3/2;margin:-.75rem -.75rem .1rem;}
+  .mn-grid .mn-img.tall img{object-fit:contain;}
+  .mn-grid .mn-name{font-size:.9rem;}
+  .mn-grid .mn-desc{font-size:.74rem;line-height:1.4;flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+  .mn-grid .mn-foot{flex-wrap:wrap;}
+  .mn-grid .mn-price{font-size:.92rem;}
+  .mn-grid .mn-add{font-size:.78rem;padding:.4rem .85rem;}
+  .mn-grid .mn-step button{width:30px;height:30px;font-size:1.05rem;}
+}
 /* Celular: lista compacta (texto a la izquierda, foto y botón a la derecha); la foto completa se ve al tocar el plato */
 @media(max-width:619px){
   .mn-glow{display:none;}
