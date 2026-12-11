@@ -4,6 +4,7 @@ import { API_URL } from './config'
 import Index from './pages/index'
 import InicioPrueba from './pages/inicioPrueba'
 import InicioPrueba2 from './pages/inicioPrueba2'
+import InicioPrueba3 from './pages/inicioPrueba3'
 import Menu from './pages/menu'
 import Ubicacion from './pages/ubicacion'
 import Sugerencias from './pages/sugerencias'
@@ -55,6 +56,7 @@ function App() {
         <Route path="/" element={<Index />} />
         <Route path="/inicio-prueba" element={<InicioPrueba />} />
         <Route path="/inicio-prueba-2" element={<InicioPrueba2 />} />
+        <Route path="/inicio-prueba-3" element={<InicioPrueba3 />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/ubicacion" element={<Ubicacion />} />
         <Route path="/sugerencias" element={<Sugerencias />} />

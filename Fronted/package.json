@@ -17,6 +17,7 @@
     "@fontsource/bowlby-one": "^5.3.0",
     "@fontsource/londrina-solid": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/young-serif": "^5.3.1",
     "motion": "^14.3.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
