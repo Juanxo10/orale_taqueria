@@ -31,7 +31,7 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
 
   return (
     <nav
-      className={`w-full z-50 glass-nav${POSITION_CLASS[position]}`}
+      className={`w-full z-50 glass-nav ${POSITION_CLASS[position]}`}
     >
       <div className="flex justify-between items-center gap-3 w-full px-gutter max-w-container-max mx-auto h-[72px]">
         <button
