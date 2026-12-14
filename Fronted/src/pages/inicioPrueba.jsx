@@ -1,4 +1,4 @@
-// Página de inicio (/): sobria, negro, rojo y blanco. El inicio anterior (index.jsx) queda en /inicio-anterior.
+// Página de inicio (/): sobria, negro, rojo y blanco.
 import { Link } from "react-router-dom";
 import { motion, MotionConfig } from "motion/react";
 import "@fontsource/anton/latin-400.css";
