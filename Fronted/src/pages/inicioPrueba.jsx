@@ -1,4 +1,4 @@
-// Inicio alternativo de prueba (/inicio-prueba): sobrio, negro, rojo y blanco. No reemplaza a index.jsx.
+// Página de inicio (/): sobria, negro, rojo y blanco. El inicio anterior (index.jsx) queda en /inicio-anterior.
 import { Link } from "react-router-dom";
 import { motion, MotionConfig } from "motion/react";
 import "@fontsource/anton/latin-400.css";
@@ -74,7 +74,7 @@ export default function InicioPrueba() {
       <div className="bg-black text-white font-body-md">
         <header className="sticky top-0 z-40 bg-black">
           <div className={`${ANCHO} h-[72px] flex items-center justify-between gap-4`}>
-            <Link to="/inicio-prueba" aria-label="Órale, inicio" className={FOCO}>
+            <Link to="/" aria-label="Órale, inicio" className={FOCO}>
               <img src={logo} alt="Órale" width="480" height="242" className="h-11 w-auto" />
             </Link>
             <nav aria-label="Principal" className="flex items-center gap-6 md:gap-9 text-[15px] font-medium">

@@ -53,8 +53,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/inicio-prueba" element={<InicioPrueba />} />
+        <Route path="/" element={<InicioPrueba />} />
+        <Route path="/inicio-anterior" element={<Index />} />
+        <Route path="/inicio-prueba" element={<Navigate to="/" replace />} />
         <Route path="/inicio-prueba-2" element={<InicioPrueba2 />} />
         <Route path="/inicio-prueba-3" element={<InicioPrueba3 />} />
         <Route path="/menu" element={<Menu />} />
