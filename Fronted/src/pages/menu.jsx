@@ -23,7 +23,7 @@ const CSS = `
 .mn-eyebrow{display:block;color:var(--yel);font-size:1rem;font-weight:600;margin-bottom:.75rem;}
 .mn-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
 .mn-chips span{font-size:1.125rem;color:#d4d4d4;}
-.mn-tabs{position:sticky;top:calc(var(--nav-h,72px) + 14px);z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s;}
+.mn-tabs{position:sticky;top:var(--nav-h,72px);z-index:40;background:#000;border-bottom:1px solid transparent;}
 .mn-tabs.stuck{background:#000;border-bottom-color:var(--line);}
 .mn-tabs-in{max-width:1200px;margin:0 auto;padding:.7rem 1.25rem;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;}
 .mn-tabs-in::-webkit-scrollbar{display:none;}
@@ -136,7 +136,6 @@ button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
   .mn-hero h1{font-size:2.8rem;}
   .mn-chips{margin-top:.3rem;gap:.3rem;}
   .mn-chips span{font-size:1rem;}
-  .mn-tabs{top:var(--nav-h,72px);}
   .mn-tabs.stuck{background:var(--bg);backdrop-filter:none;}
   .mn-tabs-in{padding:1.4rem 1rem .7rem;}
   .mn-tab{min-height:44px;border-color:var(--line);}
