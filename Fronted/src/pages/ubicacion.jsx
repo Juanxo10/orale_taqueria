@@ -4,7 +4,6 @@ import Footer from "../components/Footer";
 import PageHeader, { SideTaco } from "../components/PageHeader";
 import { guardarConsentimiento, useConsentimiento } from "../data/preferencias";
 
-const TICKER = ["Ven por tus tacos", "Acacías, Meta", "Salsa de la casa", "Te esperamos", "Órale, pásale"];
 const DIRECCION = "Diagonal 8 # 8-99, Barrio Las Ferias (frente al coliseo), Acacías, Meta";
 const DESTINO = encodeURIComponent(DIRECCION + ", Colombia");
 
@@ -30,7 +29,6 @@ export default function Ubicacion() {
         <PageHeader
           icon="location_on"
           chip="Pásate por el comal"
-          ticker={TICKER}
           text="Estamos en Acacías, Meta. Escríbenos o llámanos si tienes cualquier duda con tu pedido."
         >
           Nuestra <span className="keyword inline-block -rotate-2 hover:rotate-0 transition-transform">ubicación</span>

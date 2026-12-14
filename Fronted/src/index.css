@@ -296,3 +296,22 @@ body {
 .btn-orale--blanco { --bg: #fff; --fg: #0a0a0a; --sh: #a80000; text-shadow: none; }
 .btn-orale--grande { font-size: 1.75rem; padding: .7rem 2rem .6rem; }
 @media (prefers-reduced-motion: reduce) { .btn-orale, .btn-orale:hover, .btn-orale:active { transform: none; transition: none; } }
+
+/* ───────── Estilo sobrio del inicio (/), aplicado a todo el sitio: negro, rojo y blanco, sin texturas ni adornos ───────── */
+.glass-nav { background: #000; backdrop-filter: none; }
+.glass-nav::after, .papel-picado { display: none; }
+.tex-ember, .tex-warm, .tex-grid { background-image: none; background-color: #000; animation: none; }
+.tex-ember::before, .tex-warm::before, .tex-grid::before,
+.tex-ember::after, .tex-warm::after, .tex-grid::after { content: none; }
+.btn-orale {
+  --bg: #d90404; --fg: #fff;
+  border: 0; border-radius: 0; min-height: 44px; padding: .6rem 1.4rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 600;
+  text-shadow: none; letter-spacing: 0; text-transform: none;
+  box-shadow: none; transform: none; transition: background-color .15s ease;
+}
+.btn-orale:hover, .btn-orale:active { transform: none; box-shadow: none; filter: brightness(.85); }
+.btn-orale--rojo { --bg: #d90404; --fg: #fff; }
+.btn-orale--blanco { --bg: #fff; --fg: #000; }
+.btn-orale--grande { font-size: 1.125rem; min-height: 56px; padding: .8rem 2.5rem; }
+.font-display-lg, .font-display-lg-mobile, .font-headline-md { text-transform: uppercase; }

@@ -5,7 +5,6 @@ import Footer from "../components/Footer";
 import PageHeader, { SideTaco } from "../components/PageHeader";
 import { API_URL } from "../config";
 
-const TICKER = ["Te escuchamos", "Sugerencias", "Quejas", "Reclamos", "Órale, escríbenos"];
 const MAX = 1000;
 
 // Cada tipo es una "boleta" del talonario: color, textos y tono propios.
@@ -88,7 +87,6 @@ export default function Sugerencias() {
         <PageHeader
           icon="forum"
           chip="Tu voz importa"
-          ticker={TICKER}
           text="Elige si es una sugerencia, una queja o un reclamo y cuéntanos. Cada mensaje lo lee el equipo."
         >
           Sugerencias, quejas o <span className="keyword inline-block -rotate-2 hover:rotate-0 transition-transform">reclamos</span>

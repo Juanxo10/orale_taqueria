@@ -4,8 +4,8 @@ import { motion, MotionConfig } from "motion/react";
 import "@fontsource/anton/latin-400.css";
 import LazyVideo from "../components/LazyVideo";
 import { DOM, useMenu } from "../data/menuData";
-import { abrirPreferencias } from "../data/preferencias";
-import logo from "../assets/prueba-inicio/logo.webp";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import portada from "../assets/prueba-inicio/portada.webp";
 import cochinita from "../assets/prueba-inicio/cochinita.webp";
 import birria from "../assets/prueba-inicio/birria.webp";
@@ -72,18 +72,7 @@ export default function InicioPrueba() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-black text-white font-body-md">
-        <header className="sticky top-0 z-40 bg-black">
-          <div className={`${ANCHO} h-[72px] flex items-center justify-between gap-4`}>
-            <Link to="/" aria-label="Órale, inicio" className={FOCO}>
-              <img src={logo} alt="Órale" width="480" height="242" className="h-11 w-auto" />
-            </Link>
-            <nav aria-label="Principal" className="flex items-center gap-6 md:gap-9 text-[15px] font-medium">
-              <Link className={`hidden sm:inline-flex items-center min-h-[44px] hover:underline underline-offset-[6px] ${FOCO}`} to="/menu">Menú</Link>
-              <Link className={`inline-flex items-center min-h-[44px] hover:underline underline-offset-[6px] ${FOCO}`} to="/ubicacion">Ubicación</Link>
-              <Link className={`inline-flex items-center min-h-[44px] px-5 bg-white text-black font-semibold hover:bg-neutral-200 transition-colors ${FOCO}`} to="/menu">Pedir</Link>
-            </nav>
-          </div>
-        </header>
+        <Navbar active="inicio" />
 
         <main>
           {/* Portada: la foto sale hasta el borde y el titular se monta encima */}
@@ -219,18 +208,7 @@ export default function InicioPrueba() {
           </section>
         </main>
 
-        <footer className={`${ANCHO} py-12 text-sm text-neutral-300`}>
-          <div className="flex flex-wrap gap-x-7">
-            <a className={ENLACE} href="https://www.instagram.com/_oraletaqueria/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a className={ENLACE} href="https://www.facebook.com/p/%C3%93rale-Taquer%C3%ADa-61576360812694/" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <Link className={ENLACE} to="/sugerencias">Sugerencias y reclamos</Link>
-            <Link className={ENLACE} to="/privacidad">Privacidad</Link>
-            <Link className={ENLACE} to="/terminos">Términos</Link>
-            <Link className={ENLACE} to="/reembolsos">Reembolsos</Link>
-            <button type="button" className={ENLACE} onClick={abrirPreferencias}>Cookies</button>
-          </div>
-          <p className="mt-6">© {new Date().getFullYear()} Órale Tacos</p>
-        </footer>
+        <Footer />
       </div>
     </MotionConfig>
   );

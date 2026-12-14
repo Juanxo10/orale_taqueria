@@ -21,16 +21,13 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.2, 0.7, 0.2, 1] } },
 };
 
-// Encabezado de página: chip, título con palabras clave (children), texto y cinta inclinada.
-export default function PageHeader({ icon, chip, children, text, ticker }) {
+// Encabezado de página: chip, título con palabras clave (children) y texto, sobrio como el inicio.
+export default function PageHeader({ icon, chip, children, text }) {
   return (
-    <>
-      <header className="tex-ember overflow-hidden px-gutter pt-20 pb-24 md:pt-24 md:pb-28">
-        <SideTaco className="-left-20 lg:-left-24 bottom-0" rot={-20} />
-        <SideTaco className="-right-16 top-4" rot={22} flip delay={1.2} />
+    <header className="tex-ember overflow-hidden px-gutter pt-20 pb-16 md:pt-24 md:pb-20 border-b border-neutral-800">
         <motion.div className="relative z-10 max-w-3xl mx-auto text-center" variants={container} initial="hidden" animate="show">
-          <motion.div variants={item} className="inline-flex items-center gap-3 mb-6 px-3 py-2 rounded-full bg-white/5 border border-outline-variant">
-            <span className="w-6 h-6 rounded-md bg-primary-container flex items-center justify-center">
+          <motion.div variants={item} className="inline-flex items-center gap-3 mb-6 px-3 py-2 bg-white/5 border border-outline-variant">
+            <span className="w-6 h-6 bg-primary-container flex items-center justify-center">
               <span className="material-symbols-outlined text-white text-base" style={{ fontVariationSettings: "'FILL' 1" }}>{icon}</span>
             </span>
             <span className="font-label-md text-xs sm:text-sm text-on-surface">{chip}</span>
@@ -42,19 +39,6 @@ export default function PageHeader({ icon, chip, children, text, ticker }) {
             {text}
           </motion.p>
         </motion.div>
-      </header>
-
-      {/* Cinta que corre sin fin, igual que la del inicio */}
-      <div className="relative z-10 -mt-6 bg-primary-container border-y-4 border-primary overflow-hidden py-3 -rotate-1 scale-[1.02]" aria-hidden="true">
-        <div className="marquee">
-          {[...ticker, ...ticker, ...ticker, ...ticker].map((t, i) => (
-            <span key={i} className="flex items-center font-display-lg text-xl md:text-2xl text-white uppercase whitespace-nowrap">
-              <span className="px-6">{t}</span>
-              <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            </span>
-          ))}
-        </div>
-      </div>
-    </>
+    </header>
   );
 }

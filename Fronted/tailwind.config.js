@@ -75,10 +75,10 @@ export default {
       fontFamily: {
         "body-md": ["Plus Jakarta Sans"],
         "headline-sm": ["Plus Jakarta Sans"],
-        "display-lg-mobile": ["Bowlby One", "Impact", "sans-serif"],
-        "display-lg": ["Bowlby One", "Impact", "sans-serif"],
+        "display-lg-mobile": ["Anton", "Impact", "sans-serif"],
+        "display-lg": ["Anton", "Impact", "sans-serif"],
         "body-lg": ["Plus Jakarta Sans"],
-        "headline-md": ["Bowlby One", "Impact", "sans-serif"],
+        "headline-md": ["Anton", "Impact", "sans-serif"],
         "label-md": ["Plus Jakarta Sans"],
       },
       fontSize: {
