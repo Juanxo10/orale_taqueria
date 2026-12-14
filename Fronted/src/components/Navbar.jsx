@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useMedios } from "../data/medios";
 import { Edicion } from "../data/edicion";
 import T from "./Texto";
-import logoMuneco from "../assets/logo_muñeco.png";
+import logoMuneco from "../assets/logo_muñeco_negro.webp";
 
 const LINKS = [
   { id: "inicio", to: "/" },
@@ -33,13 +33,13 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
     <nav
       className={`w-full z-50 glass-nav${POSITION_CLASS[position]}`}
     >
-      <div className="flex justify-between items-center gap-3 w-full px-gutter max-w-container-max mx-auto py-3 md:py-4">
+      <div className="flex justify-between items-center gap-3 w-full px-gutter max-w-container-max mx-auto h-[72px]">
         <button
           className="flex items-center flex-shrink-0"
           onClick={() => goTo("/")}
           aria-label="Ir al inicio"
         >
-          <img alt="Órale Tacos" className="h-12 md:h-16 w-auto object-contain rounded-lg transition-transform duration-300 hover:rotate-[-4deg] hover:scale-105" src={logoMuneco} />
+          <img alt="Órale Tacos" className="h-11 w-auto" width="640" height="360" src={logoMuneco} />
         </button>
 
         {showLinks && (
