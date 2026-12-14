@@ -1,136 +1,112 @@
-import { motion, MotionConfig } from "motion/react";
+// Ubicación: sobria y sin animaciones, con el mismo diseño del inicio (negro, rojo y blanco).
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import PageHeader, { SideTaco } from "../components/PageHeader";
 import { guardarConsentimiento, useConsentimiento } from "../data/preferencias";
 
 const DIRECCION = "Diagonal 8 # 8-99, Barrio Las Ferias (frente al coliseo), Acacías, Meta";
 const DESTINO = encodeURIComponent(DIRECCION + ", Colombia");
 
-const reveal = (i = 0) => ({
-  initial: { opacity: 0, y: 36 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.7, delay: i * 0.12, ease: [0.2, 0.7, 0.2, 1] },
-});
-
-const DATOS = [
-  { icon: "location_on", label: "Dirección", value: DIRECCION, tilt: -1.2 },
-  { icon: "call", label: "Teléfono", value: "313 2664332", tilt: 1.2 },
-];
+const ANCHO = "max-w-container-max mx-auto px-5 md:px-10";
+const TITULO = "font-['Anton'] font-normal uppercase leading-[1.08]";
+const FOCO = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+const BOTON = `inline-flex items-center justify-center w-full sm:w-auto min-h-[56px] px-10 text-lg font-semibold transition-colors ${FOCO}`;
 
 export default function Ubicacion() {
   const consent = useConsentimiento();
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="bg-background text-on-surface font-body-md overflow-x-clip min-h-screen flex flex-col">
-        <Navbar active="ubicacion" />
+    <div className="bg-black text-white font-body-md min-h-screen flex flex-col">
+      <Navbar active="ubicacion" />
 
-        <PageHeader
-          icon="location_on"
-          chip="Pásate por el comal"
-          text="Estamos en Acacías, Meta. Escríbenos o llámanos si tienes cualquier duda con tu pedido."
-        >
-          Nuestra <span className="keyword inline-block -rotate-2 hover:rotate-0 transition-transform">ubicación</span>
-        </PageHeader>
+      <main className="flex-1">
+        <section className={`${ANCHO} pt-16 md:pt-24 pb-12 md:pb-16`}>
+          <p className="text-[#ff3b30] font-semibold">Ubicación</p>
+          <h1 className={`${TITULO} mt-3 text-[clamp(3rem,8vw,7.5rem)] !leading-[1.02]`}>
+            Frente al<br />coliseo
+          </h1>
+          <p className="mt-6 text-lg leading-relaxed text-neutral-300 max-w-xl">
+            Estamos en Acacías, Meta. Llámanos si tienes cualquier duda con tu pedido.
+          </p>
+        </section>
 
-        <main className="flex-1 tex-warm overflow-hidden py-16 md:py-section-gap px-gutter">
-          <SideTaco className="-left-32 bottom-6" rot={-16} delay={0.6} />
-          <div className="relative z-10 max-w-container-max mx-auto grid md:grid-cols-2 items-center gap-12 md:gap-16">
-            <div className="space-y-8">
-              <div className="space-y-5">
-                {DATOS.map((d, i) => (
-                  <motion.div
-                    key={d.label}
-                    {...reveal(i)}
-                    whileHover={{ y: -6, rotate: d.tilt, boxShadow: "0 20px 40px -12px rgba(254,43,36,0.45)" }}
-                    className="flex items-center gap-4 sm:gap-5 bg-surface-container rounded-[1.5rem] p-5 sm:p-6 border-2 border-outline-variant hover:border-primary-container transition-colors"
-                  >
-                    <span className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-primary-container flex items-center justify-center shadow-[0_5px_0_#8f0f0b]">
-                      <span className="material-symbols-outlined text-white text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>{d.icon}</span>
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-label-md text-label-md text-primary">{d.label}</p>
-                      <p className="font-display-lg text-xl sm:text-2xl leading-tight text-on-surface break-words">{d.value}</p>
-                    </div>
-                  </motion.div>
-                ))}
+        <section className={`${ANCHO} pb-20 md:pb-32 grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16`}>
+          <div>
+            <dl className="border-t border-neutral-800">
+              <div className="border-b border-neutral-800 py-6">
+                <dt className="text-sm font-semibold uppercase tracking-wider text-neutral-400">Dirección</dt>
+                <dd className="mt-2 text-xl leading-relaxed">Diagonal 8 # 8-99, Barrio Las Ferias<br />Frente al coliseo, Acacías, Meta</dd>
               </div>
+              <div className="border-b border-neutral-800 py-6">
+                <dt className="text-sm font-semibold uppercase tracking-wider text-neutral-400">Teléfono</dt>
+                <dd className="mt-2 text-xl">
+                  <a className={`underline decoration-1 underline-offset-[6px] hover:decoration-2 ${FOCO}`} href="tel:+573132664332">313 2664332</a>
+                </dd>
+              </div>
+            </dl>
 
-              <motion.div {...reveal(2)} className="flex flex-col sm:flex-row gap-4">
-                <motion.a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${DESTINO}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: 3 }}
-                  whileTap={{ y: 6 }}
-                  className="inline-flex items-center justify-center gap-2 bg-primary-container text-white px-8 py-4 min-h-[56px] rounded-full font-label-md text-base shadow-[0_6px_0_#8f0f0b]"
-                >
-                  <span className="material-symbols-outlined text-xl">directions</span>
-                  Cómo llegar
-                </motion.a>
-                <motion.a
-                  href="tel:+573132664332"
-                  whileHover={{ y: 3 }}
-                  whileTap={{ y: 6 }}
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 min-h-[56px] rounded-full font-label-md text-base shadow-[0_6px_0_#7a4d00]"
-                >
-                  <span className="material-symbols-outlined text-xl">call</span>
-                  Llamar
-                </motion.a>
-              </motion.div>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${DESTINO}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${BOTON} bg-[#d90404] hover:bg-[#b00303]`}
+              >
+                Cómo llegar
+              </a>
+              <a href="tel:+573132664332" className={`${BOTON} bg-white text-black hover:bg-neutral-200`}>
+                Llamar
+              </a>
             </div>
-
-            {/* Mapa con marco de marca y guirnalda de papel picado */}
-            <motion.div
-              initial={{ opacity: 0, y: 36, rotate: 0 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 1.5 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
-              className="relative"
-            >
-              <div className="papel-picado" aria-hidden="true" />
-              <div className="rounded-[2rem] overflow-hidden border-4 border-primary shadow-[0_30px_60px_-20px_rgba(254,43,36,0.6)] aspect-[4/3] bg-surface-container">
-                {consent === "todas" ? (
-                  <iframe
-                    title="Ubicación de Órale Tacos en Acacías, Meta"
-                    className="w-full h-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    src={`https://www.google.com/maps?q=${DESTINO}&output=embed`}
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-6 text-center">
-                    <span className="material-symbols-outlined text-primary text-5xl">map</span>
-                    <p className="font-body-md text-sm text-on-surface-variant max-w-sm">
-                      El mapa lo muestra Google y puede usar cookies. Cárgalo solo si estás de acuerdo.
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => guardarConsentimiento("todas")}
-                        className="px-5 py-2.5 rounded-full bg-primary-container text-white font-label-md text-sm"
-                      >
-                        Cargar mapa
-                      </button>
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${DESTINO}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-label-md text-sm"
-                      >
-                        Abrir en Google Maps
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
           </div>
-        </main>
 
-        <Footer />
-      </div>
-    </MotionConfig>
+          <div className="aspect-[4/3] bg-neutral-950 border border-neutral-800">
+            {consent === "todas" ? (
+              <iframe
+                title="Ubicación de Órale Tacos en Acacías, Meta"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src={`https://www.google.com/maps?q=${DESTINO}&output=embed`}
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center gap-5 p-6 text-center">
+                <p className="text-neutral-300 max-w-sm">
+                  El mapa lo muestra Google y puede usar cookies. Cárgalo solo si estás de acuerdo.
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => guardarConsentimiento("todas")}
+                    className={`min-h-[44px] px-6 bg-[#d90404] hover:bg-[#b00303] font-semibold transition-colors ${FOCO}`}
+                  >
+                    Cargar mapa
+                  </button>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${DESTINO}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center min-h-[44px] px-6 border border-neutral-600 hover:border-white font-semibold transition-colors ${FOCO}`}
+                  >
+                    Abrir en Google Maps
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Cierre rojo, como el del inicio */}
+        <section className="bg-[#c80303]">
+          <div className={`${ANCHO} py-16 md:py-24 flex flex-col md:flex-row md:items-end md:justify-between gap-8`}>
+            <h2 className={`${TITULO} text-5xl md:text-7xl`}>¿Mejor en<br />tu casa?</h2>
+            <Link to="/menu" className={`${BOTON} bg-black hover:bg-neutral-900`}>
+              Hacer un pedido
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
