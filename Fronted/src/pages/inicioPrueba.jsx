@@ -6,6 +6,7 @@ import LazyVideo from "../components/LazyVideo";
 import { DOM, useMenu } from "../data/menuData";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import logo from "../assets/prueba-inicio/logo.webp";
 import portada from "../assets/prueba-inicio/portada.webp";
 import cochinita from "../assets/prueba-inicio/cochinita.webp";
 import birria from "../assets/prueba-inicio/birria.webp";
@@ -83,7 +84,8 @@ export default function InicioPrueba() {
             />
             <div className={`${ANCHO} relative w-full md:h-full flex flex-col justify-end pb-14 md:pb-16 -mt-9 md:mt-0`}>
               <h1 className={`${TITULO} text-[clamp(3.5rem,10vw,9.5rem)] !leading-[1.02]`}>
-                Órale,<br />unos tacos
+                <img src={logo} alt="Órale," width="480" height="243" className="h-[34vw] sm:h-[24vw] md:h-[min(14vw,21svh)] w-auto mb-4 md:mb-5" />
+                unos tacos
               </h1>
               <div className="mt-6 md:mt-8 md:max-w-[34%]">
                 <p className="text-lg leading-relaxed">
