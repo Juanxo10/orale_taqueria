@@ -76,7 +76,7 @@ export default function InicioPrueba() {
 
         <main>
           {/* Portada: la foto sale hasta el borde y el titular se monta encima */}
-          <section className="relative md:h-[calc(100svh-72px)] md:min-h-[560px] md:max-h-[860px] flex flex-col md:block">
+          <section className="relative md:h-[calc(100svh-88px)] md:min-h-[560px] md:max-h-[860px] flex flex-col md:block">
             <img
               src={portada} alt="Mano con guante negro sosteniendo un taco de carne" fetchPriority="high" width="1440" height="1295"
               className="w-full aspect-[5/4] object-cover md:absolute md:inset-y-0 md:right-0 md:w-[60%] md:h-full md:aspect-auto"

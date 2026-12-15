@@ -23,7 +23,7 @@ const CSS = `
 .mn-eyebrow{display:block;color:var(--yel);font-size:1rem;font-weight:600;margin-bottom:.75rem;}
 .mn-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
 .mn-chips span{font-size:1.125rem;color:#d4d4d4;}
-.mn-tabs{position:sticky;top:var(--nav-h,72px);z-index:40;background:#000;border-bottom:1px solid transparent;}
+.mn-tabs{position:sticky;top:var(--nav-h,88px);z-index:40;background:#000;border-bottom:1px solid transparent;}
 .mn-tabs.stuck{background:#000;border-bottom-color:var(--line);}
 .mn-tabs-in{max-width:1400px;margin:0 auto;padding:.7rem 1.25rem;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;}
 .mn-tabs-in::-webkit-scrollbar{display:none;}
@@ -56,7 +56,7 @@ const CSS = `
 .mn-out{font-size:.72rem;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:0;padding:.3rem .7rem;}
 .mn-cart{background:#000;border:1px solid var(--line);border-radius:0;display:flex;flex-direction:column;overflow:hidden;}
 .mn-aside{display:none;}
-@media(min-width:960px){.mn-aside{display:block;position:sticky;top:calc(var(--nav-h,72px) + 140px);align-self:start;}}
+@media(min-width:960px){.mn-aside{display:block;position:sticky;top:calc(var(--nav-h,88px) + 140px);align-self:start;}}
 .mn-cart h3{font-size:1.05rem;font-weight:800;padding:1rem 1.2rem;border-bottom:1px solid var(--line);}
 .mn-lines{padding:.5rem 1.2rem;max-height:46vh;overflow-y:auto;}
 .mn-empty{color:var(--mut);font-size:.88rem;text-align:center;padding:1.8rem 0;}
@@ -112,7 +112,7 @@ button.mn-img{border:none;padding:0;font:inherit;cursor:pointer;}
 .mn-filtros input::placeholder{color:#bdbdbd;}
 .mn-filtros select{flex:0 1 auto;min-width:0;max-width:48%;padding-right:2.3rem;cursor:pointer;}
 .mn-filtros :focus-visible{outline:2px solid #fff;outline-offset:1px;}
-.mn-wrap{scroll-margin-top:calc(var(--nav-h,72px) + 76px);}
+.mn-wrap{scroll-margin-top:calc(var(--nav-h,88px) + 76px);}
 .mn-nada{text-align:center;padding:3rem 1rem;}
 .mn-nada p{margin-bottom:1rem;}
 /* Tableta y computador: tarjetas compactas, 3 por fila */
@@ -259,7 +259,7 @@ export default function Menu() {
   useEffect(() => {
     if (tiendaAbierta !== true) return;
     const nav = document.querySelector(".glass-nav");
-    const setH = () => rootRef.current?.style.setProperty("--nav-h", (nav?.offsetHeight ?? 72) + "px");
+    const setH = () => rootRef.current?.style.setProperty("--nav-h", (nav?.offsetHeight ?? 88) + "px");
     setH();
     addEventListener("resize", setH);
     return () => removeEventListener("resize", setH);

@@ -33,13 +33,13 @@ export default function Navbar({ active, position = "sticky", rightSlot, showLin
     <nav
       className={`w-full z-50 glass-nav ${POSITION_CLASS[position]}`}
     >
-      <div className="flex justify-between items-center gap-3 w-full px-gutter max-w-container-max mx-auto h-[72px]">
+      <div className="flex justify-between items-center gap-3 w-full px-gutter max-w-container-max mx-auto h-[88px]">
         <button
           className="flex items-center flex-shrink-0"
           onClick={() => goTo("/")}
           aria-label="Ir al inicio"
         >
-          <img alt="Órale Tacos" className="h-11 w-auto" width="640" height="360" src={logoMuneco} />
+          <img alt="Órale Tacos" className="h-14 md:h-16 w-auto" width="640" height="360" src={logoMuneco} />
         </button>
 
         {showLinks && (
